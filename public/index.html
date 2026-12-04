@@ -950,13 +950,22 @@
     }
 
     form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      const url = input.value.trim();
-      const platform = detectPlatform(url);
-      platformBadge.textContent = platform;
-      resultName.textContent = platform === 'Lien vidéo' ? 'Lien analysé' : 'Lien ' + platform + ' détecté';
-      resultBox.classList.add('show');
-    });
+  e.preventDefault();
+
+  const url = input.value.trim();
+
+  if (!url) {
+    alert('Veuillez coller un lien vidéo.');
+    return;
+  }
+
+  const platform = detectPlatform(url);
+
+  platformBadge.textContent = platform;
+  resultName.textContent = platform === 'Lien vidéo' ? 'Lien analysé' : 'Lien ' + platform + ' détecté';
+
+  resultBox.classList.add('show');
+});
 
     document.querySelectorAll('.quality').forEach(button => {
       button.addEventListener('click', () => {
