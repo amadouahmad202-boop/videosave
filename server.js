@@ -1,38 +1,31 @@
 
-import express from "express";
-import helmet from "helmet";
-import rateLimit from "express-rate-limit";
-import dotenv from "dotenv";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-
-dotenv.config();
+const express = require("express");
+const cors = require("cors");
+const helmet = require("helmet");
 
 const app = express();
-const PORT = Number(process.env.PORT || 3000);
+const PORT = process.env.PORT || 3000;
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PUBLIC_DIR = path.join(__dirname, "public");
+app.use(helmet());
+app.use(cors());
+app.use(express.json({ limit: "1mb" }));
 
-app.disable("x-powered-by");
+function detectPlatform(url) {
+  try {
+    const host = new URL(url).hostname.toLowerCase();
 
-app.use(helmet({
-  crossOriginResourcePolicy: { policy: "cross-origin" }
-}));
+    if (host.includes("tiktok.com")) return "TikTok";
+    if (host.includes("instagram.com")) return "Instagram";
+    if (host.includes("youtube.com") || host === "youtu.be") return "YouTube";
+    if (host.includes("facebook.com") || host === "fb.watch") return "Facebook";
 
-app.use(express.json({ limit: "10kb" }));
+    return null;
+  } catch {
+    return null;
+  }
+}
 
-const apiLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  limit: 30,
-  standardHeaders: "draft-7",
-  legacyHeaders: false
-});
-
-app.use("/api/", apiLimiter);
-
-// Vérification du serveur
-app.get("/api/health", (_req, res) => {
+app.get("/api/health", (req, res) => {
   res.json({
     ok: true,
     service: "VideoSave",
@@ -40,30 +33,34 @@ app.get("/api/health", (_req, res) => {
   });
 });
 
-// Analyse : en attente d'une intégration autorisée
-app.get("/api/info", (_req, res) => {
-  res.status(503).json({
-    ok: false,
-    error: "Le service d'analyse n'est pas encore configuré."
+app.post("/api/info", (req, res) => {
+  const { url } = req.body || {};
+  const platform = typeof url === "string" ? detectPlatform(url) : null;
+
+  if (!platform) {
+    return res.status(400).json({
+      ok: false,
+      error: "Lien non reconnu ou invalide."
+    });
+  }
+
+  return res.json({
+    ok: true,
+    platform,
+    status: "detected",
+    downloadAvailable: false,
+    message: "Plateforme détectée. Une connexion autorisée est nécessaire pour analyser et télécharger le fichier."
   });
 });
 
-// Téléchargement : en attente d'une intégration autorisée
-app.get("/api/download", (_req, res) => {
-  res.status(503).json({
+app.post("/api/download", (req, res) => {
+  res.status(501).json({
     ok: false,
-    error: "Le service de téléchargement autorisé n'est pas encore configuré."
+    error: "Le téléchargement autorisé n'est pas encore configuré.",
+    message: "Cette fonction sera activée avec une source de fichier autorisée."
   });
 });
 
-// Fichiers du site
-app.use(express.static(PUBLIC_DIR));
-
-app.get("*", (_req, res) => {
-  res.sendFile(path.join(PUBLIC_DIR, "index.html"));
-});
-
-// Démarrage
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`VideoSave démarré sur le port ${PORT}`);
+app.listen(PORT, () => {
+  console.log(`VideoSave est lancé sur le port ${PORT}`);
 });
