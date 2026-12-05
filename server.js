@@ -2,6 +2,7 @@
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
+const { execFile } = require("child_process");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -12,12 +13,18 @@ app.use(express.json({ limit: "1mb" }));
 
 function detectPlatform(url) {
   try {
-    const host = new URL(url).hostname.toLowerCase();
+    const parsed = new URL(url);
 
-    if (host.includes("tiktok.com")) return "TikTok";
-    if (host.includes("instagram.com")) return "Instagram";
-    if (host.includes("youtube.com") || host === "youtu.be") return "YouTube";
-    if (host.includes("facebook.com") || host === "fb.watch") return "Facebook";
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      return null;
+    }
+
+    const host = parsed.hostname.toLowerCase();
+
+    if (host === "tiktok.com" || host.endsWith(".tiktok.com")) return "TikTok";
+    if (host === "instagram.com" || host.endsWith(".instagram.com")) return "Instagram";
+    if (host === "youtube.com" || host.endsWith(".youtube.com") || host === "youtu.be") return "YouTube";
+    if (host === "facebook.com" || host.endsWith(".facebook.com") || host === "fb.watch") return "Facebook";
 
     return null;
   } catch {
@@ -25,11 +32,28 @@ function detectPlatform(url) {
   }
 }
 
+function checkFFmpeg(callback) {
+  execFile("ffmpeg", ["-version"], { timeout: 5000 }, (error, stdout) => {
+    if (error) {
+      return callback(false, null);
+    }
+
+    const version = stdout.match(/ffmpeg version ([^\s]+)/);
+    callback(true, version ? version[1] : "installé");
+  });
+}
+
 app.get("/api/health", (req, res) => {
-  res.json({
-    ok: true,
-    service: "VideoSave",
-    status: "online"
+  checkFFmpeg((available, version) => {
+    res.json({
+      ok: true,
+      service: "VideoSave",
+      status: "online",
+      ffmpeg: {
+        available,
+        version
+      }
+    });
   });
 });
 
@@ -44,20 +68,20 @@ app.post("/api/info", (req, res) => {
     });
   }
 
-  return res.json({
+  res.json({
     ok: true,
     platform,
     status: "detected",
     downloadAvailable: false,
-    message: "Plateforme détectée. Une connexion autorisée est nécessaire pour analyser et télécharger le fichier."
+    message: "Une source vidéo autorisée est nécessaire pour poursuivre."
   });
 });
 
 app.post("/api/download", (req, res) => {
   res.status(501).json({
     ok: false,
-    error: "Le téléchargement autorisé n'est pas encore configuré.",
-    message: "Cette fonction sera activée avec une source de fichier autorisée."
+    error: "Téléchargement non configuré.",
+    message: "Une source de fichier autorisée est nécessaire."
   });
 });
 
