@@ -942,16 +942,13 @@
 
     
 function detectPlatform(url) {
-  const value = url.toLowerCase();
-
-  if (value.includes('youtube.com') || value.includes('youtu.be')) return 'YouTube';
-  if (value.includes('tiktok.com')) return 'TikTok';
-  if (value.includes('facebook.com') || value.includes('fb.watch')) return 'Facebook';
-  if (value.includes('instagram.com')) return 'Instagram';
-
-  return 'Lien vidéo';
+      const value = url.toLowerCase();
+      if (value.includes('youtube.com') || value.includes('youtu.be')) return 'YouTube';
+      if (value.includes('tiktok.com')) return 'TikTok';
+      if (value.includes('facebook.com') || value.includes('fb.watch')) return 'Facebook';
+      if (value.includes('instagram.com')) return 'Instagram';
+      return 'Lien vidéo';
 }
-
 
     form.addEventListener('submit', function(e) {
   e.preventDefault();
