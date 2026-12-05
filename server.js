@@ -76,13 +76,14 @@ app.post("/api/info", (req, res) => {
   });
 });
 
-app.post("/api/download", (req, res) => {
 app.get("/api/info-test", (req, res) => {
   res.json({
     ok: true,
     message: "La route API fonctionne correctement."
   });
 });
+
+app.post("/api/download", (req, res) => {
   res.status(501).json({
     ok: false,
     error: "Téléchargement non configuré.",
