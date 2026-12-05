@@ -924,101 +924,63 @@
   </footer>
 
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-  // Menu mobile : ne bloque pas le reste du site s'il manque.
-  const menuBtn = document.getElementById('menuBtn');
-  const mobilePanel = document.getElementById('mobilePanel');
 
-  if (menuBtn && mobilePanel) {
-    menuBtn.addEventListener('click', function () {
-      mobilePanel.classList.toggle('open');
-    });
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("downloadForm");
+  const input = document.getElementById("videoUrl");
+  const resultBox = document.getElementById("resultBox");
+  const platformBadge = document.getElementById("platformBadge");
+  const resultName = document.getElementById("resultName");
 
-    document.querySelectorAll('.mobile-panel a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        mobilePanel.classList.remove('open');
+  if (!form || !input || !resultBox || !platformBadge || !resultName) {
+    console.error("VideoSave : formulaire introuvable.");
+    return;
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const url = input.value.trim();
+
+    if (!url) {
+      alert("Colle d'abord un lien vidéo.");
+      return;
+    }
+
+    resultName.textContent = "Analyse en cours...";
+    platformBadge.textContent = "VideoSave";
+    resultBox.classList.add("show");
+
+    try {
+      const response = await fetch("/api/info", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ url })
       });
-    });
-  }
 
-  // Analyse du lien vidéo.
-  const form = document.getElementById('downloadForm');
-  const input = document.getElementById('videoUrl');
-  const resultBox = document.getElementById('resultBox');
-  const platformBadge = document.getElementById('platformBadge');
-  const resultName = document.getElementById('resultName');
+      const data = await response.json();
 
-  function detectPlatform(url) {
-    const value = url.toLowerCase();
-
-    if (value.includes('youtube.com') || value.includes('youtu.be')) {
-      return 'YouTube';
-    }
-    if (value.includes('tiktok.com')) {
-      return 'TikTok';
-    }
-    if (value.includes('instagram.com')) {
-      return 'Instagram';
-    }
-    if (value.includes('facebook.com') || value.includes('fb.watch')) {
-      return 'Facebook';
-    }
-    return 'Lien vidéo';
-  }
-
-  if (form && input && resultBox && platformBadge && resultName) {
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
-
-      const url = input.value.trim();
-
-      if (!url) {
-        alert('Veuillez coller un lien vidéo.');
-        return;
+      if (!response.ok || !data.ok) {
+        throw new Error(data.error || "Analyse impossible.");
       }
 
-      let parsedUrl;
-
-      try {
-        parsedUrl = new URL(url);
-      } catch (error) {
-        alert('Veuillez entrer une adresse URL valide.');
-        return;
-      }
-
-      if (parsedUrl.protocol !== 'https:' && parsedUrl.protocol !== 'http:') {
-        alert('Veuillez utiliser un lien commençant par https:// ou http://');
-        return;
-      }
-
-      const platform = detectPlatform(url);
-
-      platformBadge.textContent = platform;
+      platformBadge.textContent = data.platform;
       resultName.textContent =
-        platform === 'Lien vidéo'
-          ? 'Lien analysé'
-          : 'Lien ' + platform + ' détecté';
+        data.message || "Plateforme détectée.";
 
-      resultBox.classList.add('show');
-    });
-  } else {
-    console.error('VideoSave : un élément du formulaire est introuvable.');
-  }
-
-  // Sélection du format.
-  document.querySelectorAll('.quality').forEach(function (button) {
-    button.addEventListener('click', function () {
-      const quality = button.getAttribute('data-quality');
-
-      alert(
-        'Format sélectionné : ' + quality +
-        '. Le téléchargement réel nécessite encore une intégration autorisée au serveur.'
-      );
-    });
+      resultBox.classList.add("show");
+    } catch (error) {
+      resultName.textContent = error.message;
+      platformBadge.textContent = "Erreur";
+      resultBox.classList.add("show");
+    }
   });
 
-  console.log('VideoSave : JavaScript chargé correctement.');
+  console.log("VideoSave : connexion au serveur prête.");
 });
+
 </script>  
 </body>
 </html>
