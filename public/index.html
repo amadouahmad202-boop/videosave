@@ -923,58 +923,102 @@
     </div>
   </footer>
 
-  <script>
-    const menuBtn = document.getElementById('menuBtn');
-    console.log('JavaScript fonctionne');
-    const mobilePanel = document.getElementById('mobilePanel');
-    menuBtn.addEventListener('click', () => {
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Menu mobile : ne bloque pas le reste du site s'il manque.
+  const menuBtn = document.getElementById('menuBtn');
+  const mobilePanel = document.getElementById('mobilePanel');
+
+  if (menuBtn && mobilePanel) {
+    menuBtn.addEventListener('click', function () {
       mobilePanel.classList.toggle('open');
     });
 
-    document.querySelectorAll('.mobile-panel a').forEach(link => {
-      link.addEventListener('click', () => mobilePanel.classList.remove('open'));
-    });
-
-    const form = document.getElementById('downloadForm');
-    const input = document.getElementById('videoUrl');
-    const resultBox = document.getElementById('resultBox');
-    const platformBadge = document.getElementById('platformBadge');
-    const resultName = document.getElementById('resultName');
-
-    
-function detectPlatform(url) {
-      const value = url.toLowerCase();
-      if (value.includes('youtube.com') || value.includes('youtu.be')) return 'YouTube';
-      if (value.includes('tiktok.com')) return 'TikTok';
-      if (value.includes('facebook.com') || value.includes('fb.watch')) return 'Facebook';
-      if (value.includes('instagram.com')) return 'Instagram';
-      return 'Lien vidéo';
-}
-
-    form.addEventListener('submit', function(e) {
-  e.preventDefault();
-
-  const url = input.value.trim();
-
-  if (!url) {
-    alert('Veuillez coller un lien vidéo.');
-    return;
-  }
-
-  const platform = detectPlatform(url);
-
-  platformBadge.textContent = platform;
-  resultName.textContent = platform === 'Lien vidéo' ? 'Lien analysé' : 'Lien ' + platform + ' détecté';
-
-  resultBox.classList.add('show');
-});
-
-    document.querySelectorAll('.quality').forEach(button => {
-      button.addEventListener('click', () => {
-        const quality = button.getAttribute('data-quality');
-        alert('Format sélectionné : ' + quality + '. Connecte cette action à ton endpoint serveur /api/download pour activer le téléchargement réel.');
+    document.querySelectorAll('.mobile-panel a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        mobilePanel.classList.remove('open');
       });
     });
-  </script>
+  }
+
+  // Analyse du lien vidéo.
+  const form = document.getElementById('downloadForm');
+  const input = document.getElementById('videoUrl');
+  const resultBox = document.getElementById('resultBox');
+  const platformBadge = document.getElementById('platformBadge');
+  const resultName = document.getElementById('resultName');
+
+  function detectPlatform(url) {
+    const value = url.toLowerCase();
+
+    if (value.includes('youtube.com') || value.includes('youtu.be')) {
+      return 'YouTube';
+    }
+    if (value.includes('tiktok.com')) {
+      return 'TikTok';
+    }
+    if (value.includes('instagram.com')) {
+      return 'Instagram';
+    }
+    if (value.includes('facebook.com') || value.includes('fb.watch')) {
+      return 'Facebook';
+    }
+    return 'Lien vidéo';
+  }
+
+  if (form && input && resultBox && platformBadge && resultName) {
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const url = input.value.trim();
+
+      if (!url) {
+        alert('Veuillez coller un lien vidéo.');
+        return;
+      }
+
+      let parsedUrl;
+
+      try {
+        parsedUrl = new URL(url);
+      } catch (error) {
+        alert('Veuillez entrer une adresse URL valide.');
+        return;
+      }
+
+      if (parsedUrl.protocol !== 'https:' && parsedUrl.protocol !== 'http:') {
+        alert('Veuillez utiliser un lien commençant par https:// ou http://');
+        return;
+      }
+
+      const platform = detectPlatform(url);
+
+      platformBadge.textContent = platform;
+      resultName.textContent =
+        platform === 'Lien vidéo'
+          ? 'Lien analysé'
+          : 'Lien ' + platform + ' détecté';
+
+      resultBox.classList.add('show');
+    });
+  } else {
+    console.error('VideoSave : un élément du formulaire est introuvable.');
+  }
+
+  // Sélection du format.
+  document.querySelectorAll('.quality').forEach(function (button) {
+    button.addEventListener('click', function () {
+      const quality = button.getAttribute('data-quality');
+
+      alert(
+        'Format sélectionné : ' + quality +
+        '. Le téléchargement réel nécessite encore une intégration autorisée au serveur.'
+      );
+    });
+  });
+
+  console.log('VideoSave : JavaScript chargé correctement.');
+});
+</script>  
 </body>
 </html>
