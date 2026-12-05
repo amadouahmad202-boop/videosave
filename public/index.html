@@ -929,7 +929,8 @@
 
 <script>
 
-document.addEventListener("DOMContentLoaded", () => {
+
+function initialiserVideoSave() {
   const form = document.getElementById("downloadForm");
   const input = document.getElementById("videoUrl");
   const resultBox = document.getElementById("resultBox");
@@ -937,22 +938,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const resultName = document.getElementById("resultName");
 
   if (!form || !input || !resultBox || !platformBadge || !resultName) {
-    console.error("VideoSave : formulaire introuvable.");
+    console.error("VideoSave : élément HTML introuvable.");
     return;
   }
 
-  form.addEventListener("submit", async (event) => {
+  form.addEventListener("submit", async function(event) {
     event.preventDefault();
+    event.stopPropagation();
 
     const url = input.value.trim();
 
     if (!url) {
-      alert("Colle d'abord un lien vidéo.");
+      resultName.textContent = "Colle d'abord un lien vidéo.";
+      resultBox.classList.add("show");
       return;
     }
 
-    resultName.textContent = "Analyse en cours...";
     platformBadge.textContent = "VideoSave";
+    resultName.textContent = "Analyse en cours...";
     resultBox.classList.add("show");
 
     try {
@@ -961,7 +964,7 @@ document.addEventListener("DOMContentLoaded", () => {
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ url })
+        body: JSON.stringify({ url: url })
       });
 
       const data = await response.json();
@@ -971,19 +974,21 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       platformBadge.textContent = data.platform;
-      resultName.textContent =
-        data.message || "Plateforme détectée.";
-
-      resultBox.classList.add("show");
+      resultName.textContent = data.message;
     } catch (error) {
-      resultName.textContent = error.message;
       platformBadge.textContent = "Erreur";
-      resultBox.classList.add("show");
+      resultName.textContent = error.message;
     }
   });
 
-  console.log("VideoSave : connexion au serveur prête.");
-});
+  console.log("VideoSave : formulaire connecté.");
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initialiserVideoSave);
+} else {
+  initialiserVideoSave();
+}
 
 </script>  
 </body>
