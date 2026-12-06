@@ -12,7 +12,7 @@ const net = require("net");
 const { Readable, Transform } = require("stream");
 const { pipeline } = require("stream/promises");
 const { randomUUID } = require("crypto");
-
+require("dns").setDefaultResultOrder("ipv4first");
 const app = express();
 const PORT = process.env.PORT || 3000;
 const MAX_VIDEO_SIZE = 100 * 1024 * 1024;
@@ -143,12 +143,16 @@ async function validateDirectUrl(value) {
       throw new Error("Impossible de trouver le serveur du lien.");
     }
 
-    if (
-      !addresses.length ||
-      addresses.some(item => !isPublicIP(item.address))
-    ) {
-      throw new Error("Le serveur du lien n'est pas autorisé.");
-    }
+    const ipv4Addresses = addresses.filter(
+  item => net.isIP(item.address) === 4
+);
+
+if (
+  ipv4Addresses.length === 0 ||
+  ipv4Addresses.some(item => !isPublicIPv4(item.address))
+) {
+  throw new Error("Le serveur du lien n'est pas autorisé.");
+}
   }
 
   return parsed;
