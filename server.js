@@ -357,7 +357,83 @@ async function getTikTokInfo(videoUrl) {
     };
   }
 }
+// Aperçu officiel Facebook et Instagram
+async function getMetaEmbedInfo(platform, videoUrl) {
+  let parsed;
 
+  try {
+    parsed = new URL(videoUrl);
+  } catch {
+    return {
+      available: false,
+      message: "Adresse invalide."
+    };
+  }
+
+  const host = parsed.hostname.toLowerCase();
+
+  const allowedHosts = platform === "Instagram"
+    ? ["instagram.com", "www.instagram.com"]
+    : [
+        "facebook.com",
+        "www.facebook.com",
+        "m.facebook.com",
+        "fb.watch"
+      ];
+
+  if (!allowedHosts.includes(host)) {
+    return {
+      available: false,
+      message: "Cette adresse n'est pas prise en charge."
+    };
+  }
+
+  const endpoint = platform === "Instagram"
+    ? "instagram_oembed"
+    : "oembed_post";
+
+  try {
+    const apiUrl = new URL(
+      `https://graph.facebook.com/v27.0/${endpoint}`
+    );
+
+    apiUrl.searchParams.set("url", parsed.toString());
+    apiUrl.searchParams.set("omitscript", "true");
+
+    const response = await fetch(apiUrl, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(12000)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.html) {
+      console.error("Erreur Meta oEmbed:", data.error?.message);
+
+      return {
+        available: false,
+        message: "Meta ne permet pas de récupérer l'aperçu de ce contenu."
+      };
+    }
+
+    return {
+      available: true,
+      provider: data.provider_name || platform,
+      type: data.type || "rich",
+      embedHtml: data.html,
+      width: data.width || null,
+      height: data.height || null
+    };
+
+  } catch (error) {
+    console.error("Erreur Meta oEmbed:", error.message);
+
+    return {
+      available: false,
+      message: "Impossible de charger l'aperçu pour le moment."
+    };
+  }
+}
 // Identifiant YouTube
 function getYouTubeVideoId(url) {
   try {
