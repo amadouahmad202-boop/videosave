@@ -229,10 +229,44 @@
               throw new Error((data && data.error) || "Analyse impossible pour ce lien.");
             }
             platformBadge.textContent = data.platform || "Lien reconnu";
-            resultName.textContent = data.message || "Le lien a été analysé.";
-            resultMessage.textContent = data.downloadAvailable
-              ? "Le serveur indique qu’une fonction est disponible. Suis les instructions affichées par le service."
-              : "Le lien est reconnu, mais le téléchargement direct depuis cette plateforme n’est pas activé. Tu peux convertir un fichier que tu possèdes.";
+
+if (data.platform === "YouTube" && data.video) {
+  resultName.textContent = data.video.title || "Vidéo YouTube";
+
+  resultMessage.textContent =
+    "Chaîne : " + (data.video.channel || "Non disponible") +
+    ". Les informations publiques ont été récupérées. " +
+    "Le téléchargement direct n'est pas encore activé.";
+
+  let preview = document.getElementById("youtubePreview");
+
+  if (!preview) {
+    preview = document.createElement("div");
+    preview.id = "youtubePreview";
+    preview.style.marginTop = "12px";
+    preview.style.display = "grid";
+    preview.style.gridTemplateColumns = "110px 1fr";
+    preview.style.gap = "12px";
+    preview.style.alignItems = "start";
+    resultBox.appendChild(preview);
+  }
+
+  preview.replaceChildren();
+
+  if (data.video.thumbnail) {
+    const image = document.createElement("img");
+    image.src = data.video.thumbnail;
+    image.alt = "Miniature de la vidéo";
+    image.style.width = "110px";
+    image.style.borderRadius = "10px";
+    image.style.objectFit = "cover";
+    preview.appendChild(image);
+  }
+} else {
+  resultName.textContent = data.message || "Le lien a été analysé.";
+  resultMessage.textContent =
+    "Le lien est reconnu, mais le téléchargement direct n'est pas activé.";
+}
           } catch (error) {
             platformBadge.textContent = "Erreur";
             resultName.textContent = "L’analyse n’a pas abouti";
