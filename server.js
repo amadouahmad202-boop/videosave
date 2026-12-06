@@ -12,7 +12,9 @@ const net = require("net");
 const { Readable, Transform } = require("stream");
 const { pipeline } = require("stream/promises");
 const { randomUUID } = require("crypto");
+
 require("dns").setDefaultResultOrder("ipv4first");
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 const MAX_VIDEO_SIZE = 100 * 1024 * 1024;
@@ -39,6 +41,7 @@ app.use(
         ],
         frameSrc: [
           "'self'",
+          "https://www.tiktok.com",
           "https://googleads.g.doubleclick.net",
           "https://tpc.googlesyndication.com"
         ],
@@ -59,7 +62,10 @@ app.use(express.static(path.join(__dirname, "public")));
 function isPublicIPv4(ip) {
   const parts = ip.split(".").map(Number);
 
-  if (parts.length !== 4 || parts.some(n => !Number.isInteger(n) || n < 0 || n > 255)) {
+  if (
+    parts.length !== 4 ||
+    parts.some(n => !Number.isInteger(n) || n < 0 || n > 255)
+  ) {
     return false;
   }
 
@@ -87,10 +93,6 @@ function isPublicIP(ip) {
   if (version === 4) return isPublicIPv4(ip);
 
   if (version === 6) {
-    const normalized = ip.toLowerCase();
-
-    // Pour cette première version, on refuse les adresses IPv6.
-    // Les adresses IPv4 publiques sont prises en charge.
     return false;
   }
 
@@ -140,23 +142,22 @@ async function validateDirectUrl(value) {
     }
 
     const ipv4Addresses = addresses.filter(
-  item => net.isIP(item.address) === 4
-);
+      item => net.isIP(item.address) === 4
+    );
 
-if (
-  ipv4Addresses.length === 0 ||
-  ipv4Addresses.some(item => !isPublicIPv4(item.address))
-) {
-  throw new Error("Le serveur du lien n'est pas autorisé.");
-}
+    if (
+      ipv4Addresses.length === 0 ||
+      ipv4Addresses.some(item => !isPublicIPv4(item.address))
+    ) {
+      throw new Error("Le serveur du lien n'est pas autorisé.");
+    }
   }
 
   return parsed;
 }
 
 // Vérification du fichier MP4 distant
-async function inspectDirectVideo(value) 
-{
+async function inspectDirectVideo(value) {
   const parsed = await validateDirectUrl(value);
 
   let response;
@@ -194,7 +195,6 @@ async function inspectDirectVideo(value)
     throw new Error("Cette adresse ne semble pas pointer vers une vidéo MP4.");
   }
 
-  // Vérification de la signature réelle du fichier MP4.
   const reader = response.body.getReader();
   let header = new Uint8Array(0);
 
@@ -241,7 +241,8 @@ async function inspectDirectVideo(value)
     size: size || null,
     contentType
   };
-    }
+}
+
 // Reconnaissance des plateformes
 function detectPlatform(url) {
   try {
@@ -251,25 +252,104 @@ function detectPlatform(url) {
 
     const host = parsed.hostname.toLowerCase();
 
-    if (host === "tiktok.com" || host.endsWith(".tiktok.com")) return "TikTok";
+    if (host === "tiktok.com" || host.endsWith(".tiktok.com")) {
+      return "TikTok";
+    }
 
-    if (host === "instagram.com" || host.endsWith(".instagram.com")) return "Instagram";
+    if (host === "instagram.com" || host.endsWith(".instagram.com")) {
+      return "Instagram";
+    }
 
     if (
       host === "youtube.com" ||
       host.endsWith(".youtube.com") ||
       host === "youtu.be"
-    ) return "YouTube";
+    ) {
+      return "YouTube";
+    }
 
     if (
       host === "facebook.com" ||
       host.endsWith(".facebook.com") ||
       host === "fb.watch"
-    ) return "Facebook";
+    ) {
+      return "Facebook";
+    }
 
     return null;
   } catch {
     return null;
+  }
+}
+
+// Informations d'intégration officielle TikTok
+async function getTikTokInfo(videoUrl) {
+  let parsed;
+
+  try {
+    parsed = new URL(videoUrl);
+  } catch {
+    return {
+      available: false,
+      message: "Adresse TikTok invalide."
+    };
+  }
+
+  const allowedHosts = [
+    "tiktok.com",
+    "www.tiktok.com",
+    "m.tiktok.com",
+    "vm.tiktok.com",
+    "vt.tiktok.com"
+  ];
+
+  if (!allowedHosts.includes(parsed.hostname.toLowerCase())) {
+    return {
+      available: false,
+      message: "Cette adresse TikTok n'est pas prise en charge."
+    };
+  }
+
+  try {
+    const oembedUrl = new URL("https://www.tiktok.com/oembed");
+    oembedUrl.searchParams.set("url", parsed.toString());
+
+    const response = await fetch(oembedUrl, {
+      headers: {
+        Accept: "application/json"
+      },
+      signal: AbortSignal.timeout(12000)
+    });
+
+    if (!response.ok) {
+      return {
+        available: false,
+        message: "TikTok ne permet pas de récupérer l'aperçu de cette vidéo."
+      };
+    }
+
+    const data = await response.json();
+    const videoId = String(data.embed_product_id || "");
+
+    if (!/^\d+$/.test(videoId)) {
+      return {
+        available: false,
+        message: "L'identifiant de la vidéo TikTok n'a pas été fourni."
+      };
+    }
+
+    return {
+      available: true,
+      embedUrl:
+        `https://www.tiktok.com/player/v1/${videoId}?description=1&music_info=1`
+    };
+  } catch (error) {
+    console.error("Erreur TikTok oEmbed:", error.message);
+
+    return {
+      available: false,
+      message: "Impossible de charger l'aperçu TikTok pour le moment."
+    };
   }
 }
 
@@ -403,10 +483,9 @@ app.post("/api/info", async (req, res) => {
   }
 
   const cleanUrl = url.trim();
-
   const platform = detectPlatform(cleanUrl);
 
-  // Les liens des plateformes sont reconnus séparément.
+  // Les liens directs MP4 sont traités séparément.
   if (!platform) {
     try {
       const video = await inspectDirectVideo(cleanUrl);
@@ -430,6 +509,24 @@ app.post("/api/info", async (req, res) => {
       });
     }
   }
+
+  // Aperçu officiel TikTok
+  if (platform === "TikTok") {
+    const info = await getTikTokInfo(cleanUrl);
+
+    return res.json({
+      ok: true,
+      platform: "TikTok",
+      status: "detected",
+      video: info.available ? info : null,
+      downloadAvailable: false,
+      message: info.available
+        ? "Vidéo TikTok reconnue. L'aperçu officiel est disponible."
+        : info.message
+    });
+  }
+
+  // Informations YouTube
   if (platform === "YouTube") {
     const videoId = getYouTubeVideoId(cleanUrl);
 
@@ -486,6 +583,7 @@ app.get("/api/download-direct", async (req, res) => {
 
     if (!response.ok || !response.body) {
       await response.body?.cancel();
+
       return res.status(422).json({
         ok: false,
         error: "Impossible de récupérer le fichier vidéo."
@@ -494,19 +592,23 @@ app.get("/api/download-direct", async (req, res) => {
 
     if (response.status >= 300 && response.status < 400) {
       await response.body.cancel();
+
       return res.status(400).json({
         ok: false,
         error: "Redirection non autorisée."
       });
     }
 
-    const contentType = (response.headers.get("content-type") || "").toLowerCase();
+    const contentType = (
+      response.headers.get("content-type") || ""
+    ).toLowerCase();
 
     if (
       !contentType.includes("video/mp4") &&
       !contentType.includes("application/octet-stream")
     ) {
       await response.body.cancel();
+
       return res.status(400).json({
         ok: false,
         error: "Le fichier reçu n'est pas un MP4 reconnu."
@@ -517,6 +619,7 @@ app.get("/api/download-direct", async (req, res) => {
 
     if (remoteSize > MAX_VIDEO_SIZE) {
       await response.body.cancel();
+
       return res.status(413).json({
         ok: false,
         error: "La vidéo dépasse la limite de 100 Mo."
@@ -524,7 +627,10 @@ app.get("/api/download-direct", async (req, res) => {
     }
 
     res.setHeader("Content-Type", "video/mp4");
-    res.setHeader("Content-Disposition", 'attachment; filename="videosave.mp4"');
+    res.setHeader(
+      "Content-Disposition",
+      'attachment; filename="videosave.mp4"'
+    );
 
     let total = 0;
 
@@ -533,7 +639,9 @@ app.get("/api/download-direct", async (req, res) => {
         total += chunk.length;
 
         if (total > MAX_VIDEO_SIZE) {
-          return callback(new Error("La vidéo dépasse la limite de 100 Mo."));
+          return callback(
+            new Error("La vidéo dépasse la limite de 100 Mo.")
+          );
         }
 
         callback(null, chunk);
@@ -606,7 +714,10 @@ app.post("/api/convert/:format", (req, res) => {
     }
 
     const inputPath = req.file.path;
-    const outputPath = path.join(os.tmpdir(), `${randomUUID()}.${format}`);
+    const outputPath = path.join(
+      os.tmpdir(),
+      `${randomUUID()}.${format}`
+    );
 
     let args;
 
@@ -648,16 +759,20 @@ app.post("/api/convert/:format", (req, res) => {
         });
       }
 
-      res.download(outputPath, `videosave.${format}`, downloadError => {
-        removeFile(outputPath);
+      res.download(
+        outputPath,
+        `videosave.${format}`,
+        downloadError => {
+          removeFile(outputPath);
 
-        if (downloadError && !res.headersSent) {
-          res.status(500).json({
-            ok: false,
-            error: "Erreur pendant le téléchargement."
-          });
+          if (downloadError && !res.headersSent) {
+            res.status(500).json({
+              ok: false,
+              error: "Erreur pendant le téléchargement."
+            });
+          }
         }
-      });
+      );
     });
   });
 });
@@ -677,4 +792,3 @@ app.use((err, req, res, next) => {
 app.listen(PORT, () => {
   console.log(`VideoSave est lancé sur le port ${PORT}`);
 });
- 
