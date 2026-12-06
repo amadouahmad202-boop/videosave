@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -137,7 +136,7 @@
             <p class="result-message" id="resultMessage">L’analyse indiquera si le lien est reconnu. Elle ne télécharge pas automatiquement une vidéo depuis une plateforme.</p>
           </div>
         </div>
-        <div class="convert-card">
+        <div class="convert-card" id="convertir">
           <div class="convert-head"><span class="convert-icon">⇩</span><h3>Convertir une vidéo</h3></div>
           <p>Choisis une vidéo enregistrée sur ton téléphone ou ton ordinateur. Envoie uniquement les fichiers que tu possèdes ou que tu es autorisé à utiliser.</p>
           <form id="convertForm">
@@ -480,6 +479,27 @@
             resultName.textContent = data.message || "Le lien a été analysé.";
             resultMessage.textContent =
               "Le lien est reconnu, mais le téléchargement direct n'est pas disponible pour cette adresse.";
+          }
+
+          // Guide sûr pour les plateformes qui ne fournissent pas de lien MP4 direct.
+          if (data.downloadGuide) {
+            const guide = document.createElement("div");
+            guide.className = "result-message";
+            guide.style.marginTop = "14px";
+            guide.textContent = data.downloadGuide;
+
+            const convertLink = document.createElement("a");
+            convertLink.className = "btn btn-soft";
+            convertLink.href = "#convertir";
+            convertLink.textContent = "J’ai déjà le fichier — le convertir";
+            convertLink.style.display = "inline-flex";
+            convertLink.style.marginTop = "10px";
+            convertLink.style.width = "100%";
+            convertLink.style.justifyContent = "center";
+
+            guide.appendChild(document.createElement("br"));
+            guide.appendChild(convertLink);
+            resultBox.appendChild(guide);
           }
             
         } catch (error) {
