@@ -632,7 +632,37 @@ app.post("/api/info", async (req, res) => {
         : info.message
     });
   }
+  // Aperçu officiel Instagram
+  if (platform === "Instagram") {
+    const info = await getMetaEmbedInfo("Instagram", cleanUrl);
 
+    return res.json({
+      ok: true,
+      platform: "Instagram",
+      status: "detected",
+      video: info.available ? info : null,
+      downloadAvailable: false,
+      message: info.available
+        ? "Contenu Instagram reconnu. L'aperçu officiel est disponible."
+        : info.message
+    });
+  }
+
+  // Aperçu officiel Facebook
+  if (platform === "Facebook") {
+    const info = await getMetaEmbedInfo("Facebook", cleanUrl);
+
+    return res.json({
+      ok: true,
+      platform: "Facebook",
+      status: "detected",
+      video: info.available ? info : null,
+      downloadAvailable: false,
+      message: info.available
+        ? "Contenu Facebook reconnu. L'aperçu officiel est disponible."
+        : info.message
+    });
+  }
   return res.json({
     ok: true,
     platform,
