@@ -283,6 +283,7 @@ function detectPlatform(url) {
 }
 
 // Informations d'intégration officielle TikTok
+
 async function getTikTokInfo(videoUrl) {
   let parsed;
 
@@ -315,20 +316,19 @@ async function getTikTokInfo(videoUrl) {
     oembedUrl.searchParams.set("url", parsed.toString());
 
     const response = await fetch(oembedUrl, {
-      headers: {
-        Accept: "application/json"
-      },
+      headers: { Accept: "application/json" },
       signal: AbortSignal.timeout(12000)
     });
 
     if (!response.ok) {
       return {
         available: false,
-        message: "TikTok ne permet pas de récupérer l'aperçu de cette vidéo."
+        message: "TikTok ne permet pas de récupérer les informations de cette vidéo."
       };
     }
 
     const data = await response.json();
+
     const videoId = String(data.embed_product_id || "");
 
     if (!/^\d+$/.test(videoId)) {
@@ -340,15 +340,20 @@ async function getTikTokInfo(videoUrl) {
 
     return {
       available: true,
+      title: data.title || "Vidéo TikTok",
+      authorName: data.author_name || "Créateur TikTok",
+      authorUrl: data.author_url || null,
+      thumbnail: data.thumbnail_url || null,
       embedUrl:
         `https://www.tiktok.com/player/v1/${videoId}?description=1&music_info=1`
     };
+
   } catch (error) {
     console.error("Erreur TikTok oEmbed:", error.message);
 
     return {
       available: false,
-      message: "Impossible de charger l'aperçu TikTok pour le moment."
+      message: "Impossible de charger les informations TikTok pour le moment."
     };
   }
 }
