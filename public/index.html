@@ -200,9 +200,43 @@
   </footer>
 
 <script>
+  
   "use strict";
 
+  let metaEmbedScripts = {};
+
+  function chargerMetaScript(platform) {
+    const isInstagram = platform === "Instagram";
+
+    const scriptId = isInstagram
+      ? "videosave-instagram-embed"
+      : "videosave-facebook-sdk";
+
+    const scriptUrl = isInstagram
+      ? "https://www.instagram.com/embed.js"
+      : "https://connect.facebook.net/fr_FR/sdk.js#xfbml=1&version=v27.0";
+
+    if (document.getElementById(scriptId)) {
+      return metaEmbedScripts[platform] || Promise.resolve();
+    }
+
+    metaEmbedScripts[platform] = new Promise(function(resolve, reject) {
+      const script = document.createElement("script");
+      script.id = scriptId;
+      script.src = scriptUrl;
+      script.async = true;
+
+      script.onload = resolve;
+      script.onerror = reject;
+
+      document.body.appendChild(script);
+    });
+
+    return metaEmbedScripts[platform];
+  }
+
   function initialiserVideoSave() {
+
     const form = document.getElementById("downloadForm");
     const input = document.getElementById("videoUrl");
     const resultBox = document.getElementById("resultBox");
@@ -364,13 +398,90 @@
 
             resultBox.appendChild(preview);
 
-          // Cas 4 : autres plateformes ou liens reconnus
+                    // Cas 4 : aperçu officiel Facebook et Instagram
+          } else if (
+            (data.platform === "Facebook" ||
+             data.platform === "Instagram") &&
+            data.video
+          ) {
+
+            const video = data.video;
+            const platform = data.platform;
+
+            resultName.textContent = platform + " — Aperçu officiel";
+
+            resultMessage.textContent =
+              "Le contenu public est intégré depuis " +
+              platform +
+              ". Le téléchargement direct n'est pas disponible.";
+
+            const preview = document.createElement("div");
+            preview.id = "metaPreview";
+            preview.style.marginTop = "14px";
+            preview.style.width = "100%";
+            preview.style.overflow = "hidden";
+
+            if (platform === "Instagram") {
+              const embed = document.createElement("blockquote");
+              embed.className = "instagram-media";
+              embed.setAttribute("data-instgrm-permalink", url);
+              embed.setAttribute("data-instgrm-version", "14");
+              embed.style.width = "100%";
+              embed.style.maxWidth = "540px";
+              preview.appendChild(embed);
+
+            } else {
+              const embed = document.createElement("div");
+              embed.className = "fb-post";
+              embed.setAttribute("data-href", url);
+              embed.setAttribute("data-width", "500");
+              embed.setAttribute("data-show-text", "true");
+              preview.appendChild(embed);
+            }
+
+            resultBox.appendChild(preview);
+
+            chargerMetaScript(platform)
+              .then(function() {
+                if (platform === "Instagram" &&
+                    window.instgrm &&
+                    window.instgrm.Embeds) {
+                  window.instgrm.Embeds.process();
+                }
+
+                if (platform === "Facebook" &&
+                    window.FB &&
+                    window.FB.XFBML) {
+                  window.FB.XFBML.parse(preview);
+                }
+              })
+              .catch(function() {
+                const notice = document.createElement("p");
+                notice.className = "result-message";
+                notice.textContent =
+                  "L'aperçu officiel n'a pas pu être chargé. " +
+                  "Tu peux ouvrir le contenu directement sur " +
+                  platform + ".";
+
+                preview.appendChild(notice);
+              });
+
+            const originalLink = document.createElement("a");
+            originalLink.className = "original-link";
+            originalLink.href = url;
+            originalLink.target = "_blank";
+            originalLink.rel = "noopener noreferrer";
+            originalLink.textContent = "Ouvrir sur " + platform + " ↗";
+
+            preview.appendChild(originalLink);
+
+          // Cas 5 : autres plateformes ou liens reconnus
           } else {
             resultName.textContent = data.message || "Le lien a été analysé.";
             resultMessage.textContent =
               "Le lien est reconnu, mais le téléchargement direct n'est pas disponible pour cette adresse.";
           }
-
+            
         } catch (error) {
           platformBadge.textContent = "Erreur";
           resultName.textContent = "L’analyse n’a pas abouti";
