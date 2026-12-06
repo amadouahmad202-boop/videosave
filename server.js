@@ -116,10 +116,6 @@ async function validateDirectUrl(value) {
     throw new Error("Adresse vidéo non autorisée.");
   }
 
-  if (!parsed.pathname.toLowerCase().endsWith(".mp4")) {
-    throw new Error("Le lien doit pointer vers un fichier MP4.");
-  }
-
   const hostname = parsed.hostname.toLowerCase();
 
   if (
@@ -159,7 +155,8 @@ if (
 }
 
 // Vérification du fichier MP4 distant
-async function inspectDirectVideo(value) {
+async function inspectDirectVideo(value) 
+{
   const parsed = await validateDirectUrl(value);
 
   let response;
@@ -167,7 +164,7 @@ async function inspectDirectVideo(value) {
   try {
     response = await fetch(parsed, {
       method: "GET",
-      headers: { Range: "bytes=0-0" },
+      headers: { Range: "bytes=0-31" },
       redirect: "manual",
       signal: AbortSignal.timeout(12000)
     });
@@ -180,19 +177,51 @@ async function inspectDirectVideo(value) {
     throw new Error("Les redirections ne sont pas acceptées pour ce lien.");
   }
 
-  if (!response.ok) {
+  if (!response.ok || !response.body) {
     await response.body?.cancel();
     throw new Error("Le fichier vidéo est inaccessible.");
   }
 
-  const contentType = (response.headers.get("content-type") || "").toLowerCase();
+  const contentType = (
+    response.headers.get("content-type") || ""
+  ).toLowerCase();
 
   if (
     !contentType.includes("video/mp4") &&
     !contentType.includes("application/octet-stream")
   ) {
-    await response.body?.cancel();
+    await response.body.cancel();
     throw new Error("Cette adresse ne semble pas pointer vers une vidéo MP4.");
+  }
+
+  // Vérification de la signature réelle du fichier MP4.
+  const reader = response.body.getReader();
+  let header = new Uint8Array(0);
+
+  try {
+    while (header.length < 8) {
+      const { done, value } = await reader.read();
+
+      if (done) break;
+
+      const combined = new Uint8Array(header.length + value.length);
+      combined.set(header);
+      combined.set(value, header.length);
+      header = combined;
+    }
+  } finally {
+    await reader.cancel().catch(() => {});
+  }
+
+  const isMp4 =
+    header.length >= 8 &&
+    header[4] === 0x66 &&
+    header[5] === 0x74 &&
+    header[6] === 0x79 &&
+    header[7] === 0x70;
+
+  if (!isMp4) {
+    throw new Error("Le contenu reçu n'est pas un fichier MP4 valide.");
   }
 
   const contentRange = response.headers.get("content-range") || "";
@@ -203,8 +232,6 @@ async function inspectDirectVideo(value) {
     ? Number(rangeMatch[1])
     : Number(lengthHeader || 0);
 
-  await response.body?.cancel();
-
   if (size > MAX_VIDEO_SIZE) {
     throw new Error("La vidéo dépasse la limite de 100 Mo.");
   }
@@ -214,8 +241,7 @@ async function inspectDirectVideo(value) {
     size: size || null,
     contentType
   };
-}
-
+    }
 // Reconnaissance des plateformes
 function detectPlatform(url) {
   try {
