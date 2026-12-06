@@ -192,171 +192,258 @@
     </div>
     <div class="copyright">© 2026 VideoSave. Ce site n’est pas affilié à YouTube, TikTok, Facebook, Instagram ou Meta.</div>
   </footer>
-  <script>
-    "use strict";
-    function initialiserVideoSave() {
-      const form = document.getElementById("downloadForm");
-      const input = document.getElementById("videoUrl");
-      const resultBox = document.getElementById("resultBox");
-      const platformBadge = document.getElementById("platformBadge");
-      const resultName = document.getElementById("resultName");
-      const resultMessage = document.getElementById("resultMessage");
-      const analyzeButton = document.getElementById("analyzeButton");
-      const menuButton = document.getElementById("menuBtn");
-      const mobilePanel = document.getElementById("mobilePanel");
+  
+<script>
+  "use strict";
 
-      if (form && input && resultBox && platformBadge && resultName && resultMessage) {
-        form.addEventListener("submit", async function(event) {
-          event.preventDefault();
-          const url = input.value.trim();
-          if (!url) return;
-          resultBox.classList.add("show");
-          platformBadge.textContent = "VideoSave";
-          resultName.textContent = "Analyse en cours…";
-          resultMessage.textContent = "Le serveur vérifie le lien. Patiente un instant.";
-          analyzeButton.disabled = true;
-          analyzeButton.textContent = "Analyse…";
+  function initialiserVideoSave() {
+    const form = document.getElementById("downloadForm");
+    const input = document.getElementById("videoUrl");
+    const resultBox = document.getElementById("resultBox");
+    const platformBadge = document.getElementById("platformBadge");
+    const resultName = document.getElementById("resultName");
+    const resultMessage = document.getElementById("resultMessage");
+    const analyzeButton = document.getElementById("analyzeButton");
+    const menuButton = document.getElementById("menuBtn");
+    const mobilePanel = document.getElementById("mobilePanel");
+
+    if (form && input && resultBox && platformBadge && resultName && resultMessage) {
+      form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const url = input.value.trim();
+        if (!url) return;
+
+        const oldPreview = document.getElementById("youtubePreview");
+        if (oldPreview) oldPreview.remove();
+
+        const oldDownload = document.getElementById("directDownload");
+        if (oldDownload) oldDownload.remove();
+
+        resultBox.classList.add("show");
+        platformBadge.textContent = "VideoSave";
+        resultName.textContent = "Analyse en cours…";
+        resultMessage.textContent = "Le serveur vérifie le lien. Patiente un instant.";
+
+        analyzeButton.disabled = true;
+        analyzeButton.textContent = "Analyse…";
+
+        try {
+          const response = await fetch("/api/info", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({url: url})
+          });
+
+          let data;
           try {
-            const response = await fetch("/api/info", {
-              method: "POST",
-              headers: {"Content-Type":"application/json"},
-              body: JSON.stringify({url:url})
-            });
-            let data;
-            try { data = await response.json(); }
-            catch (_) { throw new Error("Le serveur a renvoyé une réponse illisible."); }
-            if (!response.ok || !data || data.ok !== true) {
-              throw new Error((data && data.error) || "Analyse impossible pour ce lien.");
+            data = await response.json();
+          } catch (_) {
+            throw new Error("Le serveur a renvoyé une réponse illisible.");
+          }
+
+          if (!response.ok || !data || data.ok !== true) {
+            throw new Error((data && data.error) || "Analyse impossible pour ce lien.");
+          }
+
+          platformBadge.textContent = data.platform || "Lien reconnu";
+
+          // Cas 1 : lien direct vers un fichier MP4
+          if (data.downloadAvailable === true &&
+              data.platform === "Lien direct MP4") {
+
+            resultName.textContent = "Vidéo MP4 vérifiée";
+            resultMessage.textContent =
+              "Le fichier vidéo est accessible. Tu peux lancer son téléchargement.";
+
+            const downloadLink = document.createElement("a");
+            downloadLink.id = "directDownload";
+            downloadLink.className = "btn btn-primary";
+            downloadLink.href =
+              "/api/download-direct?url=" + encodeURIComponent(url);
+            downloadLink.textContent = "⬇ Télécharger la vidéo";
+            downloadLink.style.marginTop = "14px";
+            downloadLink.style.width = "100%";
+
+            resultBox.appendChild(downloadLink);
+
+          // Cas 2 : informations publiques d'une vidéo YouTube
+          } else if (data.platform === "YouTube" && data.video) {
+
+            resultName.textContent = data.video.title || "Vidéo YouTube";
+
+            resultMessage.textContent =
+              "Chaîne : " + (data.video.channel || "Non disponible") +
+              ". Les informations publiques ont été récupérées. " +
+              "Le téléchargement direct n'est pas activé pour ce lien.";
+
+            const preview = document.createElement("div");
+            preview.id = "youtubePreview";
+            preview.style.marginTop = "12px";
+            preview.style.display = "grid";
+            preview.style.gridTemplateColumns = "110px 1fr";
+            preview.style.gap = "12px";
+            preview.style.alignItems = "start";
+
+            if (data.video.thumbnail) {
+              const image = document.createElement("img");
+              image.src = data.video.thumbnail;
+              image.alt = "Miniature de la vidéo";
+              image.style.width = "110px";
+              image.style.borderRadius = "10px";
+              image.style.objectFit = "cover";
+              preview.appendChild(image);
             }
-            platformBadge.textContent = data.platform || "Lien reconnu";
 
-if (data.platform === "YouTube" && data.video) {
-  resultName.textContent = data.video.title || "Vidéo YouTube";
+            resultBox.appendChild(preview);
 
-  resultMessage.textContent =
-    "Chaîne : " + (data.video.channel || "Non disponible") +
-    ". Les informations publiques ont été récupérées. " +
-    "Le téléchargement direct n'est pas encore activé.";
-
-  let preview = document.getElementById("youtubePreview");
-
-  if (!preview) {
-    preview = document.createElement("div");
-    preview.id = "youtubePreview";
-    preview.style.marginTop = "12px";
-    preview.style.display = "grid";
-    preview.style.gridTemplateColumns = "110px 1fr";
-    preview.style.gap = "12px";
-    preview.style.alignItems = "start";
-    resultBox.appendChild(preview);
-  }
-
-  preview.replaceChildren();
-
-  if (data.video.thumbnail) {
-    const image = document.createElement("img");
-    image.src = data.video.thumbnail;
-    image.alt = "Miniature de la vidéo";
-    image.style.width = "110px";
-    image.style.borderRadius = "10px";
-    image.style.objectFit = "cover";
-    preview.appendChild(image);
-  }
-} else {
-  resultName.textContent = data.message || "Le lien a été analysé.";
-  resultMessage.textContent =
-    "Le lien est reconnu, mais le téléchargement direct n'est pas activé.";
-}
-          } catch (error) {
-            platformBadge.textContent = "Erreur";
-            resultName.textContent = "L’analyse n’a pas abouti";
-            resultMessage.textContent = error && error.message ? error.message : "Impossible de joindre le serveur. Vérifie ta connexion puis réessaie.";
-          } finally {
-            analyzeButton.disabled = false;
-            analyzeButton.textContent = "Analyser";
+          // Cas 3 : autres plateformes ou liens reconnus
+          } else {
+            resultName.textContent = data.message || "Le lien a été analysé.";
+            resultMessage.textContent =
+              "Le lien est reconnu, mais le téléchargement direct n'est pas disponible pour cette adresse.";
           }
-        });
-      }
 
-      const convertForm = document.getElementById("convertForm");
-      const videoFile = document.getElementById("videoFile");
-      const convertFormat = document.getElementById("convertFormat");
-      const convertButton = document.getElementById("convertButton");
-      const convertStatus = document.getElementById("convertStatus");
+        } catch (error) {
+          platformBadge.textContent = "Erreur";
+          resultName.textContent = "L’analyse n’a pas abouti";
+          resultMessage.textContent =
+            error && error.message
+              ? error.message
+              : "Impossible de joindre le serveur. Vérifie ta connexion puis réessaie.";
+        } finally {
+          analyzeButton.disabled = false;
+          analyzeButton.textContent = "Analyser";
+        }
+      });
+    }
 
-      if (convertForm && videoFile && convertFormat && convertButton && convertStatus) {
-        convertForm.addEventListener("submit", async function(event) {
-          event.preventDefault();
-          const file = videoFile.files && videoFile.files[0];
-          if (!file) {
-            convertStatus.textContent = "Choisis d’abord une vidéo.";
-            return;
-          }
-          if (file.size > 100 * 1024 * 1024) {
-            convertStatus.textContent = "Ce fichier dépasse la limite de 100 Mo.";
-            return;
-          }
-          const format = convertFormat.value;
-          const formData = new FormData();
-          formData.append("video", file);
-          convertButton.disabled = true;
-          convertButton.textContent = "Conversion…";
-          convertStatus.textContent = "Conversion en cours. Garde cette page ouverte…";
-          try {
-            const response = await fetch("/api/convert/" + encodeURIComponent(format), {
+    // Conversion MP4 / MP3
+    const convertForm = document.getElementById("convertForm");
+    const videoFile = document.getElementById("videoFile");
+    const convertFormat = document.getElementById("convertFormat");
+    const convertButton = document.getElementById("convertButton");
+    const convertStatus = document.getElementById("convertStatus");
+
+    if (convertForm && videoFile && convertFormat && convertButton && convertStatus) {
+      convertForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const file = videoFile.files && videoFile.files[0];
+
+        if (!file) {
+          convertStatus.textContent = "Choisis d’abord une vidéo.";
+          return;
+        }
+
+        if (file.size > 100 * 1024 * 1024) {
+          convertStatus.textContent = "Ce fichier dépasse la limite de 100 Mo.";
+          return;
+        }
+
+        const format = convertFormat.value;
+        const formData = new FormData();
+        formData.append("video", file);
+
+        convertButton.disabled = true;
+        convertButton.textContent = "Conversion…";
+        convertStatus.textContent = "Conversion en cours. Garde cette page ouverte…";
+
+        try {
+          const response = await fetch(
+            "/api/convert/" + encodeURIComponent(format),
+            {
               method: "POST",
               body: formData
-            });
-            if (!response.ok) {
-              let message = "La conversion a échoué. Réessaie avec un autre fichier.";
-              try {
-                const errorData = await response.json();
-                if (errorData && errorData.error) message = errorData.error;
-              } catch (_) {}
-              throw new Error(message);
             }
-            const blob = await response.blob();
-            if (!blob.size) throw new Error("Le fichier converti est vide. Réessaie.");
-            const objectUrl = URL.createObjectURL(blob);
-            const extension = format === "mp3" ? "mp3" : "mp4";
-            const originalName = file.name.replace(/\.[^/.]+$/, "").replace(/[^\w\-]+/g, "_") || "videosave";
-            const link = document.createElement("a");
-            link.href = objectUrl;
-            link.download = originalName + "." + extension;
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-            setTimeout(function(){ URL.revokeObjectURL(objectUrl); }, 60000);
-            convertStatus.textContent = "Conversion terminée ! Ton fichier " + extension.toUpperCase() + " a été téléchargé.";
-          } catch (error) {
-            convertStatus.textContent = error && error.message ? error.message : "Erreur pendant la conversion. Réessaie.";
-          } finally {
-            convertButton.disabled = false;
-            convertButton.textContent = "Convertir";
-          }
-        });
-      }
+          );
 
-      if (menuButton && mobilePanel) {
-        menuButton.addEventListener("click", function() {
-          const isOpen = mobilePanel.classList.toggle("open");
-          menuButton.setAttribute("aria-expanded", String(isOpen));
-          menuButton.setAttribute("aria-label", isOpen ? "Fermer le menu" : "Ouvrir le menu");
-        });
-        mobilePanel.querySelectorAll("a").forEach(function(link) {
-          link.addEventListener("click", function() {
-            mobilePanel.classList.remove("open");
-            menuButton.setAttribute("aria-expanded", "false");
-            menuButton.setAttribute("aria-label", "Ouvrir le menu");
-          });
-        });
-      }
+          if (!response.ok) {
+            let message = "La conversion a échoué. Réessaie avec un autre fichier.";
+
+            try {
+              const errorData = await response.json();
+              if (errorData && errorData.error) {
+                message = errorData.error;
+              }
+            } catch (_) {}
+
+            throw new Error(message);
+          }
+
+          const blob = await response.blob();
+
+          if (!blob.size) {
+            throw new Error("Le fichier converti est vide. Réessaie.");
+          }
+
+          const objectUrl = URL.createObjectURL(blob);
+          const extension = format === "mp3" ? "mp3" : "mp4";
+
+          const originalName =
+            file.name.replace(/\.[^/.]+$/, "").replace(/[^\w\-]+/g, "_") ||
+            "videosave";
+
+          const link = document.createElement("a");
+          link.href = objectUrl;
+          link.download = originalName + "." + extension;
+
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+
+          setTimeout(function() {
+            URL.revokeObjectURL(objectUrl);
+          }, 60000);
+
+          convertStatus.textContent =
+            "Conversion terminée ! Ton fichier " +
+            extension.toUpperCase() +
+            " a été téléchargé.";
+
+        } catch (error) {
+          convertStatus.textContent =
+            error && error.message
+              ? error.message
+              : "Erreur pendant la conversion. Réessaie.";
+        } finally {
+          convertButton.disabled = false;
+          convertButton.textContent = "Convertir";
+        }
+      });
     }
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initialiserVideoSave, {once:true});
-    } else {
-      initialiserVideoSave();
+
+    // Menu mobile
+    if (menuButton && mobilePanel) {
+      menuButton.addEventListener("click", function() {
+        const isOpen = mobilePanel.classList.toggle("open");
+
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.setAttribute(
+          "aria-label",
+          isOpen ? "Fermer le menu" : "Ouvrir le menu"
+        );
+      });
+
+      mobilePanel.querySelectorAll("a").forEach(function(link) {
+        link.addEventListener("click", function() {
+          mobilePanel.classList.remove("open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "Ouvrir le menu");
+        });
+      });
     }
-  </script>
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initialiserVideoSave,
+      {once: true}
+    );
+  } else {
+    initialiserVideoSave();
+  }
+</script>
 </body>
 </html>
