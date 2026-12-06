@@ -404,22 +404,10 @@ app.post("/api/info", async (req, res) => {
 
   const cleanUrl = url.trim();
 
-  // Lien direct MP4
-  let parsed;
+  const platform = detectPlatform(cleanUrl);
 
-  try {
-    parsed = new URL(cleanUrl);
-  } catch {
-    return res.status(400).json({
-      ok: false,
-      error: "Lien non reconnu ou invalide."
-    });
-  }
-
-  if (
-    ["http:", "https:"].includes(parsed.protocol) &&
-    parsed.pathname.toLowerCase().endsWith(".mp4")
-  ) {
+  // Les liens des plateformes sont reconnus séparément.
+  if (!platform) {
     try {
       const video = await inspectDirectVideo(cleanUrl);
 
@@ -438,20 +426,10 @@ app.post("/api/info", async (req, res) => {
     } catch (error) {
       return res.status(400).json({
         ok: false,
-        error: error.message
+        error: "Lien non reconnu ou fichier MP4 inaccessible."
       });
     }
   }
-
-  const platform = detectPlatform(cleanUrl);
-
-  if (!platform) {
-    return res.status(400).json({
-      ok: false,
-      error: "Lien non reconnu ou invalide."
-    });
-  }
-
   if (platform === "YouTube") {
     const videoId = getYouTubeVideoId(cleanUrl);
 
