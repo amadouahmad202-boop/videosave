@@ -12,7 +12,6 @@ const { randomUUID } = require("crypto");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Configuration de sécurité et autorisation du script intégré
 app.use(
   helmet({
     contentSecurityPolicy: {
@@ -39,7 +38,8 @@ app.use(
         connectSrc: [
           "'self'",
           "https://pagead2.googlesyndication.com",
-          "https://googleads.g.doubleclick.net"
+          "https://googleads.g.doubleclick.net",
+          "https://www.googleapis.com"
         ],
         frameSrc: [
           "'self'",
@@ -59,6 +59,7 @@ app.use(cors());
 app.use(express.json({ limit: "1mb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
+// Reconnaissance des plateformes
 function detectPlatform(url) {
   try {
     const parsed = new URL(url);
@@ -98,6 +99,107 @@ function detectPlatform(url) {
     return null;
   }
 }
+
+// Extraction de l'identifiant YouTube
+function getYouTubeVideoId(url) {
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.toLowerCase();
+
+    let id = null;
+
+    if (host === "youtu.be") {
+      id = parsed.pathname.split("/").filter(Boolean)[0];
+    } else if (
+      host === "youtube.com" ||
+      host.endsWith(".youtube.com")
+    ) {
+      if (parsed.pathname === "/watch") {
+        id = parsed.searchParams.get("v");
+      } else {
+        const match = parsed.pathname.match(
+          /^\/(shorts|embed|live)\/([a-zA-Z0-9_-]+)/
+        );
+
+        if (match) {
+          id = match[2];
+        }
+      }
+    }
+
+    if (!id || !/^[a-zA-Z0-9_-]{11}$/.test(id)) {
+      return null;
+    }
+
+    return id;
+  } catch {
+    return null;
+  }
+}
+
+// Informations publiques YouTube via l'API officielle
+async function getYouTubeInfo(videoId) {
+  const apiKey = process.env.YOUTUBE_API_KEY;
+
+  if (!apiKey) {
+    return {
+      available: false,
+      message: "La clé YouTube API n'est pas configurée."
+    };
+  }
+
+  const apiUrl = new URL(
+    "https://www.googleapis.com/youtube/v3/videos"
+  );
+
+  apiUrl.searchParams.set("part", "snippet,contentDetails");
+  apiUrl.searchParams.set("id", videoId);
+  apiUrl.searchParams.set("key", apiKey);
+
+  try {
+    const response = await fetch(apiUrl);
+
+    if (!response.ok) {
+      return {
+        available: false,
+        message: "Impossible de récupérer les informations YouTube."
+      };
+    }
+
+    const data = await response.json();
+    const video = data.items && data.items[0];
+
+    if (!video) {
+      return {
+        available: false,
+        message: "Vidéo introuvable ou inaccessible."
+      };
+    }
+
+    const snippet = video.snippet;
+
+    return {
+      available: true,
+      title: snippet.title,
+      channel: snippet.channelTitle,
+      thumbnail:
+        snippet.thumbnails.high?.url ||
+        snippet.thumbnails.medium?.url ||
+        snippet.thumbnails.default?.url ||
+        null,
+      duration: video.contentDetails?.duration || null
+    };
+  } catch (error) {
+    console.error("Erreur YouTube API:", error.message);
+
+    return {
+      available: false,
+      message: "Erreur lors de la communication avec YouTube."
+    };
+  }
+}
+
+// Vérification FFmpeg
 function checkFFmpeg(callback) {
   execFile("ffmpeg", ["-version"], { timeout: 5000 }, (error, stdout) => {
     if (error) {
@@ -109,13 +211,17 @@ function checkFFmpeg(callback) {
   });
 }
 
+// Santé du serveur
 app.get("/api/health", (req, res) => {
   checkFFmpeg((available, version) => {
     res.json({
       ok: true,
       service: "VideoSave",
       status: "online",
-      ffmpeg: { available, version }
+      ffmpeg: {
+        available,
+        version
+      }
     });
   });
 });
@@ -127,14 +233,41 @@ app.get("/api/info-test", (req, res) => {
   });
 });
 
-app.post("/api/info", (req, res) => {
+// Analyse des liens
+app.post("/api/info", async (req, res) => {
   const { url } = req.body || {};
-  const platform = typeof url === "string" ? detectPlatform(url) : null;
+  const platform =
+    typeof url === "string" ? detectPlatform(url) : null;
 
   if (!platform) {
     return res.status(400).json({
       ok: false,
       error: "Lien non reconnu ou invalide."
+    });
+  }
+
+  if (platform === "YouTube") {
+    const videoId = getYouTubeVideoId(url);
+
+    if (!videoId) {
+      return res.status(400).json({
+        ok: false,
+        error: "Lien YouTube invalide ou format non reconnu."
+      });
+    }
+
+    const info = await getYouTubeInfo(videoId);
+
+    return res.json({
+      ok: true,
+      platform: "YouTube",
+      status: "detected",
+      videoId,
+      video: info.available ? info : null,
+      downloadAvailable: false,
+      message: info.available
+        ? "Vidéo reconnue. Les informations publiques sont disponibles, mais le téléchargement direct nécessite une source et une autorisation adaptées."
+        : info.message
     });
   }
 
@@ -144,10 +277,11 @@ app.post("/api/info", (req, res) => {
     status: "detected",
     downloadAvailable: false,
     message:
-      "Pour traiter cette vidéo, importe un fichier que tu possèdes ou que tu es autorisé à utiliser."
+      "Lien reconnu. Le téléchargement direct n'est pas encore disponible pour cette plateforme."
   });
 });
 
+// Réception des fichiers à convertir
 const upload = multer({
   dest: os.tmpdir(),
   limits: {
@@ -168,6 +302,8 @@ function removeFile(filePath) {
     fs.unlink(filePath, () => {});
   }
 }
+
+// Conversion MP4 / MP3
 app.post("/api/convert/:format", (req, res) => {
   const format = req.params.format;
 
@@ -242,20 +378,25 @@ app.post("/api/convert/:format", (req, res) => {
         });
       }
 
-      res.download(outputPath, `videosave.${format}`, (downloadError) => {
-        removeFile(outputPath);
+      res.download(
+        outputPath,
+        `videosave.${format}`,
+        (downloadError) => {
+          removeFile(outputPath);
 
-        if (downloadError && !res.headersSent) {
-          res.status(500).json({
-            ok: false,
-            error: "Erreur pendant le téléchargement."
-          });
+          if (downloadError && !res.headersSent) {
+            res.status(500).json({
+              ok: false,
+              error: "Erreur pendant le téléchargement."
+            });
+          }
         }
-      });
+      );
     });
   });
 });
 
+// Gestion des erreurs
 app.use((err, req, res, next) => {
   console.error(err.message);
 
@@ -270,3 +411,4 @@ app.use((err, req, res, next) => {
 app.listen(PORT, () => {
   console.log(`VideoSave est lancé sur le port ${PORT}`);
 });
+ 
