@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -57,6 +58,11 @@
     .result.show{display:block}.result-title{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-weight:800;margin-bottom:8px}
     .badge{background:rgba(53,240,139,.1);color:var(--green);border:1px solid rgba(53,240,139,.22);border-radius:999px;padding:5px 9px;font-size:11px;white-space:nowrap}
     .result-message{font-size:13px;line-height:1.6;color:var(--muted);margin:0}
+    .tiktok-preview{margin-top:14px;display:grid;gap:12px}
+    .tiktok-preview img{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:12px}
+    .tiktok-player{width:100%;aspect-ratio:9/16;max-height:560px;border:0;border-radius:12px;background:#050706}
+    .tiktok-author{font-size:13px;color:#d5e8dc;font-weight:700}
+    .original-link{display:inline-block;color:var(--green);font-size:12px;font-weight:700;text-decoration:underline;margin-top:8px}
     .legal{background:rgba(53,240,139,.055);border:1px solid rgba(53,240,139,.2);border-radius:16px;padding:15px;line-height:1.65;color:#c4d4c9;margin-top:15px;font-size:12px}
     .legal strong{color:var(--green)}
     .convert-card{margin-top:15px;background:#101612;border:1px solid #304036;border-radius:18px;padding:17px}
@@ -192,7 +198,7 @@
     </div>
     <div class="copyright">© 2026 VideoSave. Ce site n’est pas affilié à YouTube, TikTok, Facebook, Instagram ou Meta.</div>
   </footer>
-  
+
 <script>
   "use strict";
 
@@ -214,11 +220,10 @@
         const url = input.value.trim();
         if (!url) return;
 
-        const oldPreview = document.getElementById("youtubePreview");
-        if (oldPreview) oldPreview.remove();
-
-        const oldDownload = document.getElementById("directDownload");
-        if (oldDownload) oldDownload.remove();
+        ["youtubePreview", "tiktokPreview", "directDownload"].forEach(function(id) {
+          const oldElement = document.getElementById(id);
+          if (oldElement) oldElement.remove();
+        });
 
         resultBox.classList.add("show");
         platformBadge.textContent = "VideoSave";
@@ -297,7 +302,69 @@
 
             resultBox.appendChild(preview);
 
-          // Cas 3 : autres plateformes ou liens reconnus
+          // Cas 3 : aperçu officiel TikTok
+          } else if (data.platform === "TikTok" && data.video) {
+
+            const video = data.video;
+
+            resultName.textContent = video.title || "Vidéo TikTok";
+
+            resultMessage.textContent =
+              "Créateur : " + (video.authorName || "Créateur TikTok") +
+              ". Aperçu officiel TikTok ci-dessous. Le téléchargement direct n'est pas disponible pour ce lien.";
+
+            const preview = document.createElement("div");
+            preview.id = "tiktokPreview";
+            preview.className = "tiktok-preview";
+
+            if (video.thumbnail) {
+              const image = document.createElement("img");
+              image.src = video.thumbnail;
+              image.alt = "Miniature de la vidéo TikTok";
+              image.loading = "lazy";
+              preview.appendChild(image);
+            }
+
+            const author = document.createElement("div");
+            author.className = "tiktok-author";
+            author.textContent = video.authorName || "Créateur TikTok";
+            preview.appendChild(author);
+
+            if (video.embedUrl) {
+              try {
+                const embedAddress = new URL(video.embedUrl);
+
+                if (embedAddress.protocol === "https:" &&
+                    embedAddress.hostname === "www.tiktok.com" &&
+                    embedAddress.pathname.startsWith("/player/v1/")) {
+
+                  const player = document.createElement("iframe");
+                  player.className = "tiktok-player";
+                  player.src = embedAddress.toString();
+                  player.title = "Lecteur vidéo officiel TikTok";
+                  player.loading = "lazy";
+                  player.referrerPolicy = "strict-origin-when-cross-origin";
+                  player.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+                  player.allowFullscreen = true;
+
+                  preview.appendChild(player);
+                }
+              } catch (_) {
+                // L'aperçu reste masqué si l'adresse du lecteur est invalide.
+              }
+            }
+
+            const originalLink = document.createElement("a");
+            originalLink.className = "original-link";
+            originalLink.href = url;
+            originalLink.target = "_blank";
+            originalLink.rel = "noopener noreferrer";
+            originalLink.textContent = "Ouvrir la vidéo sur TikTok ↗";
+            preview.appendChild(originalLink);
+
+            resultBox.appendChild(preview);
+
+          // Cas 4 : autres plateformes ou liens reconnus
           } else {
             resultName.textContent = data.message || "Le lien a été analysé.";
             resultMessage.textContent =
