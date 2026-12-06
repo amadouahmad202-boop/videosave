@@ -25,25 +25,44 @@ app.use(
       directives: {
         defaultSrc: ["'self'"],
         scriptSrc: [
-          "'self'", "'unsafe-inline'",
+          "'self'",
+          "'unsafe-inline'",
           "https://pagead2.googlesyndication.com",
           "https://googleads.g.doubleclick.net",
-          "https://tpc.googlesyndication.com"
+          "https://tpc.googlesyndication.com",
+          "https://www.instagram.com",
+          "https://connect.facebook.net"
         ],
-        styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
-        fontSrc: ["'self'", "https://fonts.gstatic.com", "data:"],
-        imgSrc: ["'self'", "data:", "https:"],
+        styleSrc: [
+          "'self'",
+          "'unsafe-inline'",
+          "https://fonts.googleapis.com"
+        ],
+        fontSrc: [
+          "'self'",
+          "https://fonts.gstatic.com",
+          "data:"
+        ],
+        imgSrc: [
+          "'self'",
+          "data:",
+          "https:"
+        ],
         connectSrc: [
           "'self'",
           "https://pagead2.googlesyndication.com",
           "https://googleads.g.doubleclick.net",
-          "https://www.googleapis.com"
+          "https://www.googleapis.com",
+          "https://graph.facebook.com"
         ],
         frameSrc: [
           "'self'",
           "https://www.tiktok.com",
           "https://googleads.g.doubleclick.net",
-          "https://tpc.googlesyndication.com"
+          "https://tpc.googlesyndication.com",
+          "https://www.instagram.com",
+          "https://www.facebook.com",
+          "https://staticxx.facebook.com"
         ],
         objectSrc: ["'none'"],
         baseUri: ["'self'"],
@@ -91,10 +110,7 @@ function isPublicIP(ip) {
   const version = net.isIP(ip);
 
   if (version === 4) return isPublicIPv4(ip);
-
-  if (version === 6) {
-    return false;
-  }
+  if (version === 6) return false;
 
   return false;
 }
@@ -283,7 +299,6 @@ function detectPlatform(url) {
 }
 
 // Informations d'intégration officielle TikTok
-
 async function getTikTokInfo(videoUrl) {
   let parsed;
 
@@ -328,7 +343,6 @@ async function getTikTokInfo(videoUrl) {
     }
 
     const data = await response.json();
-
     const videoId = String(data.embed_product_id || "");
 
     if (!/^\d+$/.test(videoId)) {
@@ -357,6 +371,7 @@ async function getTikTokInfo(videoUrl) {
     };
   }
 }
+
 // Aperçu officiel Facebook et Instagram
 async function getMetaEmbedInfo(platform, videoUrl) {
   let parsed;
@@ -434,6 +449,7 @@ async function getMetaEmbedInfo(platform, videoUrl) {
     };
   }
 }
+
 // Identifiant YouTube
 function getYouTubeVideoId(url) {
   try {
@@ -632,6 +648,7 @@ app.post("/api/info", async (req, res) => {
         : info.message
     });
   }
+
   // Aperçu officiel Instagram
   if (platform === "Instagram") {
     const info = await getMetaEmbedInfo("Instagram", cleanUrl);
@@ -663,6 +680,7 @@ app.post("/api/info", async (req, res) => {
         : info.message
     });
   }
+
   return res.json({
     ok: true,
     platform,
