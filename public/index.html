@@ -1340,21 +1340,40 @@
       const menuButton = document.getElementById("menuBtn");
       const mobilePanel = document.getElementById("mobilePanel");
 
-      // Le bouton 🔗 ajoute l'adresse actuelle de VideoSave dans le champ.
-      if (pasteButton && input) {
-        pasteButton.addEventListener("click", function() {
-          input.value = window.location.href;
-          input.focus();
-
-          resultBox.classList.add("show");
-          platformBadge.textContent = "Lien ajouté";
-          resultName.textContent = "Adresse de la page ajoutée";
-          resultMessage.textContent =
-            "L'adresse actuelle de VideoSave a été placée dans le champ. " +
-            "Pour analyser une vidéo, remplace-la par le lien de cette vidéo.";
-        });
+      
+// Le bouton 🔗 colle le lien copié dans le presse-papiers.
+if (pasteButton && input) {
+  pasteButton.addEventListener("click", async function() {
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.readText) {
+        throw new Error("Lecture du presse-papiers indisponible.");
       }
 
+      const copiedText = await navigator.clipboard.readText();
+
+      if (!copiedText.trim()) {
+        throw new Error("Ton presse-papiers est vide. Copie d'abord un lien vidéo.");
+      }
+
+      input.value = copiedText.trim();
+      input.focus();
+
+      resultBox.classList.add("show");
+      platformBadge.textContent = "Lien collé";
+      resultName.textContent = "Lien ajouté avec succès";
+      resultMessage.textContent = "Tu peux maintenant appuyer sur Analyser.";
+
+    } catch (error) {
+      resultBox.classList.add("show");
+      platformBadge.textContent = "Information";
+      resultName.textContent = "Impossible de coller le lien";
+      resultMessage.textContent =
+        "Copie d'abord le lien Instagram, puis autorise VideoSave à accéder au presse-papiers. Tu peux aussi coller le lien manuellement.";
+    }
+  });
+}
+
+ 
       // Analyse du lien
       if (form && input) {
         form.addEventListener("submit", async function(event) {
