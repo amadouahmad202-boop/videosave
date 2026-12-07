@@ -10,7 +10,7 @@ RUN apt-get update \
        python3-venv \
        ca-certificates \
     && python3 -m venv /opt/yt-dlp \
-    && /opt/yt-dlp/bin/pip install --no-cache-dir --upgrade pip yt-dlp \
+    && /opt/yt-dlp/bin/pip install --no-cache-dir --upgrade pip "yt-dlp[default,curl-cffi]" \ 
     && rm -rf /var/lib/apt/lists/*
 
 COPY package*.json ./
