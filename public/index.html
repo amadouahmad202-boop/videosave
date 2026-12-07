@@ -853,6 +853,80 @@
       .cta-band { padding: 0 16px; }
       .cta-inner { padding: 27px 21px; }
     }
+    .history-card {
+  margin-top: 15px;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.history-heading h3 {
+  font-size: 18px;
+}
+
+.history-heading p,
+.history-status {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 7px 0 0;
+}
+
+.history-list {
+  display: grid;
+  gap: 9px;
+  margin: 12px 0;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f8faf8;
+}
+
+.history-info {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.history-info strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.history-info span {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.history-delete {
+  padding: 8px 10px;
+  font-size: 11px;
+  flex: none;
+}
+
+@media(max-width:540px) {
+  .history-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
   </style>
 </head>
 <body>
@@ -992,6 +1066,35 @@
           l’analyse d’un lien ne signifie pas que le téléchargement est autorisé ou disponible.
           Respecte les droits d’auteur et les conditions de chaque plateforme.
         </div>
+      
+<!-- HISTORIQUE VIDEOSAVE -->
+<div class="history-card" id="historyCard">
+  <div class="history-heading">
+    <div>
+      <h3>Mon historique</h3>
+      <p>Retrouve tes dernières opérations sur cet appareil.</p>
+    </div>
+
+    <button class="btn btn-soft" id="historyToggle"
+      type="button" aria-expanded="false"
+      aria-controls="historyPanel">
+      Voir mon historique
+    </button>
+  </div>
+
+  <div id="historyPanel" hidden>
+    <p class="history-status" id="historyStatus"
+      role="status" aria-live="polite"></p>
+
+    <div class="history-list" id="historyList"></div>
+
+    <button class="btn btn-soft" id="clearHistoryButton"
+      type="button">
+      Effacer l’historique
+    </button>
+  </div>
+</div>
+
       </div>
 
       <div>
@@ -1330,6 +1433,14 @@
         document.body.appendChild(link);
         link.click();
         link.remove();
+        
+enregistrerHistorique({
+  name: "videosave.mp4",
+  format: "MP4",
+  size: blob.size,
+  source: platform || "Téléchargement"
+});
+
 
         setTimeout(function() {
           URL.revokeObjectURL(objectUrl);
@@ -1374,6 +1485,106 @@
     }
 
     function initialiserVideoSave() {
+      
+const HISTORY_KEY = "videosave_history_v1";
+const MAX_HISTORY = 50;
+
+function lireHistorique() {
+  try {
+    const entries = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+    return Array.isArray(entries) ? entries : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function formaterTaille(bytes) {
+  if (!Number.isFinite(bytes) || bytes < 0) return "Taille inconnue";
+  if (bytes < 1024 * 1024) {
+    return (bytes / 1024).toFixed(0) + " Ko";
+  }
+  return (bytes / (1024 * 1024)).toFixed(1) + " Mo";
+}
+
+function afficherHistorique() {
+  const list = document.getElementById("historyList");
+  const status = document.getElementById("historyStatus");
+
+  if (!list || !status) return;
+
+  list.replaceChildren();
+  const entries = lireHistorique();
+
+  if (!entries.length) {
+    status.textContent = "Aucun téléchargement ou conversion enregistré.";
+    return;
+  }
+
+  status.textContent = entries.length + " opération(s) enregistrée(s).";
+
+  entries.forEach(function(item) {
+    const row = document.createElement("div");
+    row.className = "history-item";
+
+    const info = document.createElement("div");
+    info.className = "history-info";
+
+    const name = document.createElement("strong");
+    name.textContent = item.name || "Fichier VideoSave";
+
+    const meta = document.createElement("span");
+    meta.textContent =
+      (item.format || "Fichier") + " · " +
+      formaterTaille(Number(item.size)) + " · " +
+      (item.source || "VideoSave") + " · " +
+      new Date(item.date).toLocaleString("fr-FR");
+
+    info.append(name, meta);
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "btn btn-soft history-delete";
+    remove.textContent = "Supprimer";
+
+    remove.addEventListener("click", function() {
+      try {
+        const next = lireHistorique().filter(entry => entry.id !== item.id);
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
+        afficherHistorique();
+      } catch (error) {
+        status.textContent = "Impossible de supprimer cette entrée.";
+      }
+    });
+
+    row.append(info, remove);
+    list.appendChild(row);
+  });
+}
+
+function enregistrerHistorique(details) {
+  try {
+    const entries = lireHistorique();
+
+    entries.unshift({
+      id: Date.now().toString() + Math.random().toString(16).slice(2),
+      name: details.name,
+      format: details.format,
+      size: details.size,
+      source: details.source,
+      date: new Date().toISOString()
+    });
+
+    localStorage.setItem(
+      HISTORY_KEY,
+      JSON.stringify(entries.slice(0, MAX_HISTORY))
+    );
+
+    afficherHistorique();
+  } catch (error) {
+    console.warn("Historique VideoSave indisponible :", error);
+  }
+}
+
       const form = document.getElementById("downloadForm");
       const input = document.getElementById("videoUrl");
       const resultBox = document.getElementById("resultBox");
@@ -1384,6 +1595,40 @@
       const pasteButton = document.getElementById("pasteButton");
       const menuButton = document.getElementById("menuBtn");
       const mobilePanel = document.getElementById("mobilePanel");
+      
+      // Gestion de l'historique VideoSave
+      const historyToggle = document.getElementById("historyToggle");
+      const historyPanel = document.getElementById("historyPanel");
+      const clearHistoryButton = document.getElementById("clearHistoryButton");
+
+      if (historyToggle && historyPanel) {
+        historyToggle.addEventListener("click", function() {
+          const opening = historyPanel.hidden;
+          historyPanel.hidden = !opening;
+
+          historyToggle.setAttribute("aria-expanded", String(opening));
+          historyToggle.textContent = opening
+            ? "Masquer mon historique"
+            : "Voir mon historique";
+        });
+      }
+
+      if (clearHistoryButton) {
+        clearHistoryButton.addEventListener("click", function() {
+          try {
+            localStorage.removeItem(HISTORY_KEY);
+            afficherHistorique();
+          } catch (error) {
+            const status = document.getElementById("historyStatus");
+            if (status) {
+              status.textContent = "Impossible d’effacer l’historique.";
+            }
+          }
+        });
+      }
+
+      afficherHistorique();
+
 
       // Bouton pour coller un lien depuis le presse-papiers.
       if (pasteButton && input) {
@@ -1733,6 +1978,14 @@
             document.body.appendChild(link);
             link.click();
             link.remove();
+            
+enregistrerHistorique({
+  name: originalName + "." + extension,
+  format: extension.toUpperCase(),
+  size: blob.size,
+  source: "Conversion " + extension.toUpperCase()
+});
+
 
             setTimeout(function() {
               URL.revokeObjectURL(objectUrl);
