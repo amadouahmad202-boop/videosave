@@ -653,13 +653,11 @@ async function getMetaEmbedInfo(platform, videoUrl) {
     } 
 
     return {
-      available: true,
-      provider: data.provider_name || platform,
-      type: data.type || "rich",
-      embedHtml: data.html,
-      width: data.width || null,
-      height: data.height || null
-    };
+  available: true,
+  provider: data.provider_name || platform,
+  title: data.title || "Vidéo Facebook",
+  thumbnail: data.thumbnail_url || null
+};
 
   } catch (error) {
     console.error("Erreur Meta oEmbed:", error.message);
