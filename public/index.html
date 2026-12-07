@@ -1760,7 +1760,40 @@ if (document.readyState === "loading") {
   initialiserVideoSave();
 }
 </script>
+<script>
+let deferredInstallPrompt = null;
 
+const installButton = document.getElementById("installButton");
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js")
+      .catch(error => console.error("Service Worker :", error));
+  });
+}
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+});
+
+if (installButton) {
+  installButton.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) {
+      alert("Pour installer VideoSave sur iPhone : ouvre cette page dans Safari, appuie sur Partager, puis sur Ajouter à l’écran d’accueil. Sur Android, consulte le menu de ton navigateur.");
+      return;
+    }
+
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+  });
+}
+
+window.addEventListener("appinstalled", () => {
+  installButton.hidden = true;
+});
+</script>
 <footer class="site-footer">
   <nav>
     <a href="/about.html">À propos</a>
