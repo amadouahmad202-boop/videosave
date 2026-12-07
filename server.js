@@ -640,13 +640,17 @@ async function getMetaEmbedInfo(platform, videoUrl) {
     const data = await response.json();
 
     if (!response.ok || !data.html) {
-      console.error("Erreur Meta oEmbed:", data.error?.message);
+  console.error(
+    "Erreur Meta oEmbed:",
+    response.status,
+    JSON.stringify(data)
+  );
 
-      return {
-        available: false,
-        message: "Meta ne permet pas de récupérer l'aperçu de ce contenu."
-      };
-    }
+  return {
+    available: false,
+    message: "Meta ne permet pas de récupérer l'aperçu de ce contenu."
+  };
+    } 
 
     return {
       available: true,
