@@ -198,8 +198,8 @@
     <div class="copyright">© 2026 VideoSave. Ce site n’est pas affilié à YouTube, TikTok, Facebook, Instagram ou Meta.</div>
   </footer>
 
+ 
 <script>
-  
   "use strict";
 
   let metaEmbedScripts = {};
@@ -224,10 +224,8 @@
       script.id = scriptId;
       script.src = scriptUrl;
       script.async = true;
-
       script.onload = resolve;
       script.onerror = reject;
-
       document.body.appendChild(script);
     });
 
@@ -235,7 +233,6 @@
   }
 
   function initialiserVideoSave() {
-
     const form = document.getElementById("downloadForm");
     const input = document.getElementById("videoUrl");
     const resultBox = document.getElementById("resultBox");
@@ -253,7 +250,14 @@
         const url = input.value.trim();
         if (!url) return;
 
-        ["youtubePreview", "tiktokPreview", "directDownload"].forEach(function(id) {
+        // Supprimer les anciens aperçus et boutons
+        [
+          "youtubePreview",
+          "tiktokPreview",
+          "metaPreview",
+          "socialDownload",
+          "directDownload"
+        ].forEach(function(id) {
           const oldElement = document.getElementById(id);
           if (oldElement) oldElement.remove();
         });
@@ -274,6 +278,7 @@
           });
 
           let data;
+
           try {
             data = await response.json();
           } catch (_) {
@@ -287,9 +292,10 @@
           platformBadge.textContent = data.platform || "Lien reconnu";
 
           // Cas 1 : lien direct vers un fichier MP4
-          if (data.downloadAvailable === true &&
-              data.platform === "Lien direct MP4") {
-
+          if (
+            data.downloadAvailable === true &&
+            data.platform === "Lien direct MP4"
+          ) {
             resultName.textContent = "Vidéo MP4 vérifiée";
             resultMessage.textContent =
               "Le fichier vidéo est accessible. Tu peux lancer son téléchargement.";
@@ -305,15 +311,14 @@
 
             resultBox.appendChild(downloadLink);
 
-          // Cas 2 : informations publiques d'une vidéo YouTube
+          // Cas 2 : YouTube
           } else if (data.platform === "YouTube" && data.video) {
-
             resultName.textContent = data.video.title || "Vidéo YouTube";
 
             resultMessage.textContent =
               "Chaîne : " + (data.video.channel || "Non disponible") +
               ". Les informations publiques ont été récupérées. " +
-              "Le téléchargement direct n'est pas activé pour ce lien.";
+              "Utilise le bouton ci-dessous si le téléchargement est possible.";
 
             const preview = document.createElement("div");
             preview.id = "youtubePreview";
@@ -335,16 +340,16 @@
 
             resultBox.appendChild(preview);
 
-          // Cas 3 : aperçu officiel TikTok
+          // Cas 3 : TikTok
           } else if (data.platform === "TikTok" && data.video) {
-
             const video = data.video;
 
             resultName.textContent = video.title || "Vidéo TikTok";
 
             resultMessage.textContent =
               "Créateur : " + (video.authorName || "Créateur TikTok") +
-              ". Aperçu officiel TikTok ci-dessous. Le téléchargement direct n'est pas disponible pour ce lien.";
+              ". Aperçu officiel TikTok ci-dessous. " +
+              "Utilise le bouton de téléchargement si le serveur peut récupérer cette vidéo.";
 
             const preview = document.createElement("div");
             preview.id = "tiktokPreview";
@@ -367,17 +372,19 @@
               try {
                 const embedAddress = new URL(video.embedUrl);
 
-                if (embedAddress.protocol === "https:" &&
-                    embedAddress.hostname === "www.tiktok.com" &&
-                    embedAddress.pathname.startsWith("/player/v1/")) {
-
+                if (
+                  embedAddress.protocol === "https:" &&
+                  embedAddress.hostname === "www.tiktok.com" &&
+                  embedAddress.pathname.startsWith("/player/v1/")
+                ) {
                   const player = document.createElement("iframe");
                   player.className = "tiktok-player";
                   player.src = embedAddress.toString();
                   player.title = "Lecteur vidéo officiel TikTok";
                   player.loading = "lazy";
                   player.referrerPolicy = "strict-origin-when-cross-origin";
-                  player.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+                  player.allow =
+                    "autoplay; encrypted-media; fullscreen; picture-in-picture";
                   player.allowFullscreen = true;
 
                   preview.appendChild(player);
@@ -397,13 +404,12 @@
 
             resultBox.appendChild(preview);
 
-                    // Cas 4 : aperçu officiel Facebook et Instagram
+          // Cas 4 : Facebook et Instagram
           } else if (
             (data.platform === "Facebook" ||
              data.platform === "Instagram") &&
             data.video
           ) {
-
             const video = data.video;
             const platform = data.platform;
 
@@ -412,7 +418,7 @@
             resultMessage.textContent =
               "Le contenu public est intégré depuis " +
               platform +
-              ". Le téléchargement direct n'est pas disponible.";
+              ". Utilise le bouton ci-dessous si le serveur peut récupérer cette vidéo.";
 
             const preview = document.createElement("div");
             preview.id = "metaPreview";
@@ -428,7 +434,6 @@
               embed.style.width = "100%";
               embed.style.maxWidth = "540px";
               preview.appendChild(embed);
-
             } else {
               const embed = document.createElement("div");
               embed.className = "fb-post";
@@ -442,15 +447,19 @@
 
             chargerMetaScript(platform)
               .then(function() {
-                if (platform === "Instagram" &&
-                    window.instgrm &&
-                    window.instgrm.Embeds) {
+                if (
+                  platform === "Instagram" &&
+                  window.instgrm &&
+                  window.instgrm.Embeds
+                ) {
                   window.instgrm.Embeds.process();
                 }
 
-                if (platform === "Facebook" &&
-                    window.FB &&
-                    window.FB.XFBML) {
+                if (
+                  platform === "Facebook" &&
+                  window.FB &&
+                  window.FB.XFBML
+                ) {
                   window.FB.XFBML.parse(preview);
                 }
               })
@@ -471,17 +480,44 @@
             originalLink.target = "_blank";
             originalLink.rel = "noopener noreferrer";
             originalLink.textContent = "Ouvrir sur " + platform + " ↗";
-
             preview.appendChild(originalLink);
 
-          // Cas 5 : autres plateformes ou liens reconnus
+          // Cas 5 : autres liens
           } else {
             resultName.textContent = data.message || "Le lien a été analysé.";
             resultMessage.textContent =
-              "Le lien est reconnu, mais le téléchargement direct n'est pas disponible pour cette adresse.";
+              "Le lien a été analysé. Vérifie si un bouton de téléchargement est disponible ci-dessous.";
           }
 
-          // Guide sûr pour les plateformes qui ne fournissent pas de lien MP4 direct.
+          // Bouton de téléchargement des plateformes sociales
+          const socialPlatforms = [
+            "YouTube",
+            "TikTok",
+            "Instagram",
+            "Facebook"
+          ];
+
+          if (
+            socialPlatforms.includes(data.platform) &&
+            data.downloadAvailable === true &&
+            typeof data.downloadUrl === "string" &&
+            data.downloadUrl.startsWith("/api/download-social?")
+          ) {
+            const downloadLink = document.createElement("a");
+
+            downloadLink.id = "socialDownload";
+            downloadLink.className = "btn btn-primary";
+            downloadLink.href = data.downloadUrl;
+            downloadLink.textContent = "⬇ Télécharger la vidéo MP4";
+            downloadLink.style.display = "flex";
+            downloadLink.style.width = "100%";
+            downloadLink.style.marginTop = "14px";
+            downloadLink.style.justifyContent = "center";
+
+            resultBox.appendChild(downloadLink);
+          }
+
+          // Guide d'utilisation
           if (data.downloadGuide) {
             const guide = document.createElement("div");
             guide.className = "result-message";
@@ -501,7 +537,7 @@
             guide.appendChild(convertLink);
             resultBox.appendChild(guide);
           }
-            
+
         } catch (error) {
           platformBadge.textContent = "Erreur";
           resultName.textContent = "L’analyse n’a pas abouti";
@@ -523,7 +559,13 @@
     const convertButton = document.getElementById("convertButton");
     const convertStatus = document.getElementById("convertStatus");
 
-    if (convertForm && videoFile && convertFormat && convertButton && convertStatus) {
+    if (
+      convertForm &&
+      videoFile &&
+      convertFormat &&
+      convertButton &&
+      convertStatus
+    ) {
       convertForm.addEventListener("submit", async function(event) {
         event.preventDefault();
 
@@ -545,7 +587,8 @@
 
         convertButton.disabled = true;
         convertButton.textContent = "Conversion…";
-        convertStatus.textContent = "Conversion en cours. Garde cette page ouverte…";
+        convertStatus.textContent =
+          "Conversion en cours. Garde cette page ouverte…";
 
         try {
           const response = await fetch(
@@ -557,10 +600,12 @@
           );
 
           if (!response.ok) {
-            let message = "La conversion a échoué. Réessaie avec un autre fichier.";
+            let message =
+              "La conversion a échoué. Réessaie avec un autre fichier.";
 
             try {
               const errorData = await response.json();
+
               if (errorData && errorData.error) {
                 message = errorData.error;
               }
@@ -644,4 +689,4 @@
   }
 </script>
 </body>
-</html>
+</html>              
