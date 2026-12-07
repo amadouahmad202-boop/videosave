@@ -369,7 +369,7 @@ function downloadSocialVideo(url, res) {
     os.tmpdir(),
     `videosave-${randomUUID()}`
   );
-
+  
   fs.mkdir(folder, { recursive: true }, error => {
     if (error) {
       return res.status(500).json({
@@ -378,19 +378,19 @@ function downloadSocialVideo(url, res) {
       });
     }
 
-    const args = [
-      "--no-playlist",
-      "--no-progress",
-      "--no-warnings",
-      "--socket-timeout", "20",
-      "--max-filesize", "100M",
-      "--format", "bv*+ba/b",
-      "--merge-output-format", "mp4",
-      "--recode-video", "mp4",
-      "--output", path.join(folder, "%(id)s.%(ext)s"),
-      "--print", "after_move:filepath",
-      parsed.toString()
-    ];
+    
+const args = [
+  "--no-playlist",
+  "--no-progress",
+  "--no-warnings",
+  "--socket-timeout", "30",
+  "--max-filesize", "100M",
+  "--format", "best",
+  "--output", path.join(folder, "%(id)s.%(ext)s"),
+  "--print", "after_move:filepath",
+  parsed.toString()
+];
+
 
     const child = spawn(ytDlpPath, args, {
       shell: false,
