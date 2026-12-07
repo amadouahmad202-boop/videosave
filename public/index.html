@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -171,6 +170,7 @@
     }
 
     .mobile-panel.open { display: grid; }
+
     .mobile-panel a {
       padding: 12px 0;
       border-bottom: 1px solid var(--line);
@@ -179,15 +179,23 @@
 
     main { overflow: hidden; }
 
+    /* L'outil est maintenant placé avant le texte de présentation */
     .hero {
       max-width: 1180px;
       margin: auto;
-      padding: 64px 20px 48px;
+      padding: 34px 20px 48px;
       display: grid;
-      grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
-      gap: 38px;
-      align-items: center;
-      min-height: 620px;
+      grid-template-columns: 1fr;
+      gap: 35px;
+      align-items: start;
+      min-height: auto;
+    }
+
+    .hero > div:first-child {
+      grid-row: 2;
+      max-width: 850px;
+      margin: 0 auto;
+      width: 100%;
     }
 
     .pill {
@@ -255,6 +263,7 @@
     }
 
     .app-card {
+      grid-row: 1;
       background: linear-gradient(155deg,#202a23,#171e19);
       border: 1px solid #405247;
       border-radius: 27px;
@@ -262,7 +271,9 @@
       padding: 24px;
       position: relative;
       width: 100%;
+      max-width: 760px;
       min-width: 0;
+      margin: 0 auto;
     }
 
     .app-card:before {
@@ -332,42 +343,62 @@
       border-color: rgba(36,237,128,.5);
     }
 
+    /* Champ compact avec icône à droite et bouton en dessous */
     .input-wrap {
-      display: flex;
-      align-items: stretch;
-      gap: 9px;
-      background: #202a23;
-      border: 1px solid #45564a;
-      border-radius: 14px;
-      padding: 8px;
-      min-height: 65px;
+      display: grid;
+      grid-template-columns: minmax(0,1fr) 48px;
+      grid-template-rows: 50px 48px;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      min-height: auto;
     }
 
     .input-wrap:focus-within {
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(36,237,128,.09);
+      box-shadow: none;
     }
 
     .input-wrap input {
-      flex: 1;
-      min-width: 0;
+      grid-column: 1;
+      grid-row: 1;
       width: 100%;
-      border: 0;
+      min-width: 0;
+      height: 50px;
+      border: 1px solid #45564a;
       outline: 0;
-      background: transparent;
-      padding: 0 12px;
-      font-size: 15px;
+      background: #202a23;
+      border-radius: 13px;
+      padding: 0 14px;
+      font-size: 14px;
       color: white;
+    }
+
+    .input-wrap input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(36,237,128,.09);
     }
 
     input::placeholder { color: #9aa89e; }
 
     .paste-btn {
-      flex: 0 0 54px;
-      width: 54px;
-      padding: 8px;
-      font-size: 23px;
-      border-radius: 11px;
+      grid-column: 2;
+      grid-row: 1;
+      width: 48px;
+      height: 50px;
+      padding: 5px;
+      font-size: 21px;
+      border-radius: 13px;
+    }
+
+    #analyzeButton {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      width: 100%;
+      height: 48px;
+      border-radius: 13px;
+      font-size: 14px;
     }
 
     .result {
@@ -726,7 +757,7 @@
     @media(max-width:900px) {
       .links,.nav-cta { display: none; }
       .menu-btn { display: flex; }
-      .hero { grid-template-columns: 1fr; gap: 27px; padding-top: 42px; min-height: auto; }
+      .hero { grid-template-columns: 1fr; gap: 27px; padding-top: 28px; min-height: auto; }
       .features { grid-template-columns: 1fr; }
       .steps { grid-template-columns: 1fr; }
       .cta-inner { display: block; padding: 30px 24px; }
@@ -737,7 +768,7 @@
       .announce { font-size: 10px; }
       .nav { padding: 11px 16px; }
       .brand { font-size: 19px; }
-      .hero { padding: 34px 16px; }
+      .hero { padding: 22px 16px 34px; gap: 28px; }
       .hero-copy { font-size: 15px; }
       .app-card { padding: 13px; border-radius: 21px; }
       .download-box { padding: 11px; }
@@ -745,20 +776,35 @@
 
       .input-wrap {
         display: grid;
-        grid-template-columns: 1fr 54px;
-        gap: 8px;
-        padding: 9px;
+        grid-template-columns: minmax(0,1fr) 46px;
+        grid-template-rows: 48px 48px;
+        gap: 9px;
+        padding: 0;
       }
 
       .input-wrap input {
-        grid-column: 1 / -1;
+        grid-column: 1;
+        grid-row: 1;
         min-height: 48px;
+        height: 48px;
         padding: 0 10px;
-        font-size: 14px;
+        font-size: 13px;
       }
 
-      .input-wrap #analyzeButton { width: 100%; min-height: 48px; }
-      .paste-btn { width: 54px; min-height: 48px; }
+      .paste-btn {
+        grid-column: 2;
+        grid-row: 1;
+        width: 46px;
+        height: 48px;
+      }
+
+      #analyzeButton {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+        min-height: 48px;
+      }
+
       .convert-controls { grid-template-columns: 1fr; }
       .platform-strip { grid-template-columns: 1fr; padding: 0 16px; }
       .content { padding: 49px 16px !important; }
@@ -815,26 +861,8 @@
 
   <main>
     <section class="hero" id="telecharger">
-      <div>
-        <div class="pill"><span class="dot"></span> YouTube, TikTok, Facebook et Instagram</div>
-        <h1>Ton espace <span>vidéo.</span><br>Simple et rapide.</h1>
-        <p class="hero-copy">
-          Analyse un lien vidéo ou convertis un fichier que tu possèdes.
-          VideoSave privilégie une utilisation claire, rapide et respectueuse des droits des créateurs.
-        </p>
 
-        <div class="hero-actions">
-          <a href="#app" class="btn btn-primary">Commencer →</a>
-          <a href="#fonctionnement" class="btn btn-soft">Voir les étapes</a>
-        </div>
-
-        <div class="proof">
-          <span><i class="check">✓</i> Interface simple</span>
-          <span><i class="check">✓</i> Mobile et ordinateur</span>
-          <span><i class="check">✓</i> Sans inscription</span>
-        </div>
-      </div>
-
+      <!-- OUTIL DE TÉLÉCHARGEMENT EN PREMIER -->
       <div class="app-card" id="app">
         <div class="mock-top">
           <div class="traffic"><i></i><i></i><i></i></div>
@@ -864,8 +892,8 @@
                 class="btn btn-soft paste-btn"
                 id="pasteButton"
                 type="button"
-                aria-label="Coller un lien depuis le presse-papiers"
-                title="Coller le lien"
+                aria-label="Ajouter l'adresse actuelle de la page"
+                title="Ajouter l'adresse de cette page"
               >🔗</button>
 
               <button class="btn btn-primary" id="analyzeButton" type="submit">
@@ -920,6 +948,27 @@
           <strong>Important :</strong>
           l’analyse d’un lien ne signifie pas que le téléchargement est autorisé ou disponible.
           Respecte les droits d’auteur et les conditions de chaque plateforme.
+        </div>
+      </div>
+
+      <!-- PRÉSENTATION SOUS L'OUTIL -->
+      <div>
+        <div class="pill"><span class="dot"></span> YouTube, TikTok, Facebook et Instagram</div>
+        <h1>Ton espace <span>vidéo.</span><br>Simple et rapide.</h1>
+        <p class="hero-copy">
+          Analyse un lien vidéo ou convertis un fichier que tu possèdes.
+          VideoSave privilégie une utilisation claire, rapide et respectueuse des droits des créateurs.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#app" class="btn btn-primary">Commencer →</a>
+          <a href="#fonctionnement" class="btn btn-soft">Voir les étapes</a>
+        </div>
+
+        <div class="proof">
+          <span><i class="check">✓</i> Interface simple</span>
+          <span><i class="check">✓</i> Mobile et ordinateur</span>
+          <span><i class="check">✓</i> Sans inscription</span>
         </div>
       </div>
     </section>
@@ -1291,35 +1340,18 @@
       const menuButton = document.getElementById("menuBtn");
       const mobilePanel = document.getElementById("mobilePanel");
 
-      // Bouton de collage depuis le presse-papiers
+      // Le bouton 🔗 ajoute l'adresse actuelle de VideoSave dans le champ.
       if (pasteButton && input) {
-        pasteButton.addEventListener("click", async function() {
-          try {
-            if (!navigator.clipboard || !navigator.clipboard.readText) {
-              throw new Error("Le collage automatique n'est pas disponible dans ce navigateur. Maintiens le doigt dans le champ pour coller ton lien.");
-            }
+        pasteButton.addEventListener("click", function() {
+          input.value = window.location.href;
+          input.focus();
 
-            const copiedText = await navigator.clipboard.readText();
-
-            if (!copiedText.trim()) {
-              throw new Error("Le presse-papiers est vide. Copie d'abord ton lien vidéo.");
-            }
-
-            input.value = copiedText.trim();
-            input.focus();
-
-            resultBox.classList.add("show");
-            platformBadge.textContent = "Lien collé";
-            resultName.textContent = "Lien ajouté avec succès";
-            resultMessage.textContent = "Tu peux maintenant appuyer sur Analyser.";
-
-          } catch (error) {
-            afficherErreur(
-              error && error.message
-                ? error.message
-                : "Autorise l'accès au presse-papiers ou colle ton lien manuellement."
-            );
-          }
+          resultBox.classList.add("show");
+          platformBadge.textContent = "Lien ajouté";
+          resultName.textContent = "Adresse de la page ajoutée";
+          resultMessage.textContent =
+            "L'adresse actuelle de VideoSave a été placée dans le champ. " +
+            "Pour analyser une vidéo, remplace-la par le lien de cette vidéo.";
         });
       }
 
