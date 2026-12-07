@@ -617,6 +617,7 @@ app.post("/api/info", async (req, res) => {
       status: "detected",
       video: info.available ? info : null,
       downloadAvailable: false,
+      downloadGuide: "Pour une vidéo qui t'appartient ou que tu es autorisé à utiliser, utilise d'abord l'option officielle de téléchargement/enregistrement de TikTok. Sélectionne ensuite le fichier enregistré dans VideoSave pour le convertir en MP4 ou MP3.",
       message: info.available
         ? "Vidéo TikTok reconnue. L'aperçu officiel est disponible."
         : info.message
@@ -659,6 +660,7 @@ app.post("/api/info", async (req, res) => {
       status: "detected",
       video: info.available ? info : null,
       downloadAvailable: false,
+      downloadGuide: "Pour une vidéo qui t'appartient ou que tu es autorisé à utiliser, récupère-la avec les outils officiels proposés par Instagram ou depuis ton archive de compte. Sélectionne ensuite le fichier dans VideoSave pour le convertir en MP4 ou MP3.",
       message: info.available
         ? "Contenu Instagram reconnu. L'aperçu officiel est disponible."
         : info.message
@@ -675,6 +677,7 @@ app.post("/api/info", async (req, res) => {
       status: "detected",
       video: info.available ? info : null,
       downloadAvailable: false,
+      downloadGuide: "Pour une vidéo qui t'appartient ou que tu es autorisé à utiliser, utilise les options officielles de Facebook ou l'archive de ton compte pour l'enregistrer. Sélectionne ensuite le fichier dans VideoSave pour le convertir en MP4 ou MP3.",
       message: info.available
         ? "Contenu Facebook reconnu. L'aperçu officiel est disponible."
         : info.message
