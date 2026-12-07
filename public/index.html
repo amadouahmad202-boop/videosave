@@ -1517,73 +1517,54 @@ if (pasteButton && input) {
 
             // Facebook et Instagram
             } else if (
-              (data.platform === "Facebook" || data.platform === "Instagram") &&
-              data.video
-            ) {
-              const platform = data.platform;
+  (data.platform === "Facebook" || data.platform === "Instagram") &&
+  data.video
+) {
+  const platform = data.platform;
+  const video = data.video;
 
-              resultName.textContent = platform + " — Aperçu officiel";
+  resultName.textContent =
+    video.title || "Vidéo " + platform;
 
-              resultMessage.textContent =
-                "Le contenu public est intégré depuis " + platform + ".";
+  resultMessage.textContent =
+    "Aperçu de la publication :";
 
-              const preview = document.createElement("div");
-              preview.id = "metaPreview";
-              preview.style.marginTop = "14px";
-              preview.style.width = "100%";
-              preview.style.overflow = "hidden";
+  const preview = document.createElement("div");
+  preview.id = "metaPreview";
+  preview.style.marginTop = "14px";
+  preview.style.display = "grid";
+  preview.style.gridTemplateColumns = "120px minmax(0, 1fr)";
+  preview.style.gap = "12px";
+  preview.style.alignItems = "start";
 
-              if (platform === "Instagram") {
-                const embed = document.createElement("blockquote");
-                embed.className = "instagram-media";
-                embed.setAttribute("data-instgrm-permalink", url);
-                embed.setAttribute("data-instgrm-version", "14");
-                embed.style.width = "100%";
-                embed.style.maxWidth = "540px";
-                preview.appendChild(embed);
-              } else {
-                const embed = document.createElement("div");
-                embed.className = "fb-post";
-                embed.setAttribute("data-href", url);
-                embed.setAttribute("data-width", "500");
-                embed.setAttribute("data-show-text", "true");
-                preview.appendChild(embed);
-              }
+  if (video.thumbnail) {
+    const image = document.createElement("img");
+    image.src = video.thumbnail;
+    image.alt = "Miniature de la vidéo";
+    image.loading = "lazy";
+    image.style.width = "120px";
+    image.style.aspectRatio = "16 / 9";
+    image.style.objectFit = "cover";
+    image.style.borderRadius = "10px";
+    preview.appendChild(image);
+  }
 
-              resultBox.appendChild(preview);
+  const title = document.createElement("div");
+  title.textContent = video.title || "Vidéo " + platform;
+  title.style.fontWeight = "700";
+  title.style.fontSize = "13px";
+  title.style.color = "#f5f7f5";
 
-              chargerMetaScript(platform)
-                .then(function() {
-                  if (
-                    platform === "Instagram" &&
-                    window.instgrm &&
-                    window.instgrm.Embeds
-                  ) {
-                    window.instgrm.Embeds.process();
-                  }
+  preview.appendChild(title);
+  resultBox.appendChild(preview);
 
-                  if (
-                    platform === "Facebook" &&
-                    window.FB &&
-                    window.FB.XFBML
-                  ) {
-                    window.FB.XFBML.parse(preview);
-                  }
-                })
-                .catch(function() {
-                  const notice = document.createElement("p");
-                  notice.className = "result-message";
-                  notice.textContent = "L'aperçu officiel n'a pas pu être chargé.";
-                  preview.appendChild(notice);
-                });
-
-              const originalLink = document.createElement("a");
-              originalLink.className = "original-link";
-              originalLink.href = url;
-              originalLink.target = "_blank";
-              originalLink.rel = "noopener noreferrer";
-              originalLink.textContent = "Ouvrir sur " + platform + " ↗";
-              preview.appendChild(originalLink);
+  const originalLink = document.createElement("a");
+  originalLink.className = "original-link";
+  originalLink.href = url;
+  originalLink.target = "_blank";
+  originalLink.rel = "noopener noreferrer";
+  originalLink.textContent = "Ouvrir sur " + platform + " ↗";
+  preview.appendChild(originalLink);
 
             } else {
               resultName.textContent = data.message || "Le lien a été analysé.";
