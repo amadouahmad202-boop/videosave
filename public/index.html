@@ -1560,8 +1560,10 @@ function afficherHistorique() {
     list.appendChild(row);
   });
 }
-
+      
 function enregistrerHistorique(details) {
+  const status = document.getElementById("historyStatus");
+
   try {
     const entries = lireHistorique();
 
@@ -1579,11 +1581,27 @@ function enregistrerHistorique(details) {
       JSON.stringify(entries.slice(0, MAX_HISTORY))
     );
 
+    const verification = localStorage.getItem(HISTORY_KEY);
+
+    if (!verification) {
+      throw new Error("Le navigateur n'a pas conservé les données.");
+    }
+
     afficherHistorique();
+
+    if (status) {
+      status.textContent = "Téléchargement enregistré dans ton historique.";
+    }
+
   } catch (error) {
-    console.warn("Historique VideoSave indisponible :", error);
+    console.error("Historique VideoSave :", error);
+
+    if (status) {
+      status.textContent = "Erreur d'enregistrement : " + error.message;
+    }
   }
 }
+
 
       const form = document.getElementById("downloadForm");
       const input = document.getElementById("videoUrl");
