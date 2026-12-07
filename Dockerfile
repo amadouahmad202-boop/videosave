@@ -3,6 +3,9 @@ FROM node:20-slim
 
 WORKDIR /app
 
+# Installer Deno pour les vérifications JavaScript de YouTube
+COPY --from=denoland/deno:bin /deno /usr/local/bin/deno
+
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
        ffmpeg \
@@ -10,7 +13,7 @@ RUN apt-get update \
        python3-venv \
        ca-certificates \
     && python3 -m venv /opt/yt-dlp \
-    && /opt/yt-dlp/bin/pip install --no-cache-dir --upgrade pip "yt-dlp[default,curl-cffi]" \ 
+    && /opt/yt-dlp/bin/pip install --no-cache-dir --upgrade pip "yt-dlp[default,curl-cffi]" \
     && rm -rf /var/lib/apt/lists/*
 
 COPY package*.json ./
