@@ -15,7 +15,6 @@ const { randomUUID } = require("crypto");
 
 require("dns").setDefaultResultOrder("ipv4first");
 
-const { execFile, spawn } = require("child_process");
 const app = express();
 const PORT = process.env.PORT || 3000;
 const MAX_VIDEO_SIZE = 100 * 1024 * 1024;
