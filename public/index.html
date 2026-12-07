@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -756,7 +757,24 @@
     }
 
     @media(max-width:900px) {
-      .links,.nav-cta { display: none; }
+  .links { display: none; }
+
+  .nav-cta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-cta a {
+    display: none;
+  }
+
+  #installButton {
+    display: inline-flex;
+    padding: 9px 11px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
       .menu-btn { display: flex; }
       .hero { grid-template-columns: 1fr; gap: 27px; padding-top: 28px; min-height: auto; }
       .features { grid-template-columns: 1fr; }
