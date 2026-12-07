@@ -1745,15 +1745,27 @@ if (pasteButton && input) {
       }
     }
 
-    if (document.readyState === "loading") {
-      document.addEventListener(
-        "DOMContentLoaded",
-        initialiserVideoSave,
-        {once: true}
-      );
-    } else {
-      initialiserVideoSave();
-    }
-  </script>
+    
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    initialiserVideoSave,
+    { once: true }
+  );
+} else {
+  initialiserVideoSave();
+}
+</script>
+
+<footer class="site-footer">
+  <nav>
+    <a href="/about.html">À propos</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/privacy.html">Confidentialité</a>
+    <a href="/terms.html">Conditions d'utilisation</a>
+  </nav>
+  <p>© 2026 VideoSave. Tous droits réservés.</p>
+</footer>
+
 </body>
 </html>
