@@ -7,15 +7,11 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends \
        ffmpeg \
        python3 \
-       python3-pip \
-       curl \
+       python3-venv \
        ca-certificates \
+    && python3 -m venv /opt/yt-dlp \
+    && /opt/yt-dlp/bin/pip install --no-cache-dir --upgrade pip yt-dlp \
     && rm -rf /var/lib/apt/lists/*
-
-RUN curl -L \
-    https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux \
-    -o /usr/local/bin/yt-dlp \
-    && chmod a+rx /usr/local/bin/yt-dlp
 
 COPY package*.json ./
 
@@ -24,7 +20,7 @@ RUN npm install --omit=dev
 COPY . .
 
 ENV NODE_ENV=production
-ENV YT_DLP_PATH=/usr/local/bin/yt-dlp
+ENV YT_DLP_PATH=/opt/yt-dlp/bin/yt-dlp
 
 EXPOSE 3000
 
