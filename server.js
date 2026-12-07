@@ -3,7 +3,7 @@ const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 const multer = require("multer");
-const { execFile } = require("child_process");
+const { execFile, spawn } = require("child_process");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
@@ -296,6 +296,205 @@ function detectPlatform(url) {
   } catch {
     return null;
   }
+}
+
+const SOCIAL_HOSTS = {
+  TikTok: [
+    "tiktok.com", "www.tiktok.com", "m.tiktok.com",
+    "vm.tiktok.com", "vt.tiktok.com"
+  ],
+  Instagram: [
+    "instagram.com", "www.instagram.com",
+    "m.instagram.com", "instagr.am", "www.instagr.am"
+  ],
+  Facebook: [
+    "facebook.com", "www.facebook.com", "m.facebook.com",
+    "mbasic.facebook.com", "fb.watch"
+  ],
+  YouTube: [
+    "youtube.com", "www.youtube.com", "m.youtube.com",
+    "music.youtube.com", "youtu.be"
+  ]
+};
+
+function downloadSocialVideo(url, res) {
+  let parsed;
+
+  try {
+    parsed = new URL(url);
+  } catch {
+    return res.status(400).json({
+      ok: false,
+      error: "Lien vidéo invalide."
+    });
+  }
+
+  const platform = detectPlatform(url);
+  const allowedHosts = SOCIAL_HOSTS[platform];
+
+  if (
+    !allowedHosts ||
+    !allowedHosts.includes(parsed.hostname.toLowerCase()) ||
+    !["http:", "https:"].includes(parsed.protocol) ||
+    parsed.username ||
+    parsed.password
+  ) {
+    return res.status(400).json({
+      ok: false,
+      error: "Cette adresse n'est pas autorisée."
+    });
+  }
+
+  const ytDlpPath =
+    process.env.YT_DLP_PATH || "yt-dlp";
+
+  const folder = path.join(
+    os.tmpdir(),
+    `videosave-${randomUUID()}`
+  );
+
+  fs.mkdir(folder, { recursive: true }, error => {
+    if (error) {
+      return res.status(500).json({
+        ok: false,
+        error: "Impossible de préparer le téléchargement."
+      });
+    }
+
+    const args = [
+      "--no-playlist",
+      "--no-progress",
+      "--no-warnings",
+      "--socket-timeout", "20",
+      "--max-filesize", "100M",
+      "--format", "bv*+ba/b",
+      "--merge-output-format", "mp4",
+      "--recode-video", "mp4",
+      "--output", path.join(folder, "%(id)s.%(ext)s"),
+      "--print", "after_move:filepath",
+      parsed.toString()
+    ];
+
+    const child = spawn(ytDlpPath, args, {
+      shell: false,
+      windowsHide: true
+    });
+
+    let stdout = "";
+    let stderr = "";
+    let timedOut = false;
+
+    child.stdout.on("data", chunk => {
+      stdout += chunk.toString();
+      if (stdout.length > 20000) {
+        stdout = stdout.slice(-20000);
+      }
+    });
+
+    child.stderr.on("data", chunk => {
+      stderr += chunk.toString();
+      if (stderr.length > 5000) {
+        stderr = stderr.slice(-5000);
+      }
+    });
+
+    const timer = setTimeout(() => {
+      timedOut = true;
+      child.kill("SIGKILL");
+    }, 180000);
+
+    child.on("error", error => {
+      clearTimeout(timer);
+      console.error("Erreur yt-dlp:", error.message);
+      fs.rm(folder, { recursive: true, force: true }, () => {});
+
+      if (!res.headersSent) {
+        res.status(500).json({
+          ok: false,
+          error: "Le moteur de téléchargement est indisponible."
+        });
+      }
+    });
+
+    child.on("close", code => {
+      clearTimeout(timer);
+
+      if (res.destroyed) {
+        fs.rm(folder, { recursive: true, force: true }, () => {});
+        return;
+      }
+
+      if (timedOut || code !== 0) {
+        console.error("yt-dlp:", stderr.slice(-2000));
+
+        fs.rm(folder, { recursive: true, force: true }, () => {});
+
+        if (!res.headersSent) {
+          res.status(422).json({
+            ok: false,
+            error: timedOut
+              ? "Le téléchargement a dépassé le délai autorisé."
+              : "Téléchargement impossible. Cette vidéo est peut-être privée, protégée ou inaccessible."
+          });
+        }
+        return;
+      }
+
+      const outputPath = stdout
+        .trim()
+        .split(/\r?\n/)
+        .filter(Boolean)
+        .pop();
+
+      if (!outputPath) {
+        fs.rm(folder, { recursive: true, force: true }, () => {});
+        return res.status(422).json({
+          ok: false,
+          error: "Aucun fichier vidéo n'a été généré."
+        });
+      }
+
+      const resolvedFolder = path.resolve(folder) + path.sep;
+      const resolvedFile = path.resolve(outputPath);
+
+      if (!resolvedFile.startsWith(resolvedFolder)) {
+        fs.rm(folder, { recursive: true, force: true }, () => {});
+        return res.status(400).json({
+          ok: false,
+          error: "Chemin de fichier non autorisé."
+        });
+      }
+
+      fs.stat(resolvedFile, (statError, stats) => {
+        if (
+          statError ||
+          !stats.isFile() ||
+          stats.size > MAX_VIDEO_SIZE
+        ) {
+          fs.rm(folder, { recursive: true, force: true }, () => {});
+          return res.status(413).json({
+            ok: false,
+            error: "Fichier absent ou supérieur à 100 Mo."
+          });
+        }
+
+        res.download(
+          resolvedFile,
+          "videosave.mp4",
+          downloadError => {
+            fs.rm(folder, { recursive: true, force: true }, () => {});
+
+            if (downloadError && !res.headersSent) {
+              res.status(500).json({
+                ok: false,
+                error: "Erreur pendant l'envoi de la vidéo."
+              });
+            }
+          }
+        );
+      });
+    });
+  });
 }
 
 // Informations d'intégration officielle TikTok
@@ -607,6 +806,7 @@ app.post("/api/info", async (req, res) => {
     }
   }
 
+  
   // Aperçu officiel TikTok
   if (platform === "TikTok") {
     const info = await getTikTokInfo(cleanUrl);
@@ -616,14 +816,18 @@ app.post("/api/info", async (req, res) => {
       platform: "TikTok",
       status: "detected",
       video: info.available ? info : null,
-      downloadAvailable: false,
-      downloadGuide: "Pour une vidéo qui t'appartient ou que tu es autorisé à utiliser, utilise d'abord l'option officielle de téléchargement/enregistrement de TikTok. Sélectionne ensuite le fichier enregistré dans VideoSave pour le convertir en MP4 ou MP3.",
+      downloadAvailable: true,
+      downloadUrl: "/api/download-social?url=" +
+        encodeURIComponent(cleanUrl),
+      downloadGuide: "Téléchargement disponible pour les vidéos autorisées.",
       message: info.available
         ? "Vidéo TikTok reconnue. L'aperçu officiel est disponible."
         : info.message
     });
   }
 
+
+  
   // Informations YouTube
   if (platform === "YouTube") {
     const videoId = getYouTubeVideoId(cleanUrl);
@@ -643,13 +847,17 @@ app.post("/api/info", async (req, res) => {
       status: "detected",
       videoId,
       video: info.available ? info : null,
-      downloadAvailable: false,
+      downloadAvailable: true,
+      downloadUrl: "/api/download-social?url=" +
+        encodeURIComponent(cleanUrl),
       message: info.available
-        ? "Vidéo reconnue. Les informations publiques sont disponibles, mais le téléchargement direct nécessite une source et une autorisation adaptées."
+        ? "Vidéo YouTube reconnue. Téléchargement disponible pour les contenus autorisés."
         : info.message
     });
   }
 
+
+  
   // Aperçu officiel Instagram
   if (platform === "Instagram") {
     const info = await getMetaEmbedInfo("Instagram", cleanUrl);
@@ -659,14 +867,18 @@ app.post("/api/info", async (req, res) => {
       platform: "Instagram",
       status: "detected",
       video: info.available ? info : null,
-      downloadAvailable: false,
-      downloadGuide: "Pour une vidéo qui t'appartient ou que tu es autorisé à utiliser, récupère-la avec les outils officiels proposés par Instagram ou depuis ton archive de compte. Sélectionne ensuite le fichier dans VideoSave pour le convertir en MP4 ou MP3.",
+      downloadAvailable: true,
+      downloadUrl: "/api/download-social?url=" +
+        encodeURIComponent(cleanUrl),
+      downloadGuide: "Téléchargement disponible pour les vidéos autorisées.",
       message: info.available
         ? "Contenu Instagram reconnu. L'aperçu officiel est disponible."
         : info.message
     });
   }
 
+
+  
   // Aperçu officiel Facebook
   if (platform === "Facebook") {
     const info = await getMetaEmbedInfo("Facebook", cleanUrl);
@@ -676,13 +888,16 @@ app.post("/api/info", async (req, res) => {
       platform: "Facebook",
       status: "detected",
       video: info.available ? info : null,
-      downloadAvailable: false,
-      downloadGuide: "Pour une vidéo qui t'appartient ou que tu es autorisé à utiliser, utilise les options officielles de Facebook ou l'archive de ton compte pour l'enregistrer. Sélectionne ensuite le fichier dans VideoSave pour le convertir en MP4 ou MP3.",
+      downloadAvailable: true,
+      downloadUrl: "/api/download-social?url=" +
+        encodeURIComponent(cleanUrl),
+      downloadGuide: "Téléchargement disponible pour les vidéos autorisées.",
       message: info.available
         ? "Contenu Facebook reconnu. L'aperçu officiel est disponible."
         : info.message
     });
   }
+
 
   return res.json({
     ok: true,
@@ -798,7 +1013,19 @@ app.get("/api/download-direct", async (req, res) => {
     }
   }
 });
+// Téléchargement des vidéos des plateformes sociales
+app.get("/api/download-social", (req, res) => {
+  const url = req.query.url;
 
+  if (typeof url !== "string" || !url.trim()) {
+    return res.status(400).json({
+      ok: false,
+      error: "Lien vidéo manquant."
+    });
+  }
+
+  downloadSocialVideo(url.trim(), res);
+});
 // Réception des fichiers à convertir
 const upload = multer({
   dest: os.tmpdir(),
