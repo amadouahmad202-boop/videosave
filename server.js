@@ -383,6 +383,7 @@ const args = [
   "--no-playlist",
   "--no-progress",
   "--no-warnings",
+  "--verbose",
   "--socket-timeout", "30",
   "--max-filesize", "100M",
   "--format", "best",
