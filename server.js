@@ -621,8 +621,8 @@ async function getMetaEmbedInfo(platform, videoUrl) {
   }
 
   const endpoint = platform === "Instagram"
-    ? "instagram_oembed"
-    : "oembed_post";
+  ? "instagram_oembed"
+  : "oembed_video"; 
 
   try {
     const apiUrl = new URL(
