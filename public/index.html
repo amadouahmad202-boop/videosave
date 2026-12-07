@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="VideoSave analyse les liens vidéo et convertit les fichiers que vous êtes autorisé à utiliser.">
-  <meta name="theme-color" content="#121713">
-    <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="manifest" href="/manifest.json">
   <title>VideoSave — Outil vidéo simple et responsable</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,15 +15,17 @@
 
   <style>
     :root {
-      --bg: #121713;
-      --panel: #1a211c;
-      --panel2: #222c25;
-      --ink: #f5f7f5;
-      --muted: #b1bcb4;
-      --line: #35443a;
-      --green: #24ed80;
-      --green2: #00c968;
-      --shadow: 0 24px 70px rgba(0,0,0,.32);
+      --bg: #ffffff;
+      --panel: #ffffff;
+      --panel2: #f5f7f5;
+      --ink: #17221a;
+      --muted: #647067;
+      --line: #e1e8e2;
+      --green: #16b85b;
+      --green2: #00a94f;
+      --yellow: #ffd633;
+      --red: #e53935;
+      --shadow: 0 18px 50px rgba(20,50,30,.10);
       --radius: 24px;
     }
 
@@ -37,10 +39,7 @@
     body {
       margin: 0;
       font-family: Inter, Arial, sans-serif;
-      background:
-        radial-gradient(ellipse at 85% 5%,rgba(36,237,128,.09),transparent 32%),
-        radial-gradient(ellipse at 8% 45%,rgba(36,237,128,.07),transparent 30%),
-        var(--bg);
+      background: #fff;
       color: var(--ink);
     }
 
@@ -48,21 +47,21 @@
     button,input,select { font: inherit; }
 
     .announce {
-      background: #172019;
-      color: #dce5de;
+      background: #f3f7f3;
+      color: #425047;
       text-align: center;
       font-size: 12px;
       padding: 11px 16px;
       border-bottom: 1px solid var(--line);
     }
 
-    .announce strong { color: var(--green); }
+    .announce strong { color: var(--green2); }
 
     header {
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(18,23,19,.94);
+      background: rgba(255,255,255,.96);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
     }
@@ -85,7 +84,11 @@
       font-size: 22px;
       font-weight: 700;
       letter-spacing: -.04em;
+      white-space: nowrap;
     }
+
+    .brand-name .video { color: #16a34a; }
+    .brand-name .save { color: #e53935; }
 
     .logo {
       width: 39px;
@@ -94,7 +97,7 @@
       background: linear-gradient(135deg,#24ed80,#00a952);
       display: grid;
       place-items: center;
-      box-shadow: 0 0 24px rgba(36,237,128,.2);
+      box-shadow: 0 4px 15px rgba(36,237,128,.18);
     }
 
     .logo svg { width: 21px; height: 21px; fill: #092515; }
@@ -105,10 +108,10 @@
       gap: 23px;
       font-size: 13px;
       font-weight: 700;
-      color: #c4cec7;
+      color: #46534a;
     }
 
-    .links a:hover,footer a:hover { color: var(--green); }
+    .links a:hover,footer a:hover { color: var(--green2); }
 
     .btn {
       border: 0;
@@ -125,14 +128,14 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg,#35ff91,#00cb65);
-      color: #062313;
-      box-shadow: 0 5px 15px rgba(0,0,0,.32),0 0 15px rgba(36,237,128,.13);
+      background: linear-gradient(135deg,#20d66b,#00a94f);
+      color: #fff;
+      box-shadow: 0 5px 15px rgba(0,169,79,.16);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0,0,0,.4),0 0 20px rgba(36,237,128,.25);
+      box-shadow: 0 8px 20px rgba(0,169,79,.22);
     }
 
     .btn-primary:disabled {
@@ -142,20 +145,43 @@
     }
 
     .btn-soft {
-      background: #222d25;
-      border: 1px solid #405247;
-      color: #e9f1eb;
+      background: #fff;
+      border: 1px solid #dce5de;
+      color: #26352b;
     }
 
     .btn-soft:hover {
       border-color: var(--green);
-      color: var(--green);
+      color: var(--green2);
+    }
+
+    #analyzeButton {
+      background: var(--yellow);
+      color: #292300;
+      border: 1px solid #efc400;
+      box-shadow: 0 4px 12px rgba(230,190,0,.18);
+    }
+
+    #analyzeButton:hover {
+      background: #ffca05;
+      transform: translateY(-1px);
+    }
+
+    #socialDownload,#directDownload,
+    #resultBox button.btn-primary {
+      background: linear-gradient(135deg,#20e66f,#00b84f);
+      color: #fff;
+    }
+
+    #convertButton {
+      background: #16b85b;
+      color: #fff;
     }
 
     .menu-btn {
       display: none;
-      background: #222d25;
-      color: white;
+      background: #fff;
+      color: #17221a;
       border: 1px solid var(--line);
       border-radius: 12px;
       width: 44px;
@@ -166,7 +192,7 @@
 
     .mobile-panel {
       display: none;
-      background: #19211b;
+      background: #fff;
       padding: 10px 20px 18px;
       border-top: 1px solid var(--line);
     }
@@ -181,7 +207,6 @@
 
     main { overflow: hidden; }
 
-    /* L'outil est maintenant placé avant le texte de présentation */
     .hero {
       max-width: 1180px;
       margin: auto;
@@ -204,11 +229,11 @@
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      background: #1c2820;
-      border: 1px solid #385744;
+      background: #effaf2;
+      border: 1px solid #d0ead7;
       border-radius: 999px;
       padding: 9px 14px;
-      color: #d5e8dc;
+      color: #28623b;
       font-size: 12px;
       font-weight: 700;
       margin-bottom: 20px;
@@ -219,7 +244,7 @@
       height: 8px;
       background: var(--green);
       border-radius: 50%;
-      box-shadow: 0 0 12px var(--green);
+      box-shadow: 0 0 8px rgba(22,184,91,.4);
     }
 
     h1,h2,h3 {
@@ -247,7 +272,7 @@
       gap: 15px;
       flex-wrap: wrap;
       margin-top: 25px;
-      color: #c1ccc4;
+      color: #526057;
       font-size: 12px;
       font-weight: 700;
     }
@@ -258,16 +283,16 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: rgba(36,237,128,.12);
-      color: var(--green);
+      background: #e5f8eb;
+      color: var(--green2);
       display: grid;
       place-items: center;
     }
 
     .app-card {
       grid-row: 1;
-      background: linear-gradient(155deg,#202a23,#171e19);
-      border: 1px solid #405247;
+      background: #fff;
+      border: 1px solid var(--line);
       border-radius: 27px;
       box-shadow: var(--shadow);
       padding: 24px;
@@ -284,7 +309,7 @@
       inset: -1px;
       border-radius: 27px;
       padding: 1px;
-      background: linear-gradient(135deg,rgba(36,237,128,.4),transparent 55%);
+      background: linear-gradient(135deg,rgba(22,184,91,.25),transparent 55%);
       -webkit-mask: linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
@@ -306,17 +331,17 @@
 
     .secure {
       font-size: 11px;
-      color: var(--green);
+      color: var(--green2);
       font-weight: 800;
-      background: rgba(36,237,128,.09);
-      border: 1px solid rgba(36,237,128,.2);
+      background: #effaf2;
+      border: 1px solid #d5eddb;
       padding: 7px 10px;
       border-radius: 999px;
     }
 
     .download-box {
-      background: #151d17;
-      border: 1px solid #35443a;
+      background: #f8faf8;
+      border: 1px solid var(--line);
       border-radius: 20px;
       padding: 17px;
     }
@@ -329,23 +354,22 @@
     }
 
     .tab {
-      background: #222c25;
-      border: 1px solid #35443a;
+      background: #fff;
+      border: 1px solid var(--line);
       border-radius: 10px;
       padding: 10px 4px;
       text-align: center;
       font-size: 11px;
       font-weight: 800;
-      color: #c5d0c8;
+      color: #58645b;
     }
 
     .tab.active {
-      background: rgba(36,237,128,.1);
-      color: var(--green);
-      border-color: rgba(36,237,128,.5);
+      background: #eaf8ee;
+      color: var(--green2);
+      border-color: #b8e3c5;
     }
 
-    /* Champ compact avec icône à droite et bouton en dessous */
     .input-wrap {
       display: grid;
       grid-template-columns: minmax(0,1fr) 48px;
@@ -358,9 +382,7 @@
       min-height: auto;
     }
 
-    .input-wrap:focus-within {
-      box-shadow: none;
-    }
+    .input-wrap:focus-within { box-shadow: none; }
 
     .input-wrap input {
       grid-column: 1;
@@ -368,21 +390,21 @@
       width: 100%;
       min-width: 0;
       height: 50px;
-      border: 1px solid #45564a;
+      border: 1px solid #d7e1d9;
       outline: 0;
-      background: #202a23;
+      background: #fff;
       border-radius: 13px;
       padding: 0 14px;
       font-size: 14px;
-      color: white;
+      color: #17221a;
     }
 
     .input-wrap input:focus {
       border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(36,237,128,.09);
+      box-shadow: 0 0 0 3px rgba(22,184,91,.09);
     }
 
-    input::placeholder { color: #9aa89e; }
+    input::placeholder { color: #8a968d; }
 
     .paste-btn {
       grid-column: 2;
@@ -406,10 +428,10 @@
     .result {
       display: none;
       margin-top: 13px;
-      border: 1px dashed #526657;
+      border: 1px dashed #cbd9ce;
       border-radius: 14px;
       padding: 15px;
-      background: #1b261e;
+      background: #f4faf5;
     }
 
     .result.show { display: block; }
@@ -424,9 +446,9 @@
     }
 
     .badge {
-      background: rgba(36,237,128,.1);
-      color: var(--green);
-      border: 1px solid rgba(36,237,128,.22);
+      background: #e7f7eb;
+      color: var(--green2);
+      border: 1px solid #ccebd4;
       border-radius: 999px;
       padding: 5px 9px;
       font-size: 11px;
@@ -457,14 +479,14 @@
       max-height: 560px;
       border: 0;
       border-radius: 12px;
-      background: #151d17;
+      background: #f1f5f2;
     }
 
-    .tiktok-author { font-size: 13px; color: #d5e8dc; font-weight: 700; }
+    .tiktok-author { font-size: 13px; color: #425047; font-weight: 700; }
 
     .original-link {
       display: inline-block;
-      color: var(--green);
+      color: var(--green2);
       font-size: 12px;
       font-weight: 700;
       text-decoration: underline;
@@ -472,22 +494,22 @@
     }
 
     .legal {
-      background: rgba(36,237,128,.055);
-      border: 1px solid rgba(36,237,128,.2);
+      background: #f0f9f2;
+      border: 1px solid #d5eddb;
       border-radius: 16px;
       padding: 15px;
       line-height: 1.65;
-      color: #c4d4c9;
+      color: #506156;
       margin-top: 15px;
       font-size: 12px;
     }
 
-    .legal strong { color: var(--green); }
+    .legal strong { color: var(--green2); }
 
     .convert-card {
       margin-top: 15px;
-      background: #1b241e;
-      border: 1px solid #405247;
+      background: #fff;
+      border: 1px solid var(--line);
       border-radius: 18px;
       padding: 17px;
     }
@@ -498,8 +520,8 @@
       width: 34px;
       height: 34px;
       border-radius: 11px;
-      background: rgba(36,237,128,.1);
-      color: var(--green);
+      background: #e9f8ed;
+      color: var(--green2);
       display: grid;
       place-items: center;
       font-size: 18px;
@@ -516,11 +538,11 @@
 
     .file-label {
       display: block;
-      border: 1px dashed #607365;
+      border: 1px dashed #c7d5ca;
       border-radius: 12px;
       padding: 13px;
-      background: #222c25;
-      color: #dce7df;
+      background: #f8faf8;
+      color: #435047;
       font-size: 13px;
       cursor: pointer;
     }
@@ -529,7 +551,7 @@
       display: block;
       width: 100%;
       margin-top: 9px;
-      color: #aebbb2;
+      color: #647067;
       font-size: 12px;
     }
 
@@ -542,9 +564,9 @@
 
     .convert-controls select {
       min-width: 0;
-      background: #222c25;
-      color: #fff;
-      border: 1px solid #45564a;
+      background: #fff;
+      color: #17221a;
+      border: 1px solid #d7e1d9;
       border-radius: 11px;
       padding: 12px;
     }
@@ -567,15 +589,15 @@
     }
 
     .platform {
-      background: #1b241e;
-      border: 1px solid #35443a;
+      background: #fff;
+      border: 1px solid var(--line);
       border-radius: 15px;
       padding: 16px;
       display: flex;
       align-items: center;
       gap: 12px;
       font-weight: 800;
-      color: #e5ece7;
+      color: #344138;
       font-size: 14px;
     }
 
@@ -585,7 +607,7 @@
     .section-head { max-width: 760px; margin-bottom: 30px; }
 
     .eyebrow {
-      color: var(--green);
+      color: var(--green2);
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: .12em;
@@ -605,8 +627,8 @@
     .features { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; }
 
     .feature {
-      background: linear-gradient(145deg,#202a23,#19211b);
-      border: 1px solid #35443a;
+      background: #fff;
+      border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 24px;
     }
@@ -615,10 +637,10 @@
       width: 44px;
       height: 44px;
       border-radius: 13px;
-      background: rgba(36,237,128,.12);
+      background: #eaf8ee;
       display: grid;
       place-items: center;
-      color: var(--green);
+      color: var(--green2);
       font-size: 22px;
       margin-bottom: 17px;
     }
@@ -630,8 +652,8 @@
     .step-list { display: grid; gap: 12px; }
 
     .step {
-      background: #1c261f;
-      border: 1px solid #35443a;
+      background: #fff;
+      border: 1px solid var(--line);
       border-radius: 17px;
       padding: 18px;
       display: flex;
@@ -644,7 +666,7 @@
       height: 35px;
       border-radius: 11px;
       background: var(--green);
-      color: #062313;
+      color: #fff;
       display: grid;
       place-items: center;
       font-weight: 900;
@@ -655,11 +677,11 @@
     .step span { color: var(--muted); line-height: 1.6; font-size: 13px; }
 
     .preview {
-      background: linear-gradient(145deg,#253128,#171e19);
-      border: 1px solid #405247;
+      background: #f4f8f5;
+      border: 1px solid var(--line);
       border-radius: 25px;
       padding: 24px;
-      color: #fff;
+      color: #17221a;
       min-height: 300px;
       display: flex;
       flex-direction: column;
@@ -668,32 +690,32 @@
     }
 
     .preview-card {
-      background: rgba(255,255,255,.045);
-      border: 1px solid rgba(255,255,255,.1);
+      background: #fff;
+      border: 1px solid var(--line);
       border-radius: 17px;
       padding: 20px;
     }
 
     .preview-title { font-weight: 800; font-size: 20px; margin-bottom: 12px; }
-    .preview-line { height: 9px; background: rgba(255,255,255,.12); border-radius: 20px; margin: 10px 0; }
+    .preview-line { height: 9px; background: #e8eee9; border-radius: 20px; margin: 10px 0; }
     .preview-line.short { width: 62%; }
 
     .format-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .format {
       padding: 14px;
-      border: 1px solid rgba(36,237,128,.2);
+      border: 1px solid #d6ecdc;
       border-radius: 14px;
-      background: rgba(36,237,128,.06);
+      background: #f0f9f2;
     }
 
-    .format strong { color: var(--green); }
+    .format strong { color: var(--green2); }
 
     .faq { display: grid; gap: 11px; }
 
     details {
-      background: #1c261f;
-      border: 1px solid #35443a;
+      background: #fff;
+      border: 1px solid var(--line);
       border-radius: 15px;
       padding: 17px 19px;
     }
@@ -715,8 +737,8 @@
     .cta-band { max-width: 1180px; margin: 25px auto 70px; padding: 0 20px; }
 
     .cta-inner {
-      background: linear-gradient(110deg,#1d3324,#202a23 65%,#193021);
-      border: 1px solid #405b47;
+      background: #f0f9f2;
+      border: 1px solid #d5eddb;
       border-radius: 25px;
       padding: 40px;
       display: flex;
@@ -726,12 +748,12 @@
     }
 
     .cta-inner h2 { font-size: clamp(27px,4vw,39px); }
-    .cta-inner p { color: #bdc8c0; line-height: 1.7; max-width: 650px; }
+    .cta-inner p { color: #58675d; line-height: 1.7; max-width: 650px; }
 
     footer {
-      background: #151c17;
-      border-top: 1px solid #35443a;
-      color: #fff;
+      background: #f7f9f7;
+      border-top: 1px solid var(--line);
+      color: #17221a;
       padding: 43px 20px 24px;
     }
 
@@ -743,7 +765,7 @@
       gap: 28px;
     }
 
-    footer p,footer a { color: #aab6ad; line-height: 1.8; font-size: 12px; }
+    footer p,footer a { color: #647067; line-height: 1.8; font-size: 12px; }
     footer h4 { margin: 0 0 12px; font-family: "Space Grotesk",sans-serif; }
     .footer-links { display: grid; gap: 6px; }
 
@@ -751,30 +773,37 @@
       max-width: 1180px;
       margin: 27px auto 0;
       padding-top: 19px;
-      border-top: 1px solid rgba(255,255,255,.1);
+      border-top: 1px solid var(--line);
       color: #849087;
       font-size: 11px;
     }
 
+    .site-footer {
+      background: #f7f9f7;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      padding: 20px;
+    }
+
+    .site-footer nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .site-footer p { margin-bottom: 0; }
+
     @media(max-width:900px) {
-  .links { display: none; }
-
-  .nav-cta {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .nav-cta a {
-    display: none;
-  }
-
-  #installButton {
-    display: inline-flex;
-    padding: 9px 11px;
-    font-size: 11px;
-    white-space: nowrap;
-  }
+      .links { display: none; }
+      .nav-cta { display: flex; align-items: center; gap: 8px; }
+      .nav-cta a { display: none; }
+      #installButton {
+        display: inline-flex;
+        padding: 9px 11px;
+        font-size: 11px;
+        white-space: nowrap;
+      }
       .menu-btn { display: flex; }
       .hero { grid-template-columns: 1fr; gap: 27px; padding-top: 28px; min-height: auto; }
       .features { grid-template-columns: 1fr; }
@@ -792,15 +821,11 @@
       .app-card { padding: 13px; border-radius: 21px; }
       .download-box { padding: 11px; }
       .tabs { grid-template-columns: repeat(2,1fr); }
-
       .input-wrap {
-        display: grid;
         grid-template-columns: minmax(0,1fr) 46px;
         grid-template-rows: 48px 48px;
         gap: 9px;
-        padding: 0;
       }
-
       .input-wrap input {
         grid-column: 1;
         grid-row: 1;
@@ -809,21 +834,18 @@
         padding: 0 10px;
         font-size: 13px;
       }
-
       .paste-btn {
         grid-column: 2;
         grid-row: 1;
         width: 46px;
         height: 48px;
       }
-
       #analyzeButton {
         grid-column: 1 / -1;
         grid-row: 2;
         width: 100%;
         min-height: 48px;
       }
-
       .convert-controls { grid-template-columns: 1fr; }
       .platform-strip { grid-template-columns: 1fr; padding: 0 16px; }
       .content { padding: 49px 16px !important; }
@@ -833,7 +855,6 @@
     }
   </style>
 </head>
-
 <body>
   <div class="announce">
     <strong>Usage responsable :</strong>
@@ -848,7 +869,7 @@
             <path d="M8 5.14v13.72c0 .78.85 1.26 1.52.86l10.7-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14Z"/>
           </svg>
         </span>
-        VideoSave
+        <span class="brand-name"><span class="video">Video</span><span class="save">Save</span></span>
       </a>
 
       <div class="links">
@@ -860,14 +881,15 @@
 
       <div class="nav-cta">
         <button class="btn btn-soft" id="installButton" type="button">
-  Installer VideoSave
-</button>
+          <span aria-hidden="true">📱</span>
+          Installer VideoSave
+        </button>
         <a href="#faq" class="btn btn-soft">Règles d’usage</a>
         <a href="#telecharger" class="btn btn-primary">Essayer</a>
       </div>
 
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
           <path d="M4 7h16M4 12h16M4 17h16"/>
         </svg>
       </button>
@@ -884,7 +906,6 @@
   <main>
     <section class="hero" id="telecharger">
 
-      <!-- OUTIL DE TÉLÉCHARGEMENT EN PREMIER -->
       <div class="app-card" id="app">
         <div class="mock-top">
           <div class="traffic"><i></i><i></i><i></i></div>
@@ -914,8 +935,8 @@
                 class="btn btn-soft paste-btn"
                 id="pasteButton"
                 type="button"
-                aria-label="Ajouter l'adresse actuelle de la page"
-                title="Ajouter l'adresse de cette page"
+                aria-label="Coller un lien"
+                title="Coller un lien"
               >🔗</button>
 
               <button class="btn btn-primary" id="analyzeButton" type="submit">
@@ -973,7 +994,6 @@
         </div>
       </div>
 
-      <!-- PRÉSENTATION SOUS L'OUTIL -->
       <div>
         <div class="pill"><span class="dot"></span> YouTube, TikTok, Facebook et Instagram</div>
         <h1>Ton espace <span>vidéo.</span><br>Simple et rapide.</h1>
@@ -1004,7 +1024,7 @@
       </div>
 
       <div class="platform">
-        <svg viewBox="0 0 24 24" fill="#fff">
+        <svg viewBox="0 0 24 24" fill="currentColor">
           <path d="M16.6 2c.3 2.7 1.8 4.3 4.4 4.5v4.1a8.3 8.3 0 0 1-4.4-1.3v6.3c0 8-8.7 10.5-12.2 4.8-2.2-3.7-.8-10.1 6.3-10.4v4.3c-.9.1-1.9.4-2.5 1.1-1.9 2-.4 5.5 2.4 5.1 1.8-.3 2.7-1.6 2.7-3.9V2h3.3Z"/>
         </svg>
         TikTok
@@ -1154,13 +1174,13 @@
   <footer>
     <div class="footer-grid">
       <div>
-        <div class="brand" style="color:#fff;margin-bottom:12px">
+        <div class="brand" style="margin-bottom:12px">
           <span class="logo">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M8 5.14v13.72c0 .78.85 1.26 1.52.86l10.7-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14Z"/>
             </svg>
           </span>
-          VideoSave
+          <span class="brand-name"><span class="video">Video</span><span class="save">Save</span></span>
         </div>
         <p>Outil vidéo pour contenus personnels, autorisés ou libres de droits.</p>
       </div>
@@ -1181,6 +1201,10 @@
           <a href="#fonctionnement">Fonctionnement</a>
           <a href="#faq">FAQ</a>
           <a href="#faq">Usage autorisé</a>
+          <a href="/about.html">À propos</a>
+          <a href="/contact.html">Contact</a>
+          <a href="/privacy.html">Confidentialité</a>
+          <a href="/terms.html">Conditions d'utilisation</a>
         </div>
       </div>
     </div>
@@ -1189,7 +1213,6 @@
       © 2026 VideoSave. Ce site n’est pas affilié à YouTube, TikTok, Facebook, Instagram ou Meta.
     </div>
   </footer>
-
   <script>
     "use strict";
 
@@ -1362,42 +1385,40 @@
       const menuButton = document.getElementById("menuBtn");
       const mobilePanel = document.getElementById("mobilePanel");
 
-      
-// Le bouton 🔗 colle le lien copié dans le presse-papiers.
-if (pasteButton && input) {
-  pasteButton.addEventListener("click", async function() {
-    try {
-      if (!navigator.clipboard || !navigator.clipboard.readText) {
-        throw new Error("Lecture du presse-papiers indisponible.");
+      // Bouton pour coller un lien depuis le presse-papiers.
+      if (pasteButton && input) {
+        pasteButton.addEventListener("click", async function() {
+          try {
+            if (!navigator.clipboard || !navigator.clipboard.readText) {
+              throw new Error("Lecture du presse-papiers indisponible.");
+            }
+
+            const copiedText = await navigator.clipboard.readText();
+
+            if (!copiedText.trim()) {
+              throw new Error("Ton presse-papiers est vide. Copie d'abord un lien vidéo.");
+            }
+
+            input.value = copiedText.trim();
+            input.focus();
+
+            resultBox.classList.add("show");
+            platformBadge.textContent = "Lien collé";
+            resultName.textContent = "Lien ajouté avec succès";
+            resultMessage.textContent = "Tu peux maintenant appuyer sur Analyser.";
+
+          } catch (error) {
+            resultBox.classList.add("show");
+            platformBadge.textContent = "Information";
+            resultName.textContent = "Impossible de coller le lien";
+            resultMessage.textContent =
+              "Copie d'abord le lien vidéo. Autorise VideoSave à accéder au presse-papiers ou colle le lien manuellement.";
+          }
+        });
       }
 
-      const copiedText = await navigator.clipboard.readText();
-
-      if (!copiedText.trim()) {
-        throw new Error("Ton presse-papiers est vide. Copie d'abord un lien vidéo.");
-      }
-
-      input.value = copiedText.trim();
-      input.focus();
-
-      resultBox.classList.add("show");
-      platformBadge.textContent = "Lien collé";
-      resultName.textContent = "Lien ajouté avec succès";
-      resultMessage.textContent = "Tu peux maintenant appuyer sur Analyser.";
-
-    } catch (error) {
-      resultBox.classList.add("show");
-      platformBadge.textContent = "Information";
-      resultName.textContent = "Impossible de coller le lien";
-      resultMessage.textContent =
-        "Copie d'abord le lien Instagram, puis autorise VideoSave à accéder au presse-papiers. Tu peux aussi coller le lien manuellement.";
-    }
-  });
-}
-
- 
-      // Analyse du lien
-      if (form && input) {
+      // Analyse du lien.
+      if (form && input && analyzeButton) {
         form.addEventListener("submit", async function(event) {
           event.preventDefault();
 
@@ -1435,7 +1456,7 @@ if (pasteButton && input) {
 
             platformBadge.textContent = data.platform || "Lien reconnu";
 
-            // Lien direct MP4
+            // Lien direct MP4.
             if (
               data.downloadAvailable === true &&
               data.platform === "Lien direct MP4"
@@ -1449,7 +1470,7 @@ if (pasteButton && input) {
                 "directDownload"
               );
 
-            // YouTube
+            // YouTube.
             } else if (data.platform === "YouTube" && data.video) {
               resultName.textContent = data.video.title || "Vidéo YouTube";
 
@@ -1478,7 +1499,7 @@ if (pasteButton && input) {
 
               resultBox.appendChild(preview);
 
-            // TikTok
+            // TikTok.
             } else if (data.platform === "TikTok" && data.video) {
               const video = data.video;
 
@@ -1537,56 +1558,56 @@ if (pasteButton && input) {
 
               resultBox.appendChild(preview);
 
-            // Facebook et Instagram
+            // Facebook et Instagram.
             } else if (
-  (data.platform === "Facebook" || data.platform === "Instagram") &&
-  data.video
-) {
-  const platform = data.platform;
-  const video = data.video;
+              (data.platform === "Facebook" || data.platform === "Instagram") &&
+              data.video
+            ) {
+              const platform = data.platform;
+              const video = data.video;
 
-  resultName.textContent =
-    video.title || "Vidéo " + platform;
+              resultName.textContent =
+                video.title || "Vidéo " + platform;
 
-  resultMessage.textContent =
-    "Aperçu de la publication :";
+              resultMessage.textContent = "Aperçu de la publication :";
 
-  const preview = document.createElement("div");
-  preview.id = "metaPreview";
-  preview.style.marginTop = "14px";
-  preview.style.display = "grid";
-  preview.style.gridTemplateColumns = "120px minmax(0, 1fr)";
-  preview.style.gap = "12px";
-  preview.style.alignItems = "start";
+              const preview = document.createElement("div");
+              preview.id = "metaPreview";
+              preview.style.marginTop = "14px";
+              preview.style.display = "grid";
+              preview.style.gridTemplateColumns = "120px minmax(0, 1fr)";
+              preview.style.gap = "12px";
+              preview.style.alignItems = "start";
 
-  if (video.thumbnail) {
-    const image = document.createElement("img");
-    image.src = video.thumbnail;
-    image.alt = "Miniature de la vidéo";
-    image.loading = "lazy";
-    image.style.width = "120px";
-    image.style.aspectRatio = "16 / 9";
-    image.style.objectFit = "cover";
-    image.style.borderRadius = "10px";
-    preview.appendChild(image);
-  }
+              if (video.thumbnail) {
+                const image = document.createElement("img");
+                image.src = video.thumbnail;
+                image.alt = "Miniature de la vidéo";
+                image.loading = "lazy";
+                image.style.width = "120px";
+                image.style.aspectRatio = "16 / 9";
+                image.style.objectFit = "cover";
+                image.style.borderRadius = "10px";
+                preview.appendChild(image);
+              }
 
-  const title = document.createElement("div");
-  title.textContent = video.title || "Vidéo " + platform;
-  title.style.fontWeight = "700";
-  title.style.fontSize = "13px";
-  title.style.color = "#f5f7f5";
+              const title = document.createElement("div");
+              title.textContent = video.title || "Vidéo " + platform;
+              title.style.fontWeight = "700";
+              title.style.fontSize = "13px";
+              title.style.color = "#17221a";
 
-  preview.appendChild(title);
-  resultBox.appendChild(preview);
+              preview.appendChild(title);
 
-  const originalLink = document.createElement("a");
-  originalLink.className = "original-link";
-  originalLink.href = url;
-  originalLink.target = "_blank";
-  originalLink.rel = "noopener noreferrer";
-  originalLink.textContent = "Ouvrir sur " + platform + " ↗";
-  preview.appendChild(originalLink);
+              const originalLink = document.createElement("a");
+              originalLink.className = "original-link";
+              originalLink.href = url;
+              originalLink.target = "_blank";
+              originalLink.rel = "noopener noreferrer";
+              originalLink.textContent = "Ouvrir sur " + platform + " ↗";
+              preview.appendChild(originalLink);
+
+              resultBox.appendChild(preview);
 
             } else {
               resultName.textContent = data.message || "Le lien a été analysé.";
@@ -1594,7 +1615,7 @@ if (pasteButton && input) {
                 "Le lien a été analysé. Vérifie les possibilités de téléchargement.";
             }
 
-            // Boutons de téléchargement des plateformes
+            // Boutons de téléchargement des plateformes.
             const socialPlatforms = [
               "YouTube",
               "TikTok",
@@ -1615,23 +1636,12 @@ if (pasteButton && input) {
               );
             }
 
-            // Guide d'utilisation
+            // Afficher uniquement le guide, sans le lien de conversion supplémentaire.
             if (data.downloadGuide) {
               const guide = document.createElement("div");
               guide.className = "result-message";
               guide.style.marginTop = "14px";
               guide.textContent = data.downloadGuide;
-
-              const convertLink = document.createElement("a");
-              convertLink.className = "btn btn-soft";
-              convertLink.href = "#convertir";
-              convertLink.textContent = "J’ai déjà le fichier — le convertir";
-              convertLink.style.display = "inline-flex";
-              convertLink.style.marginTop = "10px";
-              convertLink.style.width = "100%";
-
-              guide.appendChild(document.createElement("br"));
-              guide.appendChild(convertLink);
               resultBox.appendChild(guide);
             }
 
@@ -1649,7 +1659,7 @@ if (pasteButton && input) {
         });
       }
 
-      // Conversion MP4 / MP3
+      // Conversion MP4 / MP3.
       const convertForm = document.getElementById("convertForm");
       const videoFile = document.getElementById("videoFile");
       const convertFormat = document.getElementById("convertFormat");
@@ -1745,7 +1755,7 @@ if (pasteButton && input) {
         });
       }
 
-      // Menu mobile
+      // Menu mobile.
       if (menuButton && mobilePanel) {
         menuButton.addEventListener("click", function() {
           const isOpen = mobilePanel.classList.toggle("open");
@@ -1767,60 +1777,57 @@ if (pasteButton && input) {
       }
     }
 
-    
-if (document.readyState === "loading") {
-  document.addEventListener(
-    "DOMContentLoaded",
-    initialiserVideoSave,
-    { once: true }
-  );
-} else {
-  initialiserVideoSave();
-}
-</script>
-<script>
-let deferredInstallPrompt = null;
+    if (document.readyState === "loading") {
+      document.addEventListener(
+        "DOMContentLoaded",
+        initialiserVideoSave,
+        { once: true }
+      );
+    } else {
+      initialiserVideoSave();
+    }
+  </script>
 
-const installButton = document.getElementById("installButton");
+  <script>
+    let deferredInstallPrompt = null;
+    const installButton = document.getElementById("installButton");
 
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/service-worker.js")
-      .catch(error => console.error("Service Worker :", error));
-  });
-}
-
-window.addEventListener("beforeinstallprompt", (event) => {
-  event.preventDefault();
-  deferredInstallPrompt = event;
-});
-
-if (installButton) {
-  installButton.addEventListener("click", async () => {
-    if (!deferredInstallPrompt) {
-      alert("Pour installer VideoSave sur iPhone : ouvre cette page dans Safari, appuie sur Partager, puis sur Ajouter à l’écran d’accueil. Sur Android, consulte le menu de ton navigateur.");
-      return;
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function() {
+        navigator.serviceWorker.register("/service-worker.js")
+          .catch(function(error) {
+            console.error("Service Worker :", error);
+          });
+      });
     }
 
-    deferredInstallPrompt.prompt();
-    await deferredInstallPrompt.userChoice;
-    deferredInstallPrompt = null;
-  });
-}
+    window.addEventListener("beforeinstallprompt", function(event) {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+    });
 
-window.addEventListener("appinstalled", () => {
-  installButton.hidden = true;
-});
-</script>
-<footer class="site-footer">
-  <nav>
-    <a href="/about.html">À propos</a>
-    <a href="/contact.html">Contact</a>
-    <a href="/privacy.html">Confidentialité</a>
-    <a href="/terms.html">Conditions d'utilisation</a>
-  </nav>
-  <p>© 2026 VideoSave. Tous droits réservés.</p>
-</footer>
+    if (installButton) {
+      installButton.addEventListener("click", async function() {
+        if (!deferredInstallPrompt) {
+          alert(
+            "Pour installer VideoSave sur iPhone : ouvre cette page dans Safari, " +
+            "appuie sur Partager, puis sur Ajouter à l’écran d’accueil. " +
+            "Sur Android, consulte le menu de ton navigateur."
+          );
+          return;
+        }
 
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      });
+    }
+
+    window.addEventListener("appinstalled", function() {
+      if (installButton) {
+        installButton.hidden = true;
+      }
+    });
+  </script>
 </body>
 </html>
