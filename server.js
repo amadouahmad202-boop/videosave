@@ -15,9 +15,27 @@ const { randomUUID } = require("crypto");
 
 require("dns").setDefaultResultOrder("ipv4first");
 
+const { execFile, spawn } = require("child_process");
 const app = express();
 const PORT = process.env.PORT || 3000;
 const MAX_VIDEO_SIZE = 100 * 1024 * 1024;
+
+// Vérification de yt-dlp
+execFile(
+  process.env.YT_DLP_PATH || "yt-dlp",
+  ["--version"],
+  (error, stdout, stderr) => {
+    console.log("YT-DLP VERSION:", stdout);
+    if (error) console.log("YT-DLP ERROR:", error.message);
+    if (stderr) console.log("YT-DLP STDERR:", stderr);
+  }
+);
+
+execFile("deno", ["--version"], (error, stdout, stderr) => {
+  console.log("DENO VERSION:", stdout);
+  if (error) console.log("DENO ERROR:", error.message);
+  if (stderr) console.log("DENO STDERR:", stderr);
+});
 
 app.use(
   helmet({
