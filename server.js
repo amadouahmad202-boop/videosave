@@ -410,11 +410,16 @@ const args = [
     });
 
     child.stderr.on("data", chunk => {
-      stderr += chunk.toString();
-      if (stderr.length > 5000) {
-        stderr = stderr.slice(-5000);
-      }
-    });
+  const message = chunk.toString();
+
+  stderr += message;
+
+  if (stderr.length > 15000) {
+    stderr = stderr.slice(-15000);
+  }
+
+  console.log("[YT-DLP]", message.trim());
+}); 
 
     const timer = setTimeout(() => {
       timedOut = true;
