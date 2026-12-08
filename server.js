@@ -1071,6 +1071,27 @@ function removeFile(filePath) {
   if (filePath) fs.unlink(filePath, () => {});
 }
 
+// Réception des fichiers audio et vidéo pour les nouveaux outils
+const mediaUpload = multer({
+  dest: os.tmpdir(),
+  limits: {
+    fileSize: MAX_VIDEO_SIZE,
+    files: 1
+  },
+  fileFilter: (req, file, callback) => {
+    const isVideo = file.mimetype.startsWith("video/");
+    const isAudio = file.mimetype.startsWith("audio/");
+
+    if (!isVideo && !isAudio) {
+      return callback(
+        new Error("Choisis un fichier audio ou vidéo valide.")
+      );
+    }
+
+    callback(null, true);
+  }
+});
+
 // Conversion MP4 / MP3
 app.post("/api/convert/:format", (req, res) => {
   const format = req.params.format;
