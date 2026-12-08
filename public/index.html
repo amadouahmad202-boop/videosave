@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -1559,8 +1560,8 @@
           return;
         }
 
-        if (file.size > 100 * 1024 * 1024) {
-          compressStatus.textContent = "Ce fichier dépasse la limite de 100 Mo.";
+        if (file.size > 3 * 1024 * 1024 * 1024) { 
+        compressStatus.textContent = "Ce fichier dépasse la limite de 3 Go.";
           return;
         }
 
