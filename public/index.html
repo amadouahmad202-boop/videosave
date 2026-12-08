@@ -942,6 +942,34 @@
               Taille maximale : 100 Mo.
             </p>
           </form>
+          
+<section class="compress-section" id="compression">
+  <h2>Compresser une vidéo</h2>
+  <p>Réduis la taille de tes vidéos gratuitement.</p>
+
+  <label for="compressFile">Choisir une vidéo</label>
+  <input
+    id="compressFile"
+    type="file"
+    accept="video/*"
+  >
+
+  <label for="compressLevel">Niveau de compression</label>
+  <select id="compressLevel">
+    <option value="light">Légère — meilleure qualité</option>
+    <option value="balanced" selected>Équilibrée — recommandée</option>
+    <option value="strong">Forte — fichier plus léger</option>
+  </select>
+
+  <button class="btn btn-primary" id="compressButton" type="button">
+    Compresser ma vidéo
+  </button>
+
+  <p id="compressStatus" role="status" aria-live="polite">
+    Taille maximale : 100 Mo.
+  </p>
+</section>
+
         </div>
 
         <div class="legal">
@@ -1516,6 +1544,84 @@
           convertButton.textContent = "Convertir";
         }
       });
+      
+      // Compression vidéo : légère, équilibrée ou forte
+      const compressFile = document.getElementById("compressFile");
+      const compressLevel = document.getElementById("compressLevel");
+      const compressButton = document.getElementById("compressButton");
+      const compressStatus = document.getElementById("compressStatus");
+
+      compressButton.addEventListener("click", async function() {
+        const file = compressFile.files && compressFile.files[0];
+
+        if (!file) {
+          compressStatus.textContent = "Choisis d’abord une vidéo.";
+          return;
+        }
+
+        if (file.size > 100 * 1024 * 1024) {
+          compressStatus.textContent = "Ce fichier dépasse la limite de 100 Mo.";
+          return;
+        }
+
+        const level = compressLevel.value;
+        const formData = new FormData();
+        formData.append("video", file);
+
+        compressButton.disabled = true;
+        compressButton.textContent = "Compression…";
+        compressStatus.textContent = "Compression en cours. Garde cette page ouverte…";
+
+        try {
+          const response = await fetch(
+            "/api/compress/" + encodeURIComponent(level),
+            {
+              method: "POST",
+              body: formData
+            }
+          );
+
+          if (!response.ok) {
+            let message = "La compression a échoué.";
+
+            try {
+              const errorData = await response.json();
+              if (errorData && errorData.error) message = errorData.error;
+            } catch (_) {}
+
+            throw new Error(message);
+          }
+
+          const blob = await response.blob();
+
+          if (!blob.size) {
+            throw new Error("Le fichier compressé est vide.");
+          }
+
+          const objectUrl = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = objectUrl;
+          link.download = "multidownloader-compressed.mp4";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+
+          setTimeout(function() {
+            URL.revokeObjectURL(objectUrl);
+          }, 60000);
+
+          compressStatus.textContent =
+            "Compression terminée ! Ton fichier est prêt.";
+
+        } catch (error) {
+          compressStatus.textContent =
+            error.message || "Erreur pendant la compression.";
+        } finally {
+          compressButton.disabled = false;
+          compressButton.textContent = "Compresser ma vidéo";
+        }
+      });
+
 
       // Menu mobile
       const menuButton = document.getElementById("menuBtn");
