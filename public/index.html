@@ -1478,11 +1478,11 @@
         if (!file) {
           convertStatus.textContent = "Choisis d’abord une vidéo.";
           return;
-        }
+        } 
 
-        if (file.size > 100 * 1024 * 1024) {
-          convertStatus.textContent = "Ce fichier dépasse la limite de 100 Mo.";
-          return;
+        if (file.size > 3 * 1024 * 1024 * 1024) {
+  convertStatus.textContent = "Ce fichier dépasse la limite de 3 Go.";
+  return;
         }
 
         const format = convertFormat.value;
