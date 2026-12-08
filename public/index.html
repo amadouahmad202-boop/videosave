@@ -16,15 +16,12 @@
   <style>
     :root {
       --bg:#fff;
-      --panel:#fff;
-      --panel2:#f5f7f5;
       --ink:#17221a;
       --muted:#647067;
       --line:#e1e8e2;
       --green:#16b85b;
       --green2:#00a94f;
       --yellow:#ffd633;
-      --red:#e53935;
       --shadow:0 18px 50px rgba(20,50,30,.10);
       --radius:24px;
     }
@@ -162,16 +159,7 @@
       box-shadow:0 4px 12px rgba(230,190,0,.18);
     }
 
-    #analyzeButton:hover {
-      background:#ffca05;
-      transform:translateY(-1px);
-    }
-
-    #socialDownload,#directDownload,
-    #resultBox button.btn-primary {
-      background:linear-gradient(135deg,#20e66f,#00b84f);
-      color:#fff;
-    }
+    #analyzeButton:hover { background:#ffca05; }
 
     #convertButton {
       background:#16b85b;
@@ -207,26 +195,32 @@
 
     main { overflow:hidden; }
 
+    /* ORDINATEUR : texte à gauche, outil à droite */
     .hero {
       max-width:1180px;
       margin:auto;
-      padding:34px 20px 48px;
+      padding:50px 20px 58px;
       display:grid;
-      grid-template-columns:1fr;
-      gap:35px;
-      align-items:start;
-      min-height:auto;
+      grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+      gap:45px;
+      align-items:center;
     }
 
-    .hero > div:first-child {
-      grid-row:2;
-      max-width:850px;
-      margin:0 auto;
+    .hero > .app-card {
+      grid-column:2;
+      grid-row:1;
       width:100%;
+      max-width:760px;
+      margin:0 auto;
     }
 
-    .hero > .app-card { grid-row:1; }
-    .hero > div:last-child { grid-row:2; }
+    .hero > .hero-text {
+      grid-column:1;
+      grid-row:1;
+      max-width:590px;
+      width:100%;
+      margin:0;
+    }
 
     .pill {
       display:inline-flex;
@@ -290,33 +284,17 @@
       color:var(--green2);
       display:grid;
       place-items:center;
+      font-style:normal;
     }
 
     .app-card {
-      grid-row:1;
       background:#fff;
       border:1px solid var(--line);
       border-radius:27px;
       box-shadow:var(--shadow);
       padding:24px;
       position:relative;
-      width:100%;
-      max-width:760px;
       min-width:0;
-      margin:0 auto;
-    }
-
-    .app-card:before {
-      content:"";
-      position:absolute;
-      inset:-1px;
-      border-radius:27px;
-      padding:1px;
-      background:linear-gradient(135deg,rgba(22,184,91,.25),transparent 55%);
-      -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-      -webkit-mask-composite:xor;
-      mask-composite:exclude;
-      pointer-events:none;
     }
 
     .mock-top {
@@ -367,25 +345,12 @@
       color:#58645b;
     }
 
-    .tab.active {
-      background:#eaf8ee;
-      color:var(--green2);
-      border-color:#b8e3c5;
-    }
-
     .input-wrap {
       display:grid;
       grid-template-columns:minmax(0,1fr) 48px;
       grid-template-rows:50px 48px;
-      align-items:center;
       gap:10px;
-      background:transparent;
-      border:0;
-      padding:0;
-      min-height:auto;
     }
-
-    .input-wrap:focus-within { box-shadow:none; }
 
     .input-wrap input {
       grid-column:1;
@@ -464,36 +429,6 @@
       color:var(--muted);
       margin:0;
       overflow-wrap:anywhere;
-    }
-
-    .tiktok-preview { margin-top:14px;display:grid;gap:12px; }
-
-    .tiktok-preview img {
-      display:block;
-      width:100%;
-      max-height:260px;
-      object-fit:cover;
-      border-radius:12px;
-    }
-
-    .tiktok-player {
-      width:100%;
-      aspect-ratio:9/16;
-      max-height:560px;
-      border:0;
-      border-radius:12px;
-      background:#f1f5f2;
-    }
-
-    .tiktok-author { font-size:13px;color:#425047;font-weight:700; }
-
-    .original-link {
-      display:inline-block;
-      color:var(--green2);
-      font-size:12px;
-      font-weight:700;
-      text-decoration:underline;
-      margin-top:8px;
     }
 
     .legal {
@@ -695,7 +630,6 @@
       border:1px solid var(--line);
       border-radius:25px;
       padding:24px;
-      color:#17221a;
       min-height:300px;
       display:flex;
       flex-direction:column;
@@ -771,7 +705,6 @@
     footer {
       background:#f7f9f7;
       border-top:1px solid var(--line);
-      color:#17221a;
       padding:43px 20px 24px;
     }
 
@@ -796,23 +729,43 @@
       font-size:11px;
     }
 
+    /* TABLETTE ET MOBILE */
     @media(max-width:900px) {
       .links { display:none; }
       .nav-cta { display:flex;align-items:center;gap:8px; }
       .nav-cta a { display:none; }
+
       #installButton {
         display:inline-flex;
         padding:9px 11px;
         font-size:11px;
         white-space:nowrap;
       }
+
       .menu-btn { display:flex; }
+
+      /* L'outil passe au-dessus du texte */
       .hero {
         grid-template-columns:1fr;
         gap:27px;
         padding-top:28px;
         min-height:auto;
       }
+
+      .hero > .app-card {
+        grid-column:1;
+        grid-row:1;
+        max-width:760px;
+        margin:0 auto;
+      }
+
+      .hero > .hero-text {
+        grid-column:1;
+        grid-row:2;
+        max-width:850px;
+        margin:0 auto;
+      }
+
       .features { grid-template-columns:1fr; }
       .steps { grid-template-columns:1fr; }
       .cta-inner { display:block;padding:30px 24px; }
@@ -828,31 +781,27 @@
       .app-card { padding:13px;border-radius:21px; }
       .download-box { padding:11px; }
       .tabs { grid-template-columns:repeat(2,1fr); }
+
       .input-wrap {
         grid-template-columns:minmax(0,1fr) 46px;
         grid-template-rows:48px 48px;
         gap:9px;
       }
+
       .input-wrap input {
-        grid-column:1;
-        grid-row:1;
         min-height:48px;
         height:48px;
         padding:0 10px;
         font-size:13px;
       }
-      .paste-btn {
-        grid-column:2;
-        grid-row:1;
-        width:46px;
-        height:48px;
-      }
+
+      .paste-btn { width:46px;height:48px; }
+
       #analyzeButton {
-        grid-column:1 / -1;
-        grid-row:2;
         width:100%;
         min-height:48px;
       }
+
       .convert-controls { grid-template-columns:1fr; }
       .platform-strip { grid-template-columns:1fr;padding:0 16px; }
       .content { padding:49px 16px !important; }
@@ -913,6 +862,7 @@
 
   <main>
     <section class="hero" id="telecharger">
+
       <div class="app-card" id="app">
         <div class="mock-top">
           <div class="traffic"><i></i><i></i><i></i></div>
@@ -1001,7 +951,7 @@
         </div>
       </div>
 
-      <div>
+      <div class="hero-text">
         <div class="pill"><span class="dot"></span> YouTube, TikTok, Facebook et Instagram</div>
         <h1>Ton espace <span>vidéo.</span><br>Simple et rapide.</h1>
         <p class="hero-copy">
@@ -1023,33 +973,10 @@
     </section>
 
     <div class="platform-strip" id="plateformes">
-      <div class="platform">
-        <svg viewBox="0 0 24 24" fill="#ff2638">
-          <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
-        </svg>
-        YouTube
-      </div>
-
-      <div class="platform">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M16.6 2c.3 2.7 1.8 4.3 4.4 4.5v4.1a8.3 8.3 0 0 1-4.4-1.3v6.3c0 8-8.7 10.5-12.2 4.8-2.2-3.7-.8-10.1 6.3-10.4v4.3c-.9.1-1.9.4-2.5 1.1-1.9 2-.4 5.5 2.4 5.1 1.8-.3 2.7-1.6 2.7-3.9V2h3.3Z"/>
-        </svg>
-        TikTok
-      </div>
-
-      <div class="platform">
-        <svg viewBox="0 0 24 24" fill="#35a0ff">
-          <path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12Z"/>
-        </svg>
-        Facebook
-      </div>
-
-      <div class="platform">
-        <svg viewBox="0 0 24 24" fill="#ff6587">
-          <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.8A4.2 4.2 0 1 1 12 16.2 4.2 4.2 0 0 1 12 7.8Zm0 2A2.2 2.2 0 1 0 12 14.2 2.2 2.2 0 0 0 12 9.8Z"/>
-        </svg>
-        Instagram
-      </div>
+      <div class="platform">▶ YouTube</div>
+      <div class="platform">♪ TikTok</div>
+      <div class="platform">f Facebook</div>
+      <div class="platform">◎ Instagram</div>
     </div>
 
     <section class="content">
@@ -1127,11 +1054,11 @@
           <div class="format-row">
             <div class="format">
               <strong>MP4</strong>
-              <div style="font-size:11px;color:#b7c4bb;margin-top:5px">Vidéo convertie</div>
+              <div style="font-size:11px;color:#647067;margin-top:5px">Vidéo convertie</div>
             </div>
             <div class="format">
               <strong>MP3</strong>
-              <div style="font-size:11px;color:#b7c4bb;margin-top:5px">Audio extrait</div>
+              <div style="font-size:11px;color:#647067;margin-top:5px">Audio extrait</div>
             </div>
           </div>
         </div>
@@ -1224,138 +1151,67 @@
   <script>
     "use strict";
 
-    let metaEmbedScripts = {};
-
-    function chargerMetaScript(platform) {
-      const isInstagram = platform === "Instagram";
-
-      const scriptId = isInstagram
-        ? "videosave-instagram-embed"
-        : "videosave-facebook-sdk";
-
-      const scriptUrl = isInstagram
-        ? "https://www.instagram.com/embed.js"
-        : "https://connect.facebook.net/fr_FR/sdk.js#xfbml=1&version=v27.0";
-
-      if (document.getElementById(scriptId)) {
-        return metaEmbedScripts[platform] || Promise.resolve();
-      }
-
-      metaEmbedScripts[platform] = new Promise(function(resolve, reject) {
-        const script = document.createElement("script");
-        script.id = scriptId;
-        script.src = scriptUrl;
-        script.async = true;
-        script.onload = resolve;
-        script.onerror = reject;
-        document.body.appendChild(script);
-      });
-
-      return metaEmbedScripts[platform];
-    }
-
     function afficherErreur(message) {
       const resultBox = document.getElementById("resultBox");
-      const resultName = document.getElementById("resultName");
-      const resultMessage = document.getElementById("resultMessage");
-      const platformBadge = document.getElementById("platformBadge");
-
+      document.getElementById("platformBadge").textContent = "Information";
+      document.getElementById("resultName").textContent = "Téléchargement non disponible";
+      document.getElementById("resultMessage").textContent = message;
       resultBox.classList.add("show");
-      platformBadge.textContent = "Information";
-      resultName.textContent = "Téléchargement non disponible";
-      resultMessage.textContent = message;
     }
 
     function nettoyerAnciensResultats() {
-      [
-        "youtubePreview",
-        "tiktokPreview",
-        "metaPreview",
-        "socialDownload",
-        "directDownload"
-      ].forEach(function(id) {
-        const element = document.getElementById(id);
-        if (element) element.remove();
-      });
+      ["youtubePreview","tiktokPreview","metaPreview","socialDownload","directDownload","guideMessage"]
+        .forEach(function(id) {
+          const element = document.getElementById(id);
+          if (element) element.remove();
+        });
     }
 
     async function telechargerFichier(url, platform, button) {
       const originalText = button.textContent;
-
       button.disabled = true;
       button.textContent = "Téléchargement en cours…";
 
       try {
         const response = await fetch(url, {
-          method: "GET",
-          credentials: "same-origin"
+          method:"GET",
+          credentials:"same-origin"
         });
 
         const contentType = response.headers.get("content-type") || "";
 
         if (!response.ok || contentType.includes("application/json")) {
-          let errorMessage = "Le téléchargement n'a pas pu aboutir.";
+          let message = "Le téléchargement n'a pas pu aboutir.";
 
           try {
-            const errorData = await response.json();
-
-            if (errorData && errorData.error) {
-              errorMessage = errorData.error;
-            }
+            const data = await response.json();
+            if (data && data.error) message = data.error;
           } catch (_) {}
 
-          if (
-            platform === "YouTube" &&
-            (
-              response.status === 403 ||
-              errorMessage.toLowerCase().includes("téléchargement impossible") ||
-              errorMessage.toLowerCase().includes("inaccessible")
-            )
-          ) {
-            throw new Error(
-              "YouTube refuse actuellement l'accès depuis le serveur VideoSave. " +
-              "Le téléchargement de cette vidéo n'est donc pas disponible pour le moment. " +
-              "Tu peux réessayer plus tard ou utiliser les options officielles de YouTube."
-            );
-          }
-
-          throw new Error(errorMessage);
+          throw new Error(message);
         }
 
         const blob = await response.blob();
-
-        if (!blob.size) {
-          throw new Error("Le fichier reçu est vide.");
-        }
+        if (!blob.size) throw new Error("Le fichier reçu est vide.");
 
         const objectUrl = URL.createObjectURL(blob);
         const link = document.createElement("a");
-
         link.href = objectUrl;
         link.download = "videosave.mp4";
-        link.style.display = "none";
-
         document.body.appendChild(link);
         link.click();
         link.remove();
 
         setTimeout(function() {
           URL.revokeObjectURL(objectUrl);
-        }, 60000);
+        },60000);
 
-        const resultName = document.getElementById("resultName");
-        const resultMessage = document.getElementById("resultMessage");
-
-        resultName.textContent = "Téléchargement lancé !";
-        resultMessage.textContent =
+        document.getElementById("resultName").textContent = "Téléchargement lancé !";
+        document.getElementById("resultMessage").textContent =
           "Le fichier a été transmis au navigateur. Vérifie tes téléchargements.";
 
       } catch (error) {
-        afficherErreur(
-          error && error.message
-            ? error.message
-            : "Erreur réseau pendant le téléchargement."
-        );
+        afficherErreur(error.message || "Erreur réseau pendant le téléchargement.");
       } finally {
         button.disabled = false;
         button.textContent = originalText;
@@ -1364,18 +1220,17 @@
 
     function ajouterBoutonTelechargement(url, platform, id) {
       const resultBox = document.getElementById("resultBox");
-
       const button = document.createElement("button");
+
       button.type = "button";
       button.id = id;
       button.className = "btn btn-primary";
       button.textContent = "⬇ Télécharger la vidéo MP4";
-      button.style.display = "flex";
       button.style.width = "100%";
       button.style.marginTop = "14px";
 
       button.addEventListener("click", function() {
-        telechargerFichier(url, platform, button);
+        telechargerFichier(url,platform,button);
       });
 
       resultBox.appendChild(button);
@@ -1390,44 +1245,39 @@
       const resultMessage = document.getElementById("resultMessage");
       const analyzeButton = document.getElementById("analyzeButton");
       const pasteButton = document.getElementById("pasteButton");
-      const menuButton = document.getElementById("menuBtn");
-      const mobilePanel = document.getElementById("mobilePanel");
 
-      // Bouton pour coller un lien depuis le presse-papiers.
-      if (pasteButton && input) {
-        pasteButton.addEventListener("click", async function() {
+      if (pasteButton) {
+        pasteButton.addEventListener("click",async function() {
           try {
             if (!navigator.clipboard || !navigator.clipboard.readText) {
-              throw new Error("Lecture du presse-papiers indisponible.");
+              throw new Error("Presse-papiers indisponible.");
             }
 
             const copiedText = await navigator.clipboard.readText();
 
             if (!copiedText.trim()) {
-              throw new Error("Ton presse-papiers est vide. Copie d'abord un lien vidéo.");
+              throw new Error("Ton presse-papiers est vide.");
             }
 
             input.value = copiedText.trim();
             input.focus();
-
             resultBox.classList.add("show");
             platformBadge.textContent = "Lien collé";
             resultName.textContent = "Lien ajouté avec succès";
             resultMessage.textContent = "Tu peux maintenant appuyer sur Analyser.";
 
-          } catch (error) {
+          } catch (_) {
             resultBox.classList.add("show");
             platformBadge.textContent = "Information";
             resultName.textContent = "Impossible de coller le lien";
             resultMessage.textContent =
-              "Copie d'abord le lien vidéo. Autorise VideoSave à accéder au presse-papiers ou colle le lien manuellement.";
+              "Copie d'abord le lien vidéo puis colle-le manuellement dans le champ.";
           }
         });
       }
 
-      // Analyse du lien.
-      if (form && input && analyzeButton) {
-        form.addEventListener("submit", async function(event) {
+      if (form) {
+        form.addEventListener("submit",async function(event) {
           event.preventDefault();
 
           const url = input.value.trim();
@@ -1444,10 +1294,10 @@
           analyzeButton.textContent = "Analyse…";
 
           try {
-            const response = await fetch("/api/info", {
-              method: "POST",
-              headers: {"Content-Type":"application/json"},
-              body: JSON.stringify({url:url})
+            const response = await fetch("/api/info",{
+              method:"POST",
+              headers:{"Content-Type":"application/json"},
+              body:JSON.stringify({url:url})
             });
 
             let data;
@@ -1464,11 +1314,7 @@
 
             platformBadge.textContent = data.platform || "Lien reconnu";
 
-            // Lien direct MP4.
-            if (
-              data.downloadAvailable === true &&
-              data.platform === "Lien direct MP4"
-            ) {
+            if (data.platform === "Lien direct MP4" && data.downloadAvailable === true) {
               resultName.textContent = "Vidéo MP4 vérifiée";
               resultMessage.textContent = "Le fichier vidéo est accessible.";
 
@@ -1478,144 +1324,73 @@
                 "directDownload"
               );
 
-            // YouTube.
             } else if (data.platform === "YouTube" && data.video) {
               resultName.textContent = data.video.title || "Vidéo YouTube";
-
               resultMessage.textContent =
                 "Chaîne : " + (data.video.channel || "Non disponible") +
                 ". Les informations publiques ont été récupérées. " +
                 "Le téléchargement dépend de l'accès autorisé par YouTube.";
 
-              const preview = document.createElement("div");
-              preview.id = "youtubePreview";
-              preview.style.marginTop = "12px";
-              preview.style.display = "grid";
-              preview.style.gridTemplateColumns = "110px 1fr";
-              preview.style.gap = "12px";
-              preview.style.alignItems = "start";
-
               if (data.video.thumbnail) {
+                const preview = document.createElement("div");
+                preview.id = "youtubePreview";
+                preview.style.marginTop = "12px";
+
                 const image = document.createElement("img");
                 image.src = data.video.thumbnail;
                 image.alt = "Miniature de la vidéo";
-                image.style.width = "110px";
+                image.style.width = "100%";
+                image.style.maxWidth = "320px";
                 image.style.borderRadius = "10px";
-                image.style.objectFit = "cover";
                 preview.appendChild(image);
+                resultBox.appendChild(preview);
               }
 
-              resultBox.appendChild(preview);
-
-            // TikTok.
             } else if (data.platform === "TikTok" && data.video) {
               const video = data.video;
-
               resultName.textContent = video.title || "Vidéo TikTok";
-
               resultMessage.textContent =
                 "Créateur : " + (video.authorName || "Créateur TikTok") +
-                ". Aperçu officiel TikTok ci-dessous.";
+                ". Aperçu de la publication.";
 
               const preview = document.createElement("div");
               preview.id = "tiktokPreview";
-              preview.className = "tiktok-preview";
+              preview.style.marginTop = "14px";
 
               if (video.thumbnail) {
                 const image = document.createElement("img");
                 image.src = video.thumbnail;
-                image.alt = "Miniature de la vidéo TikTok";
+                image.alt = "Miniature TikTok";
                 image.loading = "lazy";
+                image.style.width = "100%";
+                image.style.maxWidth = "320px";
+                image.style.borderRadius = "12px";
                 preview.appendChild(image);
               }
 
-              const author = document.createElement("div");
-              author.className = "tiktok-author";
-              author.textContent = video.authorName || "Créateur TikTok";
-              preview.appendChild(author);
-
-              if (video.embedUrl) {
-                try {
-                  const embedAddress = new URL(video.embedUrl);
-
-                  if (
-                    embedAddress.protocol === "https:" &&
-                    embedAddress.hostname === "www.tiktok.com" &&
-                    embedAddress.pathname.startsWith("/player/v1/")
-                  ) {
-                    const player = document.createElement("iframe");
-                    player.className = "tiktok-player";
-                    player.src = embedAddress.toString();
-                    player.title = "Lecteur vidéo officiel TikTok";
-                    player.loading = "lazy";
-                    player.referrerPolicy = "strict-origin-when-cross-origin";
-                    player.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
-                    player.allowFullscreen = true;
-                    preview.appendChild(player);
-                  }
-                } catch (_) {}
-              }
-
               const originalLink = document.createElement("a");
-              originalLink.className = "original-link";
               originalLink.href = url;
               originalLink.target = "_blank";
               originalLink.rel = "noopener noreferrer";
+              originalLink.className = "original-link";
               originalLink.textContent = "Ouvrir la vidéo sur TikTok ↗";
               preview.appendChild(originalLink);
-
               resultBox.appendChild(preview);
 
-            // Facebook et Instagram.
             } else if (
               (data.platform === "Facebook" || data.platform === "Instagram") &&
               data.video
             ) {
-              const platform = data.platform;
-              const video = data.video;
-
-              resultName.textContent =
-                video.title || "Vidéo " + platform;
-
+              resultName.textContent = data.video.title || "Vidéo " + data.platform;
               resultMessage.textContent = "Aperçu de la publication :";
 
-              const preview = document.createElement("div");
-              preview.id = "metaPreview";
-              preview.style.marginTop = "14px";
-              preview.style.display = "grid";
-              preview.style.gridTemplateColumns = "120px minmax(0, 1fr)";
-              preview.style.gap = "12px";
-              preview.style.alignItems = "start";
-
-              if (video.thumbnail) {
-                const image = document.createElement("img");
-                image.src = video.thumbnail;
-                image.alt = "Miniature de la vidéo";
-                image.loading = "lazy";
-                image.style.width = "120px";
-                image.style.aspectRatio = "16 / 9";
-                image.style.objectFit = "cover";
-                image.style.borderRadius = "10px";
-                preview.appendChild(image);
-              }
-
-              const title = document.createElement("div");
-              title.textContent = video.title || "Vidéo " + platform;
-              title.style.fontWeight = "700";
-              title.style.fontSize = "13px";
-              title.style.color = "#17221a";
-
-              preview.appendChild(title);
-
-              const originalLink = document.createElement("a");
-              originalLink.className = "original-link";
-              originalLink.href = url;
-              originalLink.target = "_blank";
-              originalLink.rel = "noopener noreferrer";
-              originalLink.textContent = "Ouvrir sur " + platform + " ↗";
-              preview.appendChild(originalLink);
-
-              resultBox.appendChild(preview);
+              const link = document.createElement("a");
+              link.href = url;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              link.className = "original-link";
+              link.textContent = "Ouvrir sur " + data.platform + " ↗";
+              resultBox.appendChild(link);
 
             } else {
               resultName.textContent = data.message || "Le lien a été analysé.";
@@ -1623,13 +1398,7 @@
                 "Le lien a été analysé. Vérifie les possibilités de téléchargement.";
             }
 
-            // Boutons de téléchargement des plateformes.
-            const socialPlatforms = [
-              "YouTube",
-              "TikTok",
-              "Instagram",
-              "Facebook"
-            ];
+            const socialPlatforms = ["YouTube","TikTok","Instagram","Facebook"];
 
             if (
               socialPlatforms.includes(data.platform) &&
@@ -1644,9 +1413,9 @@
               );
             }
 
-            // Afficher uniquement le guide, sans lien de conversion supplémentaire.
             if (data.downloadGuide) {
-              const guide = document.createElement("div");
+              const guide = document.createElement("p");
+              guide.id = "guideMessage";
               guide.className = "result-message";
               guide.style.marginTop = "14px";
               guide.textContent = data.downloadGuide;
@@ -1657,9 +1426,7 @@
             platformBadge.textContent = "Erreur";
             resultName.textContent = "L’analyse n’a pas abouti";
             resultMessage.textContent =
-              error && error.message
-                ? error.message
-                : "Impossible de joindre le serveur. Vérifie ta connexion puis réessaie.";
+              error.message || "Impossible de joindre le serveur. Vérifie ta connexion.";
           } finally {
             analyzeButton.disabled = false;
             analyzeButton.textContent = "Analyser";
@@ -1667,108 +1434,97 @@
         });
       }
 
-      // Conversion MP4 / MP3.
+      // Conversion MP4 / MP3
       const convertForm = document.getElementById("convertForm");
       const videoFile = document.getElementById("videoFile");
       const convertFormat = document.getElementById("convertFormat");
       const convertButton = document.getElementById("convertButton");
       const convertStatus = document.getElementById("convertStatus");
 
-      if (convertForm && videoFile && convertFormat && convertButton && convertStatus) {
-        convertForm.addEventListener("submit", async function(event) {
-          event.preventDefault();
+      convertForm.addEventListener("submit",async function(event) {
+        event.preventDefault();
 
-          const file = videoFile.files && videoFile.files[0];
+        const file = videoFile.files && videoFile.files[0];
 
-          if (!file) {
-            convertStatus.textContent = "Choisis d’abord une vidéo.";
-            return;
-          }
+        if (!file) {
+          convertStatus.textContent = "Choisis d’abord une vidéo.";
+          return;
+        }
 
-          if (file.size > 100 * 1024 * 1024) {
-            convertStatus.textContent = "Ce fichier dépasse la limite de 100 Mo.";
-            return;
-          }
+        if (file.size > 100 * 1024 * 1024) {
+          convertStatus.textContent = "Ce fichier dépasse la limite de 100 Mo.";
+          return;
+        }
 
-          const format = convertFormat.value;
-          const formData = new FormData();
-          formData.append("video", file);
+        const format = convertFormat.value;
+        const formData = new FormData();
+        formData.append("video",file);
 
-          convertButton.disabled = true;
-          convertButton.textContent = "Conversion…";
-          convertStatus.textContent = "Conversion en cours. Garde cette page ouverte…";
+        convertButton.disabled = true;
+        convertButton.textContent = "Conversion…";
+        convertStatus.textContent = "Conversion en cours. Garde cette page ouverte…";
 
-          try {
-            const response = await fetch(
-              "/api/convert/" + encodeURIComponent(format),
-              {
-                method:"POST",
-                body:formData
-              }
-            );
-
-            if (!response.ok) {
-              let message = "La conversion a échoué. Réessaie avec un autre fichier.";
-
-              try {
-                const errorData = await response.json();
-                if (errorData && errorData.error) {
-                  message = errorData.error;
-                }
-              } catch (_) {}
-
-              throw new Error(message);
+        try {
+          const response = await fetch(
+            "/api/convert/" + encodeURIComponent(format),
+            {
+              method:"POST",
+              body:formData
             }
+          );
 
-            const blob = await response.blob();
+          if (!response.ok) {
+            let message = "La conversion a échoué.";
 
-            if (!blob.size) {
-              throw new Error("Le fichier converti est vide. Réessaie.");
-            }
+            try {
+              const errorData = await response.json();
+              if (errorData && errorData.error) message = errorData.error;
+            } catch (_) {}
 
-            const objectUrl = URL.createObjectURL(blob);
-            const extension = format === "mp3" ? "mp3" : "mp4";
-
-            const originalName =
-              file.name.replace(/\.[^/.]+$/, "").replace(/[^\w\-]+/g, "_") ||
-              "videosave";
-
-            const link = document.createElement("a");
-            link.href = objectUrl;
-            link.download = originalName + "." + extension;
-            link.style.display = "none";
-
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-
-            setTimeout(function() {
-              URL.revokeObjectURL(objectUrl);
-            }, 60000);
-
-            convertStatus.textContent =
-              "Conversion terminée ! Ton fichier " +
-              extension.toUpperCase() +
-              " a été transmis au navigateur.";
-
-          } catch (error) {
-            convertStatus.textContent =
-              error && error.message
-                ? error.message
-                : "Erreur pendant la conversion. Réessaie.";
-          } finally {
-            convertButton.disabled = false;
-            convertButton.textContent = "Convertir";
+            throw new Error(message);
           }
-        });
-      }
 
-      // Menu mobile.
+          const blob = await response.blob();
+          if (!blob.size) throw new Error("Le fichier converti est vide.");
+
+          const objectUrl = URL.createObjectURL(blob);
+          const extension = format === "mp3" ? "mp3" : "mp4";
+          const originalName =
+            file.name.replace(/\.[^/.]+$/,"").replace(/[^\w\-]+/g,"_") ||
+            "videosave";
+
+          const link = document.createElement("a");
+          link.href = objectUrl;
+          link.download = originalName + "." + extension;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+
+          setTimeout(function() {
+            URL.revokeObjectURL(objectUrl);
+          },60000);
+
+          convertStatus.textContent =
+            "Conversion terminée ! Ton fichier " +
+            extension.toUpperCase() +
+            " a été transmis au navigateur.";
+
+        } catch (error) {
+          convertStatus.textContent = error.message || "Erreur pendant la conversion.";
+        } finally {
+          convertButton.disabled = false;
+          convertButton.textContent = "Convertir";
+        }
+      });
+
+      // Menu mobile
+      const menuButton = document.getElementById("menuBtn");
+      const mobilePanel = document.getElementById("mobilePanel");
+
       if (menuButton && mobilePanel) {
-        menuButton.addEventListener("click", function() {
+        menuButton.addEventListener("click",function() {
           const isOpen = mobilePanel.classList.toggle("open");
-
-          menuButton.setAttribute("aria-expanded", String(isOpen));
+          menuButton.setAttribute("aria-expanded",String(isOpen));
           menuButton.setAttribute(
             "aria-label",
             isOpen ? "Fermer le menu" : "Ouvrir le menu"
@@ -1776,21 +1532,17 @@
         });
 
         mobilePanel.querySelectorAll("a").forEach(function(link) {
-          link.addEventListener("click", function() {
+          link.addEventListener("click",function() {
             mobilePanel.classList.remove("open");
-            menuButton.setAttribute("aria-expanded", "false");
-            menuButton.setAttribute("aria-label", "Ouvrir le menu");
+            menuButton.setAttribute("aria-expanded","false");
+            menuButton.setAttribute("aria-label","Ouvrir le menu");
           });
         });
       }
     }
 
     if (document.readyState === "loading") {
-      document.addEventListener(
-        "DOMContentLoaded",
-        initialiserVideoSave,
-        { once:true }
-      );
+      document.addEventListener("DOMContentLoaded",initialiserVideoSave,{once:true});
     } else {
       initialiserVideoSave();
     }
@@ -1801,21 +1553,21 @@
     const installButton = document.getElementById("installButton");
 
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", function() {
+      window.addEventListener("load",function() {
         navigator.serviceWorker.register("/service-worker.js")
           .catch(function(error) {
-            console.error("Service Worker :", error);
+            console.error("Service Worker :",error);
           });
       });
     }
 
-    window.addEventListener("beforeinstallprompt", function(event) {
+    window.addEventListener("beforeinstallprompt",function(event) {
       event.preventDefault();
       deferredInstallPrompt = event;
     });
 
     if (installButton) {
-      installButton.addEventListener("click", async function() {
+      installButton.addEventListener("click",async function() {
         if (!deferredInstallPrompt) {
           alert(
             "Pour installer VideoSave sur iPhone : ouvre cette page dans Safari, " +
@@ -1831,10 +1583,8 @@
       });
     }
 
-    window.addEventListener("appinstalled", function() {
-      if (installButton) {
-        installButton.hidden = true;
-      }
+    window.addEventListener("appinstalled",function() {
+      if (installButton) installButton.hidden = true;
     });
   </script>
 </body>
