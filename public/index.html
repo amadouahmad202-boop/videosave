@@ -967,8 +967,8 @@
   </button>
 
   <p id="compressStatus" role="status" aria-live="polite">
-    Taille maximale : 3 Go.
-  </p>
+  Taille maximale : 500 Mo.
+  </p> 
 </section>
 
         </div>
@@ -1480,10 +1480,10 @@
           return;
         } 
 
-        if (file.size > 3 * 1024 * 1024 * 1024) {
-  convertStatus.textContent = "Ce fichier dépasse la limite de 3 Go.";
+        if (file.size > 500 * 1024 * 1024) {
+  compressStatus.textContent = "Ce fichier dépasse la limite de 500 Mo.";
   return;
-        }
+        } 
 
         const format = convertFormat.value;
         const formData = new FormData();
