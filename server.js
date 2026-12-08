@@ -1226,13 +1226,14 @@ app.post("/api/compress/:level", (req, res) => {
       "-map", "0:v:0",
       "-map", "0:a?",
       "-c:v", "libx264",
-      "-preset", profile.preset,
-      "-crf", profile.crf,
-      "-c:a", "aac",
-      "-b:a", "128k",
-      "-movflags", "+faststart",
-      "-t", "600",
-      outputPath
+      "-preset", "ultrafast",
+"-crf", profile.crf,
+"-threads", "1",
+"-c:a", "aac",
+"-b:a", "96k",
+"-movflags", "+faststart",
+"-t", "300",
+outputPath
     ];
 
     execFile("ffmpeg", args, { timeout: 180000 }, error => {
