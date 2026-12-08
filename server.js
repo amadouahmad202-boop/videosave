@@ -1182,6 +1182,80 @@ app.post("/api/convert/:format", (req, res) => {
   });
 });
 
+// Compression vidéo : légère, équilibrée et forte
+app.post("/api/compress/:level", (req, res) => {
+  const profiles = {
+    light: { crf: "21", preset: "fast" },
+    balanced: { crf: "26", preset: "medium" },
+    strong: { crf: "31", preset: "medium" }
+  };
+
+  const profile = profiles[req.params.level];
+
+  if (!profile) {
+    return res.status(400).json({
+      ok: false,
+      error: "Niveau de compression non valide."
+    });
+  }
+
+  upload.single("video")(req, res, uploadError => {
+    if (uploadError) {
+      return res.status(400).json({
+        ok: false,
+        error: uploadError.message
+      });
+    }
+
+    if (!req.file) {
+      return res.status(400).json({
+        ok: false,
+        error: "Aucune vidéo reçue."
+      });
+    }
+
+    const inputPath = req.file.path;
+    const outputPath = path.join(
+      os.tmpdir(),
+      `${randomUUID()}-compressed.mp4`
+    );
+
+    const args = [
+      "-y",
+      "-i", inputPath,
+      "-map", "0:v:0",
+      "-map", "0:a?",
+      "-c:v", "libx264",
+      "-preset", profile.preset,
+      "-crf", profile.crf,
+      "-c:a", "aac",
+      "-b:a", "128k",
+      "-movflags", "+faststart",
+      "-t", "600",
+      outputPath
+    ];
+
+    execFile("ffmpeg", args, { timeout: 180000 }, error => {
+      removeFile(inputPath);
+
+      if (error) {
+        removeFile(outputPath);
+
+        return res.status(422).json({
+          ok: false,
+          error: "La compression a échoué. Essaie une vidéo plus courte ou un autre niveau."
+        });
+      }
+
+      res.download(
+        outputPath,
+        "multidownloader-compressed.mp4",
+        () => removeFile(outputPath)
+      );
+    });
+  });
+});
+
 // Gestion des erreurs
 app.use((err, req, res, next) => {
   console.error(err.message);
