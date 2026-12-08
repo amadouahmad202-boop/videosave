@@ -17,7 +17,7 @@ require("dns").setDefaultResultOrder("ipv4first");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const MAX_VIDEO_SIZE = 3 * 1024 * 1024 * 1024; 
+const MAX_VIDEO_SIZE = 500 * 1024 * 1024; 
 
 // Vérification de yt-dlp
 execFile(
