@@ -786,16 +786,46 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             originalLink.textContent = "Ouvrir la vidéo sur TikTok ↗";
             preview.appendChild(originalLink);
             resultBox.appendChild(preview);
-          } else if ((data.platform === "Facebook" || data.platform === "Instagram") && data.video) {
-            resultName.textContent = data.video.title || "Vidéo " + data.platform;
-            resultMessage.textContent = "Aperçu de la publication :";
-            const link = document.createElement("a");
-            link.href = url;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            link.className = "original-link";
-            link.textContent = "Ouvrir sur " + data.platform + " ↗";
-            resultBox.appendChild(link);
+          } else if (
+  (data.platform === "Facebook" || data.platform === "Instagram") &&
+  data.video
+) {
+  const video = data.video;
+
+  resultName.textContent =
+    video.title || "Vidéo " + data.platform;
+
+  resultMessage.textContent =
+    video.authorName
+      ? "Créateur : " + video.authorName
+      : "Aperçu de la publication :";
+
+  const preview = document.createElement("div");
+  preview.id = "metaPreview";
+  preview.style.marginTop = "14px";
+
+  if (video.thumbnail) {
+    const image = document.createElement("img");
+    image.src = video.thumbnail;
+    image.alt = "Miniature " + data.platform;
+    image.loading = "lazy";
+    image.style.width = "100%";
+    image.style.maxWidth = "320px";
+    image.style.maxHeight = "380px";
+    image.style.objectFit = "cover";
+    image.style.borderRadius = "12px";
+    preview.appendChild(image);
+  }
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.className = "original-link";
+  link.textContent = "Ouvrir sur " + data.platform + " ↗";
+
+  preview.appendChild(link);
+  resultBox.appendChild(preview);
           } else {
             resultName.textContent = data.message || "Le lien a été analysé.";
             resultMessage.textContent = "Le lien a été analysé. Vérifie les possibilités de téléchargement.";
