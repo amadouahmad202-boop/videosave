@@ -1182,12 +1182,25 @@ app.post("/api/convert/:format", (req, res) => {
   });
 });
 
-// Compression vidéo : légère, équilibrée et forte
+
+// Compression vidéo : 1080p, 720p et 480p
 app.post("/api/compress/:level", (req, res) => {
   const profiles = {
-    light: { crf: "21", preset: "fast" },
-    balanced: { crf: "26", preset: "medium" },
-    strong: { crf: "31", preset: "medium" }
+    "1080p": {
+      width: 1920,
+      height: 1080,
+      crf: "23"
+    },
+    "720p": {
+      width: 1280,
+      height: 720,
+      crf: "24"
+    },
+    "480p": {
+      width: 854,
+      height: 480,
+      crf: "26"
+    }
   };
 
   const profile = profiles[req.params.level];
@@ -1195,7 +1208,7 @@ app.post("/api/compress/:level", (req, res) => {
   if (!profile) {
     return res.status(400).json({
       ok: false,
-      error: "Niveau de compression non valide."
+      error: "Résolution non valide. Choisis 1080p, 720p ou 480p."
     });
   }
 
@@ -1220,20 +1233,27 @@ app.post("/api/compress/:level", (req, res) => {
       `${randomUUID()}-compressed.mp4`
     );
 
+    const scaleFilter =
+      `scale=w='min(${profile.width},iw)':` +
+      `h='min(${profile.height},ih)':` +
+      "force_original_aspect_ratio=decrease:" +
+      "force_divisible_by=2";
+
     const args = [
       "-y",
       "-i", inputPath,
       "-map", "0:v:0",
       "-map", "0:a?",
+      "-vf", scaleFilter,
       "-c:v", "libx264",
       "-preset", "ultrafast",
-"-crf", profile.crf,
-"-threads", "1",
-"-c:a", "aac",
-"-b:a", "96k",
-"-movflags", "+faststart",
-"-t", "300",
-outputPath
+      "-crf", profile.crf,
+      "-threads", "1",
+      "-c:a", "aac",
+      "-b:a", "96k",
+      "-movflags", "+faststart",
+      "-t", "300",
+      outputPath
     ];
 
     execFile("ffmpeg", args, { timeout: 180000 }, error => {
@@ -1244,7 +1264,7 @@ outputPath
 
         return res.status(422).json({
           ok: false,
-          error: "La compression a échoué. Essaie une vidéo plus courte ou un autre niveau."
+          error: "La compression a échoué. Essaie une vidéo plus courte ou une résolution inférieure."
         });
       }
 
