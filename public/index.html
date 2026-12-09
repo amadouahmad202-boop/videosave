@@ -957,21 +957,23 @@
     accept="video/*"
   >
 
-  <label for="compressLevel">Niveau de compression</label>
-  <select id="compressLevel">
-    <option value="light">Légère — meilleure qualité</option>
-    <option value="balanced" selected>Équilibrée — recommandée</option>
-    <option value="strong">Forte — fichier plus léger</option>
-  </select>
+  
+<label for="compressLevel">Résolution de sortie</label>
+<select id="compressLevel">
+  <option value="1080p">1080p — Haute qualité</option>
+  <option value="720p" selected>720p — Recommandée</option>
+  <option value="480p">480p — Fichier plus léger</option>
+</select>
 
-  <button class="btn btn-primary" id="compressButton" type="button">
-    Compresser ma vidéo
-  </button>
+<button class="btn btn-primary" id="compressButton" type="button">
+  Compresser ma vidéo
+</button>
 
-  <p id="compressStatus" role="status" aria-live="polite">
+<p id="compressStatus" role="status" aria-live="polite">
   Taille maximale : 500 Mo.
-  </p> 
+</p>
 </section>
+
 
         </div>
 
