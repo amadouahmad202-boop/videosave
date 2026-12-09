@@ -644,7 +644,7 @@ async function getMetaEmbedInfo(platform, videoUrl) {
 
     const data = await response.json();
 
-    if (!response.ok || !data.html) {
+    if (!response.ok || !data.thumbnail_url) { 
   console.error(
     "Erreur Meta oEmbed:",
     response.status,
@@ -660,9 +660,10 @@ async function getMetaEmbedInfo(platform, videoUrl) {
     return {
   available: true,
   provider: data.provider_name || platform,
-  title: data.title || "Vidéo Facebook",
-  thumbnail: data.thumbnail_url || null
-};
+  title: data.title || data.author_name || "Vidéo " + platform,
+  authorName: data.author_name || null,
+  thumbnail: data.thumbnail_url
+}; 
 
   } catch (error) {
     console.error("Erreur Meta oEmbed:", error.message);
