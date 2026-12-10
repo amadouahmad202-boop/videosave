@@ -851,10 +851,8 @@ app.post("/api/info", async (req, res) => {
         : info.message
     });
   }
-
-
   
-  // Informations YouTube
+  // Informations YouTube officielles
   if (platform === "YouTube") {
     const videoId = getYouTubeVideoId(cleanUrl);
 
@@ -873,18 +871,16 @@ app.post("/api/info", async (req, res) => {
       status: "detected",
       videoId,
       video: info.available ? info : null,
-      downloadAvailable: true,
-      downloadUrl: "/api/download-social?url=" +
-        encodeURIComponent(cleanUrl),
+      downloadAvailable: false,
+      embedUrl: `https://www.youtube.com/embed/${videoId}`,
       message: info.available
-        ? "Vidéo YouTube reconnue. Téléchargement disponible pour les contenus autorisés."
+        ? "Vidéo YouTube reconnue. Tu peux la regarder avec le lecteur officiel."
         : info.message
     });
   }
 
-
-  
   // Aperçu officiel Instagram
+
   if (platform === "Instagram") {
     const info = await getMetaEmbedInfo("Instagram", cleanUrl);
 
@@ -1039,6 +1035,7 @@ app.get("/api/download-direct", async (req, res) => {
     }
   }
 });
+
 // Téléchargement des vidéos des plateformes sociales
 app.get("/api/download-social", (req, res) => {
   const url = req.query.url;
@@ -1050,8 +1047,19 @@ app.get("/api/download-social", (req, res) => {
     });
   }
 
+  const platform = detectPlatform(url.trim());
+
+  if (!["TikTok", "Instagram", "Facebook"].includes(platform)) {
+    return res.status(403).json({
+      ok: false,
+      error: "Cette plateforme n'est pas disponible pour cette fonction."
+    });
+  }
+
+  // Moteur existant conservé
   downloadSocialVideo(url.trim(), res);
 });
+
 // Réception des fichiers à convertir
 const upload = multer({
   dest: os.tmpdir(),
