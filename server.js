@@ -273,7 +273,7 @@ function requestPinned(parsed, address, options = {}) {
 
 
 
-// Vérification du fichier MP4 distant avec connexion IP sécurisée
+ // Vérification du fichier MP4 distant avec connexion IP sécurisée
 async function inspectDirectVideo(value) {
   const { parsed, address } = await validateDirectUrl(value);
 
@@ -283,41 +283,54 @@ async function inspectDirectVideo(value) {
     response = await requestPinned(parsed, address, {
       method: "GET",
       headers: { Range: "bytes=0-31" },
-      timeout: 12000
+      timeout: 12000,
+      maxDuration: 15000
     });
   } catch {
     throw new Error("Impossible de joindre le fichier vidéo.");
   }
 
-  if (response.statusCode >= 300 && response.statusCode < 400) {
-    response.destroy();
-    throw new Error("Les redirections ne sont pas acceptées pour ce lien.");
-  }
-
-  if (
-    ![200, 206].includes(response.statusCode) ||
-    response.destroyed
-  ) {
-    response.destroy();
-    throw new Error("Le fichier vidéo est inaccessible.");
-  }
-
-  const contentType = (
-    response.headers["content-type"] || ""
-  ).toLowerCase();
-
-  if (
-    !contentType.includes("video/mp4") &&
-    !contentType.includes("application/octet-stream")
-  ) {
-    response.destroy();
-    throw new Error("Cette adresse ne semble pas pointer vers une vidéo MP4.");
-  }
-
-  const header = Buffer.alloc(8);
-  let offset = 0;
-
   try {
+    if (
+      ![200, 206].includes(response.statusCode) ||
+      response.destroyed
+    ) {
+      throw new Error("Le fichier vidéo est inaccessible.");
+    }
+
+    if (
+      response.statusCode >= 300 &&
+      response.statusCode < 400
+    ) {
+      throw new Error("Les redirections ne sont pas acceptées pour ce lien.");
+    }
+
+    const contentType = (
+      response.headers["content-type"] || ""
+    ).toLowerCase();
+
+    if (
+      !contentType.includes("video/mp4") &&
+      !contentType.includes("application/octet-stream")
+    ) {
+      throw new Error("Cette adresse ne semble pas pointer vers une vidéo MP4.");
+    }
+
+    const contentRange = response.headers["content-range"] || "";
+    const rangeMatch = contentRange.match(/\/(\d+)$/);
+    const lengthHeader = response.headers["content-length"];
+
+    const size = rangeMatch
+      ? Number(rangeMatch[1])
+      : Number(lengthHeader || 0);
+
+    if (size > MAX_VIDEO_SIZE) {
+      throw new Error("La vidéo dépasse la limite autorisée.");
+    }
+
+    const header = Buffer.alloc(8);
+    let offset = 0;
+
     for await (const chunk of response) {
       const count = Math.min(8 - offset, chunk.length);
       chunk.copy(header, offset, 0, count);
@@ -325,43 +338,27 @@ async function inspectDirectVideo(value) {
 
       if (offset >= 8) break;
     }
-  } catch {
+
+    const isMp4 =
+      offset >= 8 &&
+      header[4] === 0x66 &&
+      header[5] === 0x74 &&
+      header[6] === 0x79 &&
+      header[7] === 0x70;
+
+    if (!isMp4) {
+      throw new Error("Le contenu reçu n'est pas un fichier MP4 valide.");
+    }
+
+    return {
+      url: parsed.toString(),
+      size: size || null,
+      contentType
+    };
+  } finally {
     response.destroy();
-    throw new Error("Impossible de lire le fichier vidéo.");
   }
-
-  response.destroy();
-
-  const isMp4 =
-    offset >= 8 &&
-    header[4] === 0x66 &&
-    header[5] === 0x74 &&
-    header[6] === 0x79 &&
-    header[7] === 0x70;
-
-  if (!isMp4) {
-    throw new Error("Le contenu reçu n'est pas un fichier MP4 valide.");
-  }
-
-  const contentRange = response.headers["content-range"] || "";
-  const rangeMatch = contentRange.match(/\/(\d+)$/);
-  const lengthHeader = response.headers["content-length"];
-
-  const size = rangeMatch
-    ? Number(rangeMatch[1])
-    : Number(lengthHeader || 0);
-
-  if (size > MAX_VIDEO_SIZE) {
-    throw new Error("La vidéo dépasse la limite autorisée.");
-  }
-
-  return {
-    url: parsed.toString(),
-    size: size || null,
-    contentType
-  };
 }
-
 
 
 // Reconnaissance des plateformes
