@@ -1446,44 +1446,9 @@ app.post("/api/media/subtitles/:index/:format", (req, res) => {
     execFile(
       "ffmpeg",
       [
-        "-y",
-        "-i", inputPath,
-        "-map", `0:s:${index}`,
-        "-c:s", format === "srt" ? "srt" : "webvtt",
-        outputPath
-      ],
-      { timeout: 120000 },
-      error => {
-        removeFile(inputPath);
 
-        if (error) {
-          removeFile(outputPath);
-
-          return res.status(422).json({
-            ok: false,
-            error: "Impossible d'exporter ce sous-titre. Il peut être dans un format image non convertible."
-          });
-        }
-
-        res.download(
-          outputPath,
-          `multidownloader.${format}`,
-          downloadError => {
-            removeFile(outputPath);
-
-            if (downloadError && !res.headersSent) {
-              res.status(500).json({
-                ok: false,
-                error: "Erreur pendant le téléchargement."
-              });
-            }
-          }
-        );
-      }
-    );
-  });
-});
-
+// Compression vidéo : 1080p, 720p et 480p
+app.post("/api/compress/:level", (req, res) => {
   const profiles = {
     "1080p": {
       width: 1920,
@@ -1575,6 +1540,269 @@ app.post("/api/media/subtitles/:index/:format", (req, res) => {
     });
   });
 });
+
+
+// Détection des pistes audio et des sous-titres
+app.post("/api/media/tracks", (req, res) => {
+  mediaUpload.single("video")(req, res, uploadError => {
+    if (uploadError) {
+      return res.status(400).json({
+        ok: false,
+        error: uploadError.message
+      });
+    }
+
+    if (!req.file) {
+      return res.status(400).json({
+        ok: false,
+        error: "Aucun fichier reçu."
+      });
+    }
+
+    const inputPath = req.file.path;
+
+    execFile(
+      "ffprobe",
+      [
+        "-v", "error",
+        "-show_streams",
+        "-of", "json",
+        inputPath
+      ],
+      { timeout: 30000, maxBuffer: 10 * 1024 * 1024 },
+      (error, stdout) => {
+        removeFile(inputPath);
+
+        if (error) {
+          return res.status(422).json({
+            ok: false,
+            error: "Impossible d'analyser les pistes du fichier."
+          });
+        }
+
+        try {
+          const data = JSON.parse(stdout);
+          const streams = data.streams || [];
+
+          const audioTracks = streams
+            .filter(stream => stream.codec_type === "audio")
+            .map((stream, index) => ({
+              index,
+              language: stream.tags?.language || "und",
+              title: stream.tags?.title || `Piste audio ${index + 1}`,
+              codec: stream.codec_name || "inconnu",
+              channels: stream.channels || null
+            }));
+
+          const subtitleTracks = streams
+            .filter(stream => stream.codec_type === "subtitle")
+            .map((stream, index) => ({
+              index,
+              language: stream.tags?.language || "und",
+              title: stream.tags?.title || `Sous-titre ${index + 1}`,
+              codec: stream.codec_name || "inconnu"
+            }));
+
+          return res.json({
+            ok: true,
+            audioTracks,
+            subtitleTracks
+          });
+
+        } catch (parseError) {
+          return res.status(500).json({
+            ok: false,
+            error: "Erreur lors de l'analyse des pistes."
+          });
+        }
+      }
+    );
+  });
+});
+
+
+// Télécharger une piste audio précise
+app.post("/api/media/audio/:index/:format", (req, res) => {
+  const index = Number(req.params.index);
+  const format = req.params.format.toLowerCase();
+
+  if (!Number.isInteger(index) || index < 0 || index > 30) {
+    return res.status(400).json({
+      ok: false,
+      error: "Index audio invalide."
+    });
+  }
+
+  if (!["mp3", "m4a", "wav"].includes(format)) {
+    return res.status(400).json({
+      ok: false,
+      error: "Format audio non pris en charge."
+    });
+  }
+
+  mediaUpload.single("video")(req, res, uploadError => {
+    if (uploadError) {
+      return res.status(400).json({
+        ok: false,
+        error: uploadError.message
+      });
+    }
+
+    if (!req.file) {
+      return res.status(400).json({
+        ok: false,
+        error: "Aucun fichier reçu."
+      });
+    }
+
+    const inputPath = req.file.path;
+    const outputPath = path.join(
+      os.tmpdir(),
+      `${randomUUID()}.${format}`
+    );
+
+    const args = [
+      "-y",
+      "-i", inputPath,
+      "-map", `0:a:${index}`,
+      "-vn"
+    ];
+
+    if (format === "mp3") {
+      args.push("-c:a", "libmp3lame", "-q:a", "2");
+    }
+
+    if (format === "m4a") {
+      args.push("-c:a", "aac", "-b:a", "192k", "-f", "ipod");
+    }
+
+    if (format === "wav") {
+      args.push("-c:a", "pcm_s16le");
+    }
+
+    args.push(outputPath);
+
+    execFile("ffmpeg", args, { timeout: 180000 }, error => {
+      removeFile(inputPath);
+
+      if (error) {
+        removeFile(outputPath);
+
+        return res.status(422).json({
+          ok: false,
+          error: "Impossible d'extraire cette piste audio."
+        });
+      }
+
+      res.download(
+        outputPath,
+        `multidownloader-audio.${format}`,
+        downloadError => {
+          removeFile(outputPath);
+
+          if (downloadError && !res.headersSent) {
+            res.status(500).json({
+              ok: false,
+              error: "Erreur pendant le téléchargement."
+            });
+          }
+        }
+      );
+    });
+  });
+});
+
+
+// Exportation des sous-titres en SRT et VTT
+app.post("/api/media/subtitles/:index/:format", (req, res) => {
+  const index = Number(req.params.index);
+  const format = req.params.format.toLowerCase();
+
+  if (!Number.isInteger(index) || index < 0 || index > 30) {
+    return res.status(400).json({
+      ok: false,
+      error: "Index de sous-titre invalide."
+    });
+  }
+
+  if (!["srt", "vtt"].includes(format)) {
+    return res.status(400).json({
+      ok: false,
+      error: "Format accepté : SRT ou VTT."
+    });
+  }
+
+  mediaUpload.single("video")(req, res, uploadError => {
+    if (uploadError) {
+      return res.status(400).json({
+        ok: false,
+        error: uploadError.message
+      });
+    }
+
+    if (!req.file) {
+      return res.status(400).json({
+        ok: false,
+        error: "Aucun fichier reçu."
+      });
+    }
+
+    const inputPath = req.file.path;
+    const outputPath = path.join(
+      os.tmpdir(),
+      `${randomUUID()}.${format}`
+    );
+
+    execFile(
+      "ffmpeg",
+      [
+        "-y",
+        "-i", inputPath,
+        "-map", `0:s:${index}`,
+        "-c:s", format === "srt" ? "srt" : "webvtt",
+        outputPath
+      ],
+      { timeout: 120000 },
+      error => {
+        removeFile(inputPath);
+
+        if (error) {
+          removeFile(outputPath);
+
+          return res.status(422).json({
+            ok: false,
+            error: "Impossible d'exporter ce sous-titre. Il peut être dans un format image non convertible."
+          });
+        }
+
+        res.download(
+          outputPath,
+          `multidownloader.${format}`,
+          downloadError => {
+            removeFile(outputPath);
+
+            if (downloadError && !res.headersSent) {
+              res.status(500).json({
+                ok: false,
+                error: "Erreur pendant le téléchargement."
+              });
+            }
+          }
+        );
+      }
+    );
+  });
+});
+
+
+// Téléchargement social désactivé : les aperçus officiels restent disponibles.
+app.get("/api/download-social", (req, res) => {
+  return res.status(403).json({
+    ok: false,
+    error: "Le téléchargement direct de cette plateforme n'est pas disponible. Utilise une source vidéo autorisée."
+  });
+});
+
 
 // Gestion des erreurs
 app.use((err, req, res, next) => {
