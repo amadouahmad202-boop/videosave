@@ -1111,18 +1111,21 @@ const mediaUpload = multer({
   }
 });
 
-// Conversion MP4 / MP3
-app.post("/api/convert/:format", (req, res) => {
-  const format = req.params.format;
 
-  if (!["mp4", "mp3"].includes(format)) {
+// Conversion et extraction audio : MP3, M4A, WAV et MP4
+app.post("/api/convert/:format", (req, res) => {
+  const format = req.params.format.toLowerCase();
+
+  const supportedFormats = ["mp4", "mp3", "m4a", "wav"];
+
+  if (!supportedFormats.includes(format)) {
     return res.status(400).json({
       ok: false,
       error: "Format non pris en charge."
     });
   }
 
-  upload.single("video")(req, res, uploadError => {
+  mediaUpload.single("video")(req, res, uploadError => {
     if (uploadError) {
       return res.status(400).json({
         ok: false,
@@ -1133,7 +1136,7 @@ app.post("/api/convert/:format", (req, res) => {
     if (!req.file) {
       return res.status(400).json({
         ok: false,
-        error: "Aucune vidéo reçue."
+        error: "Aucun fichier audio ou vidéo reçu."
       });
     }
 
@@ -1159,45 +1162,69 @@ app.post("/api/convert/:format", (req, res) => {
         outputPath
       ];
     } else {
-      args = [
-        "-y", "-i", inputPath,
+      const audioArgs = [
+        "-y",
+        "-i", inputPath,
         "-map", "0:a:0",
-        "-vn",
-        "-codec:a", "libmp3lame",
-        "-q:a", "2",
-        outputPath
+        "-vn"
       ];
-    }
 
-    execFile("ffmpeg", args, { timeout: 120000 }, error => {
-      removeFile(inputPath);
-
-      if (error) {
-        removeFile(outputPath);
-
-        return res.status(422).json({
-          ok: false,
-          error: format === "mp3"
-            ? "Conversion impossible. Vérifie que la vidéo contient du son."
-            : "Impossible de convertir cette vidéo."
-        });
+      if (format === "mp3") {
+        audioArgs.push(
+          "-c:a", "libmp3lame",
+          "-q:a", "2"
+        );
       }
 
-      res.download(
-        outputPath,
-        `videosave.${format}`,
-        downloadError => {
+      if (format === "m4a") {
+        audioArgs.push(
+          "-c:a", "aac",
+          "-b:a", "192k",
+          "-f", "ipod"
+        );
+      }
+
+      if (format === "wav") {
+        audioArgs.push(
+          "-c:a", "pcm_s16le"
+        );
+      }
+
+      args = [...audioArgs, outputPath];
+    }
+
+    execFile(
+      "ffmpeg",
+      args,
+      { timeout: 180000 },
+      error => {
+        removeFile(inputPath);
+
+        if (error) {
           removeFile(outputPath);
 
-          if (downloadError && !res.headersSent) {
-            res.status(500).json({
-              ok: false,
-              error: "Erreur pendant le téléchargement."
-            });
-          }
+          return res.status(422).json({
+            ok: false,
+            error: "Conversion impossible. Vérifie que le fichier contient une piste audio."
+          });
         }
-      );
-    });
+
+        res.download(
+          outputPath,
+          `multidownloader.${format}`,
+          downloadError => {
+            removeFile(outputPath);
+
+            if (downloadError && !res.headersSent) {
+              res.status(500).json({
+                ok: false,
+                error: "Erreur pendant le téléchargement."
+              });
+            }
+          }
+        );
+      }
+    );
   });
 });
 
