@@ -1035,19 +1035,22 @@ app.get("/api/download-direct", async (req, res) => {
   try {
     const url = req.query.url;
 
-    if (typeof url !== "string" || !url) {
+    if (typeof url !== "string" || !url.trim()) {
       return res.status(400).json({
         ok: false,
         error: "Adresse vidéo manquante."
       });
     }
 
-    await inspectDirectVideo(url);
+    const inspected = await inspectDirectVideo(url);
 
-    const { parsed, address } = await validateDirectUrl(url);
+    const parsed = new URL(inspected.url);
+
+    const { address } = await validateDirectUrl(url);
 
     response = await requestPinned(parsed, address, {
-      timeout: 120000
+      timeout: 12000,
+      maxDuration: 120000
     });
 
     if (response.statusCode >= 300 && response.statusCode < 400) {
