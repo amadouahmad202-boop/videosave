@@ -130,7 +130,6 @@ function isPublicIP(ip) {
 }
 
 
-
 // Validation des liens publics avec adresse IP vérifiée
 async function validateDirectUrl(value) {
   let parsed;
@@ -163,7 +162,7 @@ async function validateDirectUrl(value) {
   let address;
 
   if (net.isIP(hostname)) {
-    if (!isPublicIP(hostname) || net.isIP(hostname) !== 4) {
+    if (!isPublicIPv4(hostname)) {
       throw new Error("Adresse IP non publique.");
     }
 
@@ -180,28 +179,25 @@ async function validateDirectUrl(value) {
       throw new Error("Impossible de trouver le serveur du lien.");
     }
 
-    const ipv4 = ipv4Addresses[0];
-
-if (
-  ipv4Addresses.length === 0 ||
-  ipv4Addresses.some(item => !isPublicIPv4(item.address))
-) {
-      throw new Error("Le serveur du lien n'est pas autorisé.");
-    }
-
-    const ipv4 = addresses.find(
+    const ipv4Addresses = addresses.filter(
       item => net.isIP(item.address) === 4
     );
 
-    if (!ipv4) {
-      throw new Error("Aucune adresse IPv4 publique disponible.");
+    if (
+      ipv4Addresses.length === 0 ||
+      ipv4Addresses.some(
+        item => !isPublicIPv4(item.address)
+      )
+    ) {
+      throw new Error("Le serveur du lien n'est pas autorisé.");
     }
 
-    address = ipv4.address;
+    address = ipv4Addresses[0].address;
   }
 
   return { parsed, address };
 }
+
 
 
 // Connexion HTTP sécurisée sur l'adresse IP vérifiée
