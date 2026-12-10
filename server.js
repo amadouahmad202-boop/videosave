@@ -351,10 +351,11 @@ async function inspectDirectVideo(value) {
     }
 
     return {
-      url: parsed.toString(),
-      size: size || null,
-      contentType
-    };
+  url: parsed.toString(),
+  address,
+  size: size || null,
+  contentType
+};
   } finally {
     response.destroy();
   }
@@ -1044,9 +1045,8 @@ app.get("/api/download-direct", async (req, res) => {
 
     const inspected = await inspectDirectVideo(url);
 
-    const parsed = new URL(inspected.url);
-
-    const { address } = await validateDirectUrl(url);
+const parsed = new URL(inspected.url);
+const address = inspected.address; 
 
     response = await requestPinned(parsed, address, {
       timeout: 12000,
