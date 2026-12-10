@@ -521,6 +521,7 @@ const args = [
 }
 
 // Informations d'intégration officielle TikTok
+
 async function getTikTokInfo(videoUrl) {
   let parsed;
 
@@ -541,10 +542,13 @@ async function getTikTokInfo(videoUrl) {
     "vt.tiktok.com"
   ];
 
-  if (!allowedHosts.includes(parsed.hostname.toLowerCase())) {
+  if (
+    !allowedHosts.includes(parsed.hostname.toLowerCase()) ||
+    !["http:", "https:"].includes(parsed.protocol)
+  ) {
     return {
       available: false,
-      message: "Cette adresse TikTok n'est pas prise en charge."
+      message: "Adresse TikTok non prise en charge."
     };
   }
 
@@ -554,30 +558,35 @@ async function getTikTokInfo(videoUrl) {
 
     const response = await fetch(oembedUrl, {
       headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(12000)
+      signal: AbortSignal.timeout(15000)
     });
 
     if (!response.ok) {
       return {
         available: false,
-        message: "TikTok ne permet pas de récupérer les informations de cette vidéo."
+        message: "TikTok ne permet pas de charger cet aperçu."
       };
     }
 
     const data = await response.json();
+
     const videoId = String(data.embed_product_id || "");
 
     if (!/^\d+$/.test(videoId)) {
       return {
         available: false,
-        message: "L'identifiant de la vidéo TikTok n'a pas été fourni."
+        message: "Identifiant vidéo TikTok introuvable."
       };
     }
+
+    const usernameMatch = parsed.pathname.match(/^\/@([^/]+)/);
 
     return {
       available: true,
       title: data.title || "Vidéo TikTok",
-      authorName: data.author_name || "Créateur TikTok",
+      authorName:
+        data.author_name ||
+        (usernameMatch ? "@" + usernameMatch[1] : "Créateur TikTok"),
       authorUrl: data.author_url || null,
       thumbnail: data.thumbnail_url || null,
       embedUrl:
@@ -589,10 +598,11 @@ async function getTikTokInfo(videoUrl) {
 
     return {
       available: false,
-      message: "Impossible de charger les informations TikTok pour le moment."
+      message: "Impossible de charger l'aperçu TikTok."
     };
   }
 }
+
 
 // Aperçu officiel Facebook et Instagram
 async function getMetaEmbedInfo(platform, videoUrl) {
