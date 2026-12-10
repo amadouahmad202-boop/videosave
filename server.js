@@ -199,7 +199,6 @@ async function validateDirectUrl(value) {
 }
 
 
-
 // Connexion HTTP sécurisée sur l'adresse IP vérifiée
 function requestPinned(parsed, address, options = {}) {
   return new Promise((resolve, reject) => {
@@ -208,7 +207,7 @@ function requestPinned(parsed, address, options = {}) {
     const maxDuration = options.maxDuration || 120000;
 
     let settled = false;
-    let responseReceived = false;
+    let responseStream = null;
 
     const req = transport.request(parsed, {
       method: options.method || "GET",
@@ -225,8 +224,8 @@ function requestPinned(parsed, address, options = {}) {
         return;
       }
 
-      responseReceived = true;
       settled = true;
+      responseStream = response;
 
       response.once("close", () => clearTimeout(totalTimer));
       resolve(response);
@@ -237,16 +236,26 @@ function requestPinned(parsed, address, options = {}) {
         "Durée maximale de téléchargement dépassée."
       );
 
-      req.destroy(error);
+      if (responseStream) {
+        responseStream.destroy(error);
+      } else {
+        req.destroy(error);
 
-      if (!responseReceived && !settled) {
-        settled = true;
-        reject(error);
+        if (!settled) {
+          settled = true;
+          reject(error);
+        }
       }
     }, maxDuration);
 
     req.setTimeout(timeout, () => {
-      req.destroy(new Error("Connexion trop lente ou inactive."));
+      const error = new Error("Connexion trop lente ou inactive.");
+
+      if (responseStream) {
+        responseStream.destroy(error);
+      } else {
+        req.destroy(error);
+      }
     });
 
     req.on("error", error => {
@@ -260,6 +269,7 @@ function requestPinned(parsed, address, options = {}) {
     req.end();
   });
 }
+
 
 
 // Vérification du fichier MP4 distant avec connexion IP sécurisée
