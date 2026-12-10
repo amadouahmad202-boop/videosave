@@ -199,34 +199,24 @@ async function validateDirectUrl(value) {
 }
 
 
+
 // Connexion HTTP sécurisée sur l'adresse IP vérifiée
 function requestPinned(parsed, address, options = {}) {
   return new Promise((resolve, reject) => {
     const transport = parsed.protocol === "https:" ? https : http;
-
     const timeout = options.timeout || 12000;
     const maxDuration = options.maxDuration || 120000;
 
     let settled = false;
     let responseReceived = false;
 
-    const finishError = error => {
-      if (settled) return;
-      settled = true;
-      req.destroy();
-      reject(error);
-    };
-
     const req = transport.request(parsed, {
       method: options.method || "GET",
       headers: options.headers || {},
       lookup: (hostname, lookupOptions, callback) => {
         if (lookupOptions && lookupOptions.all) {
-          return callback(null, [
-            { address, family: 4 }
-          ]);
+          return callback(null, [{ address, family: 4 }]);
         }
-
         callback(null, address, 4);
       }
     }, response => {
@@ -237,27 +227,32 @@ function requestPinned(parsed, address, options = {}) {
 
       responseReceived = true;
       settled = true;
-      clearTimeout(totalTimer);
+
+      response.once("close", () => clearTimeout(totalTimer));
       resolve(response);
     });
 
     const totalTimer = setTimeout(() => {
-      finishError(
-        new Error("Durée maximale de connexion dépassée.")
+      const error = new Error(
+        "Durée maximale de téléchargement dépassée."
       );
+
+      req.destroy(error);
+
+      if (!responseReceived && !settled) {
+        settled = true;
+        reject(error);
+      }
     }, maxDuration);
 
     req.setTimeout(timeout, () => {
-      finishError(
-        new Error("Connexion trop lente ou inactive.")
-      );
+      req.destroy(new Error("Connexion trop lente ou inactive."));
     });
 
     req.on("error", error => {
-      clearTimeout(totalTimer);
-
       if (!settled) {
         settled = true;
+        clearTimeout(totalTimer);
         reject(error);
       }
     });
