@@ -1,7 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
- <!-- Google Tag Manager -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MultiDownloader : analyse des liens vidéo, conversion MP4/MP3, compression, extraction audio et sous-titres.">
+<meta name="theme-color" content="#f7faf8">
+<link rel="manifest" href="/manifest.json">
+<title>MultiDownloader — Outils vidéo simples et rapides</title>
+
+<!-- Google Tag Manager -->
 <script>
 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -10,1033 +18,871 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-PNVP7934');
 </script>
 
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MultiDownloader : analyse des liens vidéo, conversion MP4/MP3 et compression vidéo en 1080p, 720p ou 480p.">
-  <meta name="theme-color" content="#f7faf8">
-  <link rel="manifest" href="/manifest.json">
-  <title>MultiDownloader — Outils vidéo simples et rapides</title>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8865433662800137" crossorigin="anonymous"></script>
 
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8865433662800137"
-     crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg:#f7faf8;
-      --surface:#ffffff;
-      --ink:#14251b;
-      --muted:#66756b;
-      --line:#e3ebe5;
-      --green:#0eaa59;
-      --green-dark:#078747;
-      --green-soft:#eaf8ef;
-      --yellow:#ffda55;
-      --shadow:0 22px 60px rgba(24,55,35,.09);
-      --radius:24px;
-    }
-
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; scroll-padding-top:90px; }
-    body {
-      margin:0;
-      color:var(--ink);
-      background:var(--bg);
-      font-family:"DM Sans",Arial,sans-serif;
-    }
-    a { color:inherit; text-decoration:none; }
-    button,input,select { font:inherit; }
-    button { -webkit-tap-highlight-color:transparent; }
-    .container { width:min(1160px,calc(100% - 40px)); margin-inline:auto; }
-
-    header {
-      position:sticky; top:0; z-index:20;
-      background:rgba(255,255,255,.92);
-      backdrop-filter:blur(18px);
-      border-bottom:1px solid rgba(226,235,228,.9);
-    }
-    .nav {
-      width:min(1160px,calc(100% - 40px)); margin:auto;
-      min-height:76px; display:flex; align-items:center;
-      justify-content:space-between; gap:22px;
-    }
-    .brand {
-      display:inline-flex; align-items:center; gap:10px;
-      font-family:Manrope,sans-serif; font-size:21px;
-      font-weight:800; letter-spacing:-.8px; white-space:nowrap;
-    }
-    .brand-name { color:var(--ink); }
-    .brand-name span { color:var(--green); }
-    .logo {
-      width:40px; height:40px; display:grid; place-items:center;
-      border-radius:14px; color:white;
-      background:linear-gradient(145deg,#25d878,#07964b);
-      box-shadow:0 7px 18px rgba(14,170,89,.22);
-    }
-    .logo svg { width:21px; height:21px; fill:currentColor; }
-    .links,.nav-actions { display:flex; align-items:center; gap:25px; }
-    .links a { color:#526158; font-size:13px; font-weight:700; }
-    .links a:hover,footer a:hover { color:var(--green-dark); }
-    .nav-actions { gap:10px; }
-    .btn {
-      min-height:45px; padding:12px 18px; border:0; border-radius:13px;
-      display:inline-flex; align-items:center; justify-content:center; gap:8px;
-      font-weight:800; font-size:13px; cursor:pointer;
-      transition:transform .18s,box-shadow .18s,background .18s;
-    }
-    .btn:hover { transform:translateY(-1px); }
-    .btn:disabled { opacity:.6; cursor:wait; transform:none; }
-    .btn-primary {
-      color:white; background:linear-gradient(135deg,#19c96a,#07964b);
-      box-shadow:0 7px 18px rgba(8,160,79,.18);
-    }
-    .btn-primary:hover { box-shadow:0 10px 24px rgba(8,160,79,.25); }
-    .btn-soft { color:#34453a; background:white; border:1px solid var(--line); }
-    .btn-soft:hover { border-color:#9bd5ae; color:var(--green-dark); }
-    .menu-btn {
-      display:none; width:43px; height:43px; border:1px solid var(--line);
-      border-radius:12px; background:white; color:var(--ink);
-      align-items:center; justify-content:center;
-    }
-    .mobile-panel { display:none; padding:8px 20px 17px; background:white; border-top:1px solid var(--line); }
-    .mobile-panel.open { display:grid; }
-    .mobile-panel a { padding:12px 0; border-bottom:1px solid var(--line); font-weight:700; }
-
-    main { overflow:hidden; }
-    .hero {
-      width:min(1160px,calc(100% - 40px)); margin:auto;
-      padding:58px 0 48px;
-      display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
-      gap:48px; align-items:center;
-    }
-    .hero-copy { max-width:490px; }
-    .eyebrow {
-      display:inline-flex; align-items:center; gap:8px;
-      padding:8px 12px; border-radius:999px;
-      color:#187341; background:var(--green-soft);
-      border:1px solid #d5efde; font-size:11px; font-weight:800;
-      letter-spacing:.04em; margin-bottom:20px;
-    }
-    .eyebrow-dot { width:7px; height:7px; border-radius:50%; background:var(--green); }
-    h1,h2,h3,h4 { font-family:Manrope,sans-serif; letter-spacing:-1.1px; }
-    h1 { margin:0; font-size:clamp(42px,5.6vw,68px); line-height:1.03; }
-    h1 span { color:var(--green); }
-    .hero-description {
-      max-width:490px; color:var(--muted); font-size:16px;
-      line-height:1.8; margin:22px 0 25px;
-    }
-    .hero-actions { display:flex; flex-wrap:wrap; gap:10px; }
-    .proof { display:flex; flex-wrap:wrap; gap:15px; margin-top:24px; color:#5d6c62; font-size:11px; font-weight:700; }
-    .proof span { display:flex; align-items:center; gap:6px; }
-    .proof i { width:18px; height:18px; display:grid; place-items:center; border-radius:50%; background:var(--green-soft); color:var(--green-dark); font-style:normal; }
-
-    .app-card {
-      min-width:0; padding:22px; background:var(--surface);
-      border:1px solid var(--line); border-radius:26px; box-shadow:var(--shadow);
-    }
-    .app-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:17px; }
-    .app-top strong { font:800 15px Manrope,sans-serif; }
-    .service-status {
-      display:inline-flex; align-items:center; gap:7px;
-      padding:7px 10px; border-radius:999px;
-      color:#16804a; background:var(--green-soft);
-      font-size:10px; font-weight:800;
-    }
-    .service-status i { width:7px; height:7px; border-radius:50%; background:#16b765; }
-    .tool-panel { padding:16px; background:#f8fbf9; border:1px solid var(--line); border-radius:19px; }
-    .tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin-bottom:14px; }
-    .tab {
-      padding:10px 4px; border:1px solid var(--line); border-radius:10px;
-      background:white; text-align:center; color:#526158; font-size:10px; font-weight:800;
-    }
-    .input-wrap { display:grid; grid-template-columns:minmax(0,1fr) 47px; gap:9px; }
-    .input-wrap input {
-      min-width:0; width:100%; height:49px; padding:0 14px;
-      border:1px solid #d8e4db; border-radius:12px; outline:0;
-      background:white; color:var(--ink); font-size:13px;
-    }
-    input:focus,select:focus { border-color:var(--green)!important; box-shadow:0 0 0 3px rgba(14,170,89,.1); outline:0; }
-    input::placeholder { color:#93a097; }
-    .paste-btn { width:47px; height:49px; padding:0; font-size:18px; }
-    #analyzeButton { grid-column:1/-1; width:100%; min-height:47px; background:var(--yellow); color:#3d3100; }
-    #analyzeButton:hover { background:#ffcf25; }
-    .result {
-      display:none; margin-top:13px; padding:15px;
-      border:1px solid #cfe8d6; border-radius:14px; background:#f2faf4;
-      overflow-wrap:anywhere;
-    }
-    .result.show { display:block; }
-    .result-title { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:7px; font-weight:800; font-size:13px; }
-    .badge { flex:none; padding:5px 9px; border-radius:999px; background:#e3f5e8; color:#16804a; font-size:10px; }
-    .result-message { margin:0; color:var(--muted); font-size:12px; line-height:1.65; }
-    .original-link { display:inline-block; margin-top:12px; color:var(--green-dark); font-size:12px; font-weight:800; text-decoration:underline; }
-    .result img { display:block; height:auto; max-width:100%; object-fit:cover; }
-
-    .tool-card {
-      margin-top:13px; padding:17px; border:1px solid var(--line);
-      border-radius:17px; background:white;
-    }
-    .tool-heading { display:flex; align-items:center; gap:10px; margin-bottom:7px; }
-    .tool-icon {
-      width:35px; height:35px; display:grid; place-items:center;
-      flex:none; border-radius:11px; background:var(--green-soft);
-      color:var(--green-dark); font-size:18px;
-    }
-    .tool-heading h3 { margin:0; font-size:16px; }
-    .tool-description { margin:0 0 13px; color:var(--muted); font-size:11px; line-height:1.6; }
-    .file-label {
-      display:block; padding:12px; border:1px dashed #c8d9cd;
-      border-radius:12px; background:#f8fbf9; color:#425248;
-      font-size:12px; font-weight:700; cursor:pointer;
-    }
-    .file-label input { display:block; width:100%; margin-top:8px; color:var(--muted); font-size:11px; }
-    .controls { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:9px; margin-top:10px; }
-    .controls select,.compress-select {
-      width:100%; min-width:0; min-height:44px; padding:10px 12px;
-      border:1px solid #d8e4db; border-radius:11px; background:white;
-      color:var(--ink); font-size:12px;
-    }
-    .status { min-height:18px; margin:10px 0 0; color:var(--muted); font-size:11px; line-height:1.55; }
-    .compress-section {
-      margin-top:13px; padding:17px; border:1px solid #d6eadc;
-      border-radius:17px; background:linear-gradient(145deg,#f5fcf7,#ffffff);
-    }
-    .compress-section .tool-heading { margin-bottom:7px; }
-    .compress-section .tool-icon { background:#dff6e7; }
-    .compress-section .tool-description { margin-bottom:13px; }
-    .compress-section .file-label { background:white; }
-    .compress-section .compress-select { margin-top:10px; }
-    .compress-section .btn { width:100%; margin-top:10px; }
-    .legal {
-      margin-top:13px; padding:13px 15px; border-radius:13px;
-      background:#f5f8f5; border:1px solid var(--line);
-      color:#647168; font-size:10px; line-height:1.65;
-    }
-    .legal strong { color:#267746; }
-
-    .platform-strip {
-      width:min(1160px,calc(100% - 40px)); margin:0 auto 25px;
-      display:grid; grid-template-columns:repeat(4,1fr); gap:11px;
-    }
-    .platform {
-      display:flex; align-items:center; gap:11px; padding:15px;
-      border:1px solid var(--line); border-radius:14px;
-      background:white; color:#34453a; font-size:12px; font-weight:800;
-    }
-    .platform-symbol { width:30px; height:30px; display:grid; place-items:center; border-radius:9px; background:#f0f5f1; font-size:15px; }
-
-    .content { width:min(1160px,calc(100% - 40px)); margin:auto; padding:65px 0; }
-    .section-head { max-width:700px; margin-bottom:27px; }
-    .section-kicker { margin-bottom:10px; color:var(--green-dark); font-size:10px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; }
-    h2 { margin:0; font-size:clamp(31px,4.5vw,48px); line-height:1.12; }
-    .section-head p { margin:13px 0 0; color:var(--muted); font-size:14px; line-height:1.8; }
-    .features { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-    .feature { padding:23px; border:1px solid var(--line); border-radius:19px; background:white; }
-    .feature-icon { width:42px; height:42px; display:grid; place-items:center; margin-bottom:15px; border-radius:13px; background:var(--green-soft); color:var(--green-dark); font-size:20px; }
-    .feature h3 { margin:0 0 8px; font-size:17px; }
-    .feature p { margin:0; color:var(--muted); font-size:12px; line-height:1.75; }
-    .steps { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:center; }
-    .step-list { display:grid; gap:11px; }
-    .step { display:flex; gap:13px; align-items:flex-start; padding:16px; border:1px solid var(--line); border-radius:15px; background:white; }
-    .step-number { width:32px; height:32px; display:grid; place-items:center; flex:none; border-radius:10px; background:var(--green); color:white; font-weight:900; }
-    .step strong { display:block; margin:1px 0 5px; font-size:13px; }
-    .step span { color:var(--muted); font-size:11px; line-height:1.65; }
-    .preview { display:grid; gap:12px; padding:23px; border:1px solid var(--line); border-radius:22px; background:#f0f7f2; }
-    .preview-card { padding:19px; border:1px solid var(--line); border-radius:15px; background:white; }
-    .preview-title { margin-bottom:13px; font:800 17px Manrope,sans-serif; }
-    .preview-line { height:8px; margin:9px 0; border-radius:20px; background:#e8efea; }
-    .preview-line.short { width:62%; }
-    .format-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-    .format { padding:13px; border:1px solid #d8ebde; border-radius:13px; background:white; }
-    .format strong { color:var(--green-dark); font-size:13px; }
-    .format span { display:block; margin-top:4px; color:var(--muted); font-size:10px; }
-    .faq { display:grid; gap:10px; }
-    details { padding:16px 18px; border:1px solid var(--line); border-radius:14px; background:white; }
-    summary { cursor:pointer; font:800 13px Manrope,sans-serif; }
-    details p { margin:11px 0 0; color:var(--muted); font-size:12px; line-height:1.75; }
-    .cta-band { width:min(1160px,calc(100% - 40px)); margin:15px auto 65px; }
-    .cta-inner {
-      display:flex; align-items:center; justify-content:space-between; gap:25px;
-      padding:34px; border:1px solid #d6eadc; border-radius:22px;
-      background:linear-gradient(120deg,#eaf8ef,#f7fcf8);
-    }
-    .cta-inner h2 { font-size:clamp(25px,3.5vw,36px); }
-    .cta-inner p { max-width:650px; margin:10px 0 0; color:#5f6f64; font-size:13px; line-height:1.7; }
-    footer { padding:40px 20px 22px; border-top:1px solid var(--line); background:white; }
-    .footer-grid { width:min(1160px,100%); margin:auto; display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:28px; }
-    footer h4 { margin:0 0 10px; font-size:13px; }
-    footer p,footer a { color:#68766d; font-size:11px; line-height:1.8; }
-    .footer-links { display:grid; gap:4px; }
-    .copyright { width:min(1160px,100%); margin:25px auto 0; padding-top:17px; border-top:1px solid var(--line); color:#89958d; font-size:10px; }
-
-    @media(max-width:900px) {
-      .links { display:none; }
-      .menu-btn { display:flex; }
-      .nav-actions .nav-link { display:none; }
-      .hero { grid-template-columns:1fr; gap:28px; padding-top:35px; }
-      .app-card { grid-row:1; max-width:760px; width:100%; margin:auto; }
-      .hero-copy { grid-row:2; max-width:760px; }
-      .features { grid-template-columns:1fr 1fr; }
-      .steps { grid-template-columns:1fr; }
-    }
-    @media(max-width:600px) {
-      .container,.nav,.hero,.platform-strip,.content,.cta-band { width:calc(100% - 30px); }
-      .nav { min-height:67px; }
-      .brand { font-size:19px; }
-      #installButton { min-height:39px; padding:8px 10px; font-size:10px; }
-      .hero { padding:23px 0 33px; gap:27px; }
-      h1 { font-size:clamp(39px,12vw,54px); }
-      .hero-description { font-size:14px; line-height:1.75; }
-      .proof { gap:10px; font-size:10px; }
-      .app-card { padding:13px; border-radius:21px; }
-      .tool-panel { padding:10px; }
-      .tabs { grid-template-columns:repeat(2,1fr); }
-      .tab { padding:9px 4px; }
-      .input-wrap { grid-template-columns:minmax(0,1fr) 44px; gap:7px; }
-      .input-wrap input,.paste-btn { height:47px; }
-      .paste-btn { width:44px; }
-      .tool-card,.compress-section { padding:14px; }
-      .controls { grid-template-columns:1fr; }
-      .platform-strip { grid-template-columns:1fr 1fr; gap:8px; }
-      .platform { padding:11px 9px; font-size:10px; gap:7px; }
-      .platform-symbol { width:26px; height:26px; }
-      .content { padding:48px 0; }
-      .features { grid-template-columns:1fr; }
-      .cta-band { margin-bottom:45px; }
-      .cta-inner { display:block; padding:25px 20px; }
-      .cta-inner .btn { margin-top:17px; width:100%; }
-      .footer-grid { grid-template-columns:1fr; gap:19px; }
-    }
-  </style>
+<style>
+:root {
+--bg:#f7faf8;--surface:#fff;--ink:#14251b;--muted:#66756b;
+--line:#e3ebe5;--green:#0eaa59;--green-dark:#078747;
+--green-soft:#eaf8ef;--yellow:#ffda55;
+--shadow:0 22px 60px rgba(24,55,35,.09);--radius:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;color:var(--ink);background:var(--bg);font-family:"DM Sans",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{-webkit-tap-highlight-color:transparent}
+.container{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border-bottom:1px solid rgba(226,235,228,.9)}
+.nav{width:min(1160px,calc(100% - 40px));margin:auto;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:Manrope,sans-serif;font-size:21px;font-weight:800;letter-spacing:-.8px;white-space:nowrap}
+.brand-name{color:var(--ink)}
+.brand-name span{color:var(--green)}
+.logo{width:40px;height:40px;display:grid;place-items:center;border-radius:14px;color:white;background:linear-gradient(145deg,#25d878,#07964b);box-shadow:0 7px 18px rgba(14,170,89,.22)}
+.logo svg{width:21px;height:21px;fill:currentColor}
+.links,.nav-actions{display:flex;align-items:center;gap:25px}
+.links a{color:#526158;font-size:13px;font-weight:700}
+.links a:hover,footer a:hover{color:var(--green-dark)}
+.nav-actions{gap:10px}
+.btn{min-height:45px;padding:12px 18px;border:0;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:13px;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.btn-primary{color:white;background:linear-gradient(135deg,#19c96a,#07964b);box-shadow:0 7px 18px rgba(8,160,79,.18)}
+.btn-primary:hover{box-shadow:0 10px 24px rgba(8,160,79,.25)}
+.btn-soft{color:#34453a;background:white;border:1px solid var(--line)}
+.btn-soft:hover{border-color:#9bd5ae;color:var(--green-dark)}
+.menu-btn{display:none;width:43px;height:43px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);align-items:center;justify-content:center}
+.mobile-panel{display:none;padding:8px 20px 17px;background:white;border-top:1px solid var(--line)}
+.mobile-panel.open{display:grid}
+.mobile-panel a{padding:12px 0;border-bottom:1px solid var(--line);font-weight:700}
+main{overflow:hidden}
+.hero{width:min(1160px,calc(100% - 40px));margin:auto;padding:58px 0 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:48px;align-items:center}
+.hero-copy{max-width:490px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;color:#187341;background:var(--green-soft);border:1px solid #d5efde;font-size:11px;font-weight:800;letter-spacing:.04em;margin-bottom:20px}
+.eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+h1,h2,h3,h4{font-family:Manrope,sans-serif;letter-spacing:-1.1px}
+h1{margin:0;font-size:clamp(42px,5.6vw,68px);line-height:1.03}
+h1 span{color:var(--green)}
+.hero-description{max-width:490px;color:var(--muted);font-size:16px;line-height:1.8;margin:22px 0 25px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.proof{display:flex;flex-wrap:wrap;gap:15px;margin-top:24px;color:#5d6c62;font-size:11px;font-weight:700}
+.proof span{display:flex;align-items:center;gap:6px}
+.proof i{width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:var(--green-soft);color:var(--green-dark);font-style:normal}
+.app-card{min-width:0;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow)}
+.app-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+.app-top strong{font:800 15px Manrope,sans-serif}
+.service-status{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;color:#16804a;background:var(--green-soft);font-size:10px;font-weight:800}
+.service-status i{width:7px;height:7px;border-radius:50%;background:#16b765}
+.tool-panel{padding:16px;background:#f8fbf9;border:1px solid var(--line);border-radius:19px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}
+.tab{padding:10px 4px;border:1px solid var(--line);border-radius:10px;background:white;text-align:center;color:#526158;font-size:10px;font-weight:800}
+.input-wrap{display:grid;grid-template-columns:minmax(0,1fr) 47px;gap:9px}
+.input-wrap input{min-width:0;width:100%;height:49px;padding:0 14px;border:1px solid #d8e4db;border-radius:12px;outline:0;background:white;color:var(--ink);font-size:13px}
+input:focus,select:focus{border-color:var(--green)!important;box-shadow:0 0 0 3px rgba(14,170,89,.1);outline:0}
+input::placeholder{color:#93a097}
+.paste-btn{width:47px;height:49px;padding:0;font-size:18px}
+#analyzeButton{grid-column:1/-1;width:100%;min-height:47px;background:var(--yellow);color:#3d3100}
+#analyzeButton:hover{background:#ffcf25}
+.result{display:none;margin-top:13px;padding:15px;border:1px solid #cfe8d6;border-radius:14px;background:#f2faf4;overflow-wrap:anywhere}
+.result.show{display:block}
+.result-title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:7px;font-weight:800;font-size:13px}
+.badge{flex:none;padding:5px 9px;border-radius:999px;background:#e3f5e8;color:#16804a;font-size:10px}
+.result-message{margin:0;color:var(--muted);font-size:12px;line-height:1.65}
+.original-link{display:inline-block;margin-top:12px;color:var(--green-dark);font-size:12px;font-weight:800;text-decoration:underline}
+.result img{display:block;height:auto;max-width:100%}
+.tool-card{margin-top:13px;padding:17px;border:1px solid var(--line);border-radius:17px;background:white}
+.tool-heading{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.tool-icon{width:35px;height:35px;display:grid;place-items:center;flex:none;border-radius:11px;background:var(--green-soft);color:var(--green-dark);font-size:18px}
+.tool-heading h3{margin:0;font-size:16px}
+.tool-description{margin:0 0 13px;color:var(--muted);font-size:11px;line-height:1.6}
+.file-label{display:block;padding:12px;border:1px dashed #c8d9cd;border-radius:12px;background:#f8fbf9;color:#425248;font-size:12px;font-weight:700;cursor:pointer}
+.file-label input{display:block;width:100%;margin-top:8px;color:var(--muted);font-size:11px}
+.controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-top:10px}
+.controls select,.compress-select,.track-select{width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid #d8e4db;border-radius:11px;background:white;color:var(--ink);font-size:12px}
+.status{min-height:18px;margin:10px 0 0;color:var(--muted);font-size:11px;line-height:1.55}
+.compress-section{margin-top:13px;padding:17px;border:1px solid #d6eadc;border-radius:17px;background:linear-gradient(145deg,#f5fcf7,#fff)}
+.compress-section .tool-heading{margin-bottom:7px}
+.compress-section .tool-icon{background:#dff6e7}
+.compress-section .tool-description{margin-bottom:13px}
+.compress-section .file-label{background:white}
+.compress-section .compress-select{margin-top:10px}
+.compress-section .btn{width:100%;margin-top:10px}
+.track-section{margin-top:13px;padding:17px;border:1px solid #d6eadc;border-radius:17px;background:#fff}
+.track-section .tool-heading{margin-bottom:7px}
+.track-group{margin-top:13px}
+.track-group label{display:block;margin-bottom:7px;font-size:11px;font-weight:800;color:#46564b}
+.track-group .btn{width:100%;margin-top:9px}
+.track-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.track-actions .btn{width:100%}
+.track-select:disabled{background:#f4f6f4;color:#879188}
+.legal{margin-top:13px;padding:13px 15px;border-radius:13px;background:#f5f8f5;border:1px solid var(--line);color:#647168;font-size:10px;line-height:1.65}
+.legal strong{color:#267746}
+.platform-strip{width:min(1160px,calc(100% - 40px));margin:0 auto 25px;display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.platform{display:flex;align-items:center;gap:11px;padding:15px;border:1px solid var(--line);border-radius:14px;background:white;color:#34453a;font-size:12px;font-weight:800}
+.platform-symbol{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#f0f5f1;font-size:15px}
+.content{width:min(1160px,calc(100% - 40px));margin:auto;padding:65px 0}
+.section-head{max-width:700px;margin-bottom:27px}
+.section-kicker{margin-bottom:10px;color:var(--green-dark);font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+h2{margin:0;font-size:clamp(31px,4.5vw,48px);line-height:1.12}
+.section-head p{margin:13px 0 0;color:var(--muted);font-size:14px;line-height:1.8}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feature{padding:23px;border:1px solid var(--line);border-radius:19px;background:white}
+.feature-icon{width:42px;height:42px;display:grid;place-items:center;margin-bottom:15px;border-radius:13px;background:var(--green-soft);color:var(--green-dark);font-size:20px}
+.feature h3{margin:0 0 8px;font-size:17px}
+.feature p{margin:0;color:var(--muted);font-size:12px;line-height:1.75}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.step-list{display:grid;gap:11px}
+.step{display:flex;gap:13px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:15px;background:white}
+.step-number{width:32px;height:32px;display:grid;place-items:center;flex:none;border-radius:10px;background:var(--green);color:white;font-weight:900}
+.step strong{display:block;margin:1px 0 5px;font-size:13px}
+.step span{color:var(--muted);font-size:11px;line-height:1.65}
+.preview{display:grid;gap:12px;padding:23px;border:1px solid var(--line);border-radius:22px;background:#f0f7f2}
+.preview-card{padding:19px;border:1px solid var(--line);border-radius:15px;background:white}
+.preview-title{margin-bottom:13px;font:800 17px Manrope,sans-serif}
+.preview-line{height:8px;margin:9px 0;border-radius:20px;background:#e8efea}
+.preview-line.short{width:62%}
+.format-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.format{padding:13px;border:1px solid #d8ebde;border-radius:13px;background:white}
+.format strong{color:var(--green-dark);font-size:13px}
+.format span{display:block;margin-top:4px;color:var(--muted);font-size:10px}
+.faq{display:grid;gap:10px}
+details{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:white}
+summary{cursor:pointer;font:800 13px Manrope,sans-serif}
+details p{margin:11px 0 0;color:var(--muted);font-size:12px;line-height:1.75}
+.cta-band{width:min(1160px,calc(100% - 40px));margin:15px auto 65px}
+.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:34px;border:1px solid #d6eadc;border-radius:22px;background:linear-gradient(120deg,#eaf8ef,#f7fcf8)}
+.cta-inner h2{font-size:clamp(25px,3.5vw,36px)}
+.cta-inner p{max-width:650px;margin:10px 0 0;color:#5f6f64;font-size:13px;line-height:1.7}
+footer{padding:40px 20px 22px;border-top:1px solid var(--line);background:white}
+.footer-grid{width:min(1160px,100%);margin:auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:28px}
+footer h4{margin:0 0 10px;font-size:13px}
+footer p,footer a{color:#68766d;font-size:11px;line-height:1.8}
+.footer-links{display:grid;gap:4px}
+.copyright{width:min(1160px,100%);margin:25px auto 0;padding-top:17px;border-top:1px solid var(--line);color:#89958d;font-size:10px}
+@media(max-width:900px){
+.links{display:none}.menu-btn{display:flex}.nav-actions .nav-link{display:none}
+.hero{grid-template-columns:1fr;gap:28px;padding-top:35px}
+.app-card{grid-row:1;max-width:760px;width:100%;margin:auto}
+.hero-copy{grid-row:2;max-width:760px}.features{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+.container,.nav,.hero,.platform-strip,.content,.cta-band{width:calc(100% - 30px)}
+.nav{min-height:67px}.brand{font-size:19px}
+#installButton{min-height:39px;padding:8px 10px;font-size:10px}
+.hero{padding:23px 0 33px;gap:27px}
+h1{font-size:clamp(39px,12vw,54px)}
+.hero-description{font-size:14px;line-height:1.75}
+.proof{gap:10px;font-size:10px}
+.app-card{padding:13px;border-radius:21px}
+.tool-panel{padding:10px}
+.tabs{grid-template-columns:repeat(2,1fr)}
+.tab{padding:9px 4px}
+.input-wrap{grid-template-columns:minmax(0,1fr) 44px;gap:7px}
+.input-wrap input,.paste-btn{height:47px}
+.paste-btn{width:44px}
+.tool-card,.compress-section,.track-section{padding:14px}
+.controls{grid-template-columns:1fr}
+.track-actions{grid-template-columns:1fr}
+.platform-strip{grid-template-columns:1fr 1fr;gap:8px}
+.platform{padding:11px 9px;font-size:10px;gap:7px}
+.platform-symbol{width:26px;height:26px}
+.content{padding:48px 0}
+.features{grid-template-columns:1fr}
+.cta-band{margin-bottom:45px}
+.cta-inner{display:block;padding:25px 20px}
+.cta-inner .btn{margin-top:17px;width:100%}
+.footer-grid{grid-template-columns:1fr;gap:19px}
+}
+</style>
 </head>
 
 <body>
-  <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PNVP7934"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-  <header>
-    <nav class="nav">
-      <a href="#" class="brand" aria-label="MultiDownloader accueil">
-        <span class="logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M8 5.14v13.72c0 .78.85 1.26 1.52.86l10.7-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14Z"/></svg>
-        </span>
-        <span class="brand-name">Multi<span>Downloader</span></span>
-      </a>
-
-      <div class="links">
-        <a href="#telecharger">Outil</a>
-        <a href="#plateformes">Plateformes</a>
-        <a href="#fonctionnement">Fonctionnement</a>
-        <a href="#faq">FAQ</a>
-      </div>
-
-      <div class="nav-actions">
-        <button class="btn btn-soft" id="installButton" type="button">📱 Installer</button>
-        <a href="#faq" class="btn btn-soft nav-link">FAQ</a>
-        <a href="#telecharger" class="btn btn-primary nav-link">Essayer</a>
-      </div>
-
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </nav>
-
-    <div class="mobile-panel" id="mobilePanel">
-      <a href="#telecharger">Outil</a>
-      <a href="#plateformes">Plateformes</a>
-      <a href="#fonctionnement">Fonctionnement</a>
-      <a href="#faq">FAQ</a>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" id="telecharger">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> Un espace pour tes fichiers vidéo</div>
-        <h1>Tes vidéos,<br><span>en toute simplicité.</span></h1>
-        <p class="hero-description">
-          Analyse les liens pris en charge, convertis tes fichiers en MP4 ou MP3
-          et ajuste leur résolution avec des outils simples et rapides.
-        </p>
-        <div class="hero-actions">
-          <a href="#app" class="btn btn-primary">Commencer →</a>
-          <a href="#fonctionnement" class="btn btn-soft">Comment ça marche</a>
-        </div>
-        <div class="proof">
-          <span><i>✓</i> Interface simple</span>
-          <span><i>✓</i> Mobile et ordinateur</span>
-          <span><i>✓</i> Sans inscription</span>
-        </div>
-      </div>
-
-      <div class="app-card" id="app">
-        <div class="app-top">
-          <strong>Boîte à outils vidéo</strong>
-          <span class="service-status"><i></i> Service en ligne</span>
-        </div>
-
-        <div class="tool-panel">
-          <div class="tabs">
-            <div class="tab">YouTube</div>
-            <div class="tab">TikTok</div>
-            <div class="tab">Facebook</div>
-            <div class="tab">Instagram</div>
-          </div>
-
-          <form id="downloadForm">
-            <div class="input-wrap">
-              <input id="videoUrl" type="url" inputmode="url" placeholder="Colle ton lien vidéo ici..." aria-label="Lien de la vidéo" required>
-              <button class="btn btn-soft paste-btn" id="pasteButton" type="button" aria-label="Coller un lien" title="Coller un lien">🔗</button>
-              <button class="btn btn-primary" id="analyzeButton" type="submit">Analyser le lien</button>
-            </div>
-          </form>
-
-          <div class="result" id="resultBox" role="status" aria-live="polite">
-            <div class="result-title">
-              <span id="resultName">Colle un lien pour commencer.</span>
-              <span class="badge" id="platformBadge">MultiDownloader</span>
-            </div>
-            <p class="result-message" id="resultMessage">L’analyse indiquera si le lien est reconnu.</p>
-          </div>
-        </div>
-
-        <div class="tool-card" id="convertir">
-          <div class="tool-heading">
-            <span class="tool-icon">⇩</span>
-            <h3>Convertir une vidéo</h3>
-          </div>
-          <p class="tool-description">Transforme une vidéo que tu possèdes en MP4 ou extrais son audio au format MP3.</p>
-
-          <form id="convertForm">
-            <label class="file-label" for="videoFile">
-              Choisir une vidéo
-              <input id="videoFile" type="file" accept="video/*,.mkv,.mov,.avi,.webm,.m4v" required>
-            </label>
-            <div class="controls">
-              <select id="convertFormat" aria-label="Format de sortie">
-                <option value="mp4">MP4 — vidéo</option>
-                <option value="mp3">MP3 — audio</option>
-              </select>
-              <button class="btn btn-primary" id="convertButton" type="submit">Convertir</button>
-            </div>
-            <p class="status" id="convertStatus" role="status" aria-live="polite">Taille maximale : 500 Mo.</p>
-          </form>
-        </div>
-
-        <section class="compress-section" id="compression">
-          <div class="tool-heading">
-            <span class="tool-icon">▣</span>
-            <h3>Compresser une vidéo</h3>
-          </div>
-          <p class="tool-description">Réduis la résolution de ta vidéo pour obtenir un fichier plus léger. Choisis la qualité adaptée à ton besoin.</p>
-
-          <label class="file-label" for="compressFile">
-            Choisir une vidéo
-            <input id="compressFile" type="file" accept="video/*">
-          </label>
-
-          <label for="compressLevel" style="display:block;margin-top:12px;font-size:11px;font-weight:800;color:#46564b;">Résolution de sortie</label>
-          <select class="compress-select" id="compressLevel">
-            <option value="1080p">1080p — Haute qualité</option>
-            <option value="720p" selected>720p — Recommandée</option>
-            <option value="480p">480p — Fichier plus léger</option>
-          </select>
-
-          <button class="btn btn-primary" id="compressButton" type="button">Compresser ma vidéo</button>
-          <p class="status" id="compressStatus" role="status" aria-live="polite">Taille maximale : 500 Mo. Durée maximale traitée : 5 minutes.</p>
-        </section>
-
-        <div class="legal">
-          <strong>À noter :</strong> l’analyse d’un lien ne garantit pas que le téléchargement est disponible ou autorisé.
-          Respecte les droits d’auteur et les conditions de chaque plateforme.
-        </div>
-      </div>
-    </section>
-
-    <div class="platform-strip" id="plateformes">
-      <div class="platform"><span class="platform-symbol">▶</span>YouTube</div>
-      <div class="platform"><span class="platform-symbol">♪</span>TikTok</div>
-      <div class="platform"><span class="platform-symbol">f</span>Facebook</div>
-      <div class="platform"><span class="platform-symbol">◎</span>Instagram</div>
-    </div>
-
-    <section class="content">
-      <div class="section-head">
-        <div class="section-kicker">Fonctionnalités</div>
-        <h2>Les outils essentiels, au même endroit.</h2>
-        <p>Une interface simple pour analyser les liens pris en charge, convertir tes fichiers et ajuster la résolution de tes vidéos.</p>
-      </div>
-      <div class="features">
-        <article class="feature">
-          <div class="feature-icon">↗</div>
-          <h3>Analyse de liens</h3>
-          <p>Le service identifie certaines plateformes et affiche les informations disponibles pour le lien envoyé.</p>
-        </article>
-        <article class="feature">
-          <div class="feature-icon">⇩</div>
-          <h3>Conversion MP4 / MP3</h3>
-          <p>Convertis un fichier vidéo que tu possèdes en MP4 ou extrais son audio au format MP3.</p>
-        </article>
-        <article class="feature">
-          <div class="feature-icon">▣</div>
-          <h3>Compression vidéo</h3>
-          <p>Choisis une résolution de sortie en 1080p, 720p ou 480p selon tes besoins.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="content" id="fonctionnement">
-      <div class="section-head">
-        <div class="section-kicker">Comment ça marche</div>
-        <h2>Trois étapes simples.</h2>
-        <p>Choisis l’outil dont tu as besoin, importe ton fichier ou colle un lien, puis récupère le résultat lorsque le traitement est terminé.</p>
-      </div>
-      <div class="steps">
-        <div class="step-list">
-          <div class="step"><div class="step-number">1</div><div><strong>Choisis ton action</strong><span>Colle un lien à analyser ou sélectionne un fichier vidéo sur ton appareil.</span></div></div>
-          <div class="step"><div class="step-number">2</div><div><strong>Configure le résultat</strong><span>Choisis MP4, MP3 ou la résolution 1080p, 720p ou 480p.</span></div></div>
-          <div class="step"><div class="step-number">3</div><div><strong>Récupère ton fichier</strong><span>Lorsque le traitement est terminé, le résultat est envoyé à ton navigateur.</span></div></div>
-        </div>
-        <div class="preview">
-          <div class="preview-card">
-            <div class="preview-title">MultiDownloader</div>
-            <div class="preview-line"></div>
-            <div class="preview-line short"></div>
-          </div>
-          <div class="format-row">
-            <div class="format"><strong>MP4</strong><span>Format vidéo</span></div>
-            <div class="format"><strong>MP3</strong><span>Format audio</span></div>
-            <div class="format"><strong>720p</strong><span>Résolution HD</span></div>
-            <div class="format"><strong>480p</strong><span>Fichier plus léger</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="content" id="faq">
-      <div class="section-head">
-        <div class="section-kicker">FAQ</div>
-        <h2>Questions fréquentes.</h2>
-      </div>
-      <div class="faq">
-        <details open>
-          <summary>Est-ce que MultiDownloader prend en charge toutes les vidéos ?</summary>
-          <p>Non. La disponibilité dépend de la plateforme, de l’accès au contenu et des autorisations nécessaires.</p>
-        </details>
-        <details>
-          <summary>Est-ce que je peux convertir mes propres vidéos ?</summary>
-          <p>Oui. Sélectionne un fichier vidéo que tu possèdes ou que tu es autorisé à utiliser, puis choisis MP4 ou MP3.</p>
-        </details>
-        <details>
-          <summary>Quelles résolutions sont disponibles pour la compression ?</summary>
-          <p>Tu peux choisir 1080p, 720p ou 480p. La vidéo ne sera pas agrandie si sa résolution d’origine est inférieure à celle choisie.</p>
-        </details>
-        <details>
-          <summary>Quelle est la taille maximale des fichiers ?</summary>
-          <p>Le formulaire est configuré pour accepter des fichiers jusqu’à 500 Mo. Le traitement réel dépend aussi des ressources disponibles sur le serveur.</p>
-        </details>
-        <details>
-          <summary>La compression traite-t-elle toute la vidéo ?</summary>
-          <p>La configuration actuelle du serveur limite le traitement à cinq minutes par vidéo.</p>
-        </details>
-        <details>
-          <summary>Mes vidéos sont-elles conservées ?</summary>
-          <p>Les fichiers temporaires utilisés pour le traitement sont destinés à être supprimés après celui-ci. Évite d’envoyer des fichiers contenant des informations privées.</p>
-        </details>
-      </div>
-    </section>
-
-    <div class="cta-band">
-      <div class="cta-inner">
-        <div>
-          <h2>MultiDownloader, simple et pratique.</h2>
-          <p>Analyse les liens pris en charge et transforme les fichiers que tu es autorisé à utiliser.</p>
-        </div>
-        <a href="#telecharger" class="btn btn-primary">Essayer maintenant</a>
-      </div>
-    </div>
-  </main>
-
-  <footer>
-    <div class="footer-grid">
-      <div>
-        <a href="#" class="brand" style="margin-bottom:10px">
-          <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72c0 .78.85 1.26 1.52.86l10.7-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14Z"/></svg></span>
-          <span class="brand-name">Multi<span>Downloader</span></span>
-        </a>
-        <p>Outils vidéo pour fichiers personnels, autorisés ou libres de droits.</p>
-      </div>
-      <div>
-        <h4>Plateformes</h4>
-        <div class="footer-links">
-          <a href="#plateformes">YouTube</a>
-          <a href="#plateformes">TikTok</a>
-          <a href="#plateformes">Facebook</a>
-          <a href="#plateformes">Instagram</a>
-        </div>
-      </div>
-      <div>
-        <h4>Informations</h4>
-        <div class="footer-links">
-          <a href="#fonctionnement">Fonctionnement</a>
-          <a href="#faq">FAQ</a>
-          <a href="/about.html">À propos</a>
-          <a href="/contact.html">Contact</a>
-          <a href="/privacy.html">Confidentialité</a>
-          <a href="/terms.html">Conditions d'utilisation</a>
-        </div>
-      </div>
-    </div>
-    <div class="copyright">© 2026 MultiDownloader. Ce site n’est pas affilié à YouTube, TikTok, Facebook, Instagram ou Meta.</div>
-  </footer>
-
-  <script>
-    "use strict";
-
-    function afficherErreur(message) {
-      const resultBox = document.getElementById("resultBox");
-      document.getElementById("platformBadge").textContent = "Information";
-      document.getElementById("resultName").textContent = "Téléchargement non disponible";
-      document.getElementById("resultMessage").textContent = message;
-      resultBox.classList.add("show");
-    }
-
-    function nettoyerAnciensResultats() {
-      ["youtubePreview","tiktokPreview","metaPreview","socialDownload","directDownload","guideMessage"]
-        .forEach(function(id) {
-          const element = document.getElementById(id);
-          if (element) element.remove();
-        });
-    }
-
-    async function telechargerFichier(url, platform, button) {
-      const originalText = button.textContent;
-      button.disabled = true;
-      button.textContent = "Téléchargement en cours…";
-
-      try {
-        const response = await fetch(url, { method:"GET", credentials:"same-origin" });
-        const contentType = response.headers.get("content-type") || "";
-
-        if (!response.ok || contentType.includes("application/json")) {
-          let message = "Le téléchargement n'a pas pu aboutir.";
-          try {
-            const data = await response.json();
-            if (data && data.error) message = data.error;
-          } catch (_) {}
-          throw new Error(message);
-        }
-
-        const blob = await response.blob();
-        if (!blob.size) throw new Error("Le fichier reçu est vide.");
-
-        const objectUrl = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = objectUrl;
-        link.download = "multidownloader.mp4";
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        setTimeout(function() { URL.revokeObjectURL(objectUrl); },60000);
-
-        document.getElementById("resultName").textContent = "Téléchargement lancé !";
-        document.getElementById("resultMessage").textContent =
-          "Le fichier a été transmis au navigateur. Vérifie tes téléchargements.";
-      } catch (error) {
-        afficherErreur(error.message || "Erreur réseau pendant le téléchargement.");
-      } finally {
-        button.disabled = false;
-        button.textContent = originalText;
-      }
-    }
-
-    function ajouterBoutonTelechargement(url, platform, id) {
-      const resultBox = document.getElementById("resultBox");
-      const button = document.createElement("button");
-      button.type = "button";
-      button.id = id;
-      button.className = "btn btn-primary";
-      button.textContent = "⬇ Télécharger la vidéo";
-      button.style.width = "100%";
-      button.style.marginTop = "14px";
-      button.addEventListener("click",function() {
-        telechargerFichier(url,platform,button);
-      });
-      resultBox.appendChild(button);
-    }
-
-    function initialiserMultiDownloader() {
-      const form = document.getElementById("downloadForm");
-      const input = document.getElementById("videoUrl");
-      const resultBox = document.getElementById("resultBox");
-      const platformBadge = document.getElementById("platformBadge");
-      const resultName = document.getElementById("resultName");
-      const resultMessage = document.getElementById("resultMessage");
-      const analyzeButton = document.getElementById("analyzeButton");
-      const pasteButton = document.getElementById("pasteButton");
-
-      pasteButton.addEventListener("click",async function() {
-        try {
-          if (!navigator.clipboard || !navigator.clipboard.readText) {
-            throw new Error("Presse-papiers indisponible.");
-          }
-          const copiedText = await navigator.clipboard.readText();
-          if (!copiedText.trim()) throw new Error("Ton presse-papiers est vide.");
-          input.value = copiedText.trim();
-          input.focus();
-          resultBox.classList.add("show");
-          platformBadge.textContent = "Lien collé";
-          resultName.textContent = "Lien ajouté avec succès";
-          resultMessage.textContent = "Tu peux maintenant appuyer sur Analyser le lien.";
-        } catch (_) {
-          resultBox.classList.add("show");
-          platformBadge.textContent = "Information";
-          resultName.textContent = "Impossible de coller le lien";
-          resultMessage.textContent = "Copie d'abord le lien vidéo puis colle-le manuellement dans le champ.";
-        }
-      });
-
-      form.addEventListener("submit",async function(event) {
-        event.preventDefault();
-        const url = input.value.trim();
-        if (!url) return;
-
-        nettoyerAnciensResultats();
-        resultBox.classList.add("show");
-        platformBadge.textContent = "MultiDownloader";
-        resultName.textContent = "Analyse en cours…";
-        resultMessage.textContent = "Le serveur vérifie le lien. Patiente un instant.";
-        analyzeButton.disabled = true;
-        analyzeButton.textContent = "Analyse…";
-
-        try {
-          const response = await fetch("/api/info",{
-            method:"POST",
-            headers:{"Content-Type":"application/json"},
-            body:JSON.stringify({url:url})
-          });
-
-          let data;
-          try { data = await response.json(); }
-          catch (_) { throw new Error("Le serveur a renvoyé une réponse illisible."); }
-
-          if (!response.ok || !data || data.ok !== true) {
-            throw new Error((data && data.error) || "Analyse impossible pour ce lien.");
-          }
-
-          platformBadge.textContent = data.platform || "Lien reconnu";
-
-          if (data.platform === "Lien direct MP4" && data.downloadAvailable === true) {
-            resultName.textContent = "Vidéo MP4 vérifiée";
-            resultMessage.textContent = "Le fichier vidéo est accessible.";
-            ajouterBoutonTelechargement(
-              "/api/download-direct?url=" + encodeURIComponent(url),
-              data.platform,
-              "directDownload"
-            );
-          } else if (data.platform === "YouTube" && data.video) {
-            resultName.textContent = data.video.title || "Vidéo YouTube";
-            resultMessage.textContent =
-              "Chaîne : " + (data.video.channel || "Non disponible") +
-              ". Les informations publiques ont été récupérées. Le téléchargement dépend de l'accès autorisé par YouTube.";
-
-            if (data.video.thumbnail) {
-              const preview = document.createElement("div");
-              preview.id = "youtubePreview";
-              preview.style.marginTop = "12px";
-              const image = document.createElement("img");
-              image.src = data.video.thumbnail;
-              image.alt = "Miniature de la vidéo";
-              image.loading = "lazy";
-              image.style.width = "100%";
-              image.style.maxWidth = "320px";
-              image.style.borderRadius = "10px";
-              preview.appendChild(image);
-              resultBox.appendChild(preview);
-            }
-          } else if (data.platform === "TikTok" && data.video) {
-            const video = data.video;
-            resultName.textContent = video.title || "Vidéo TikTok";
-            resultMessage.textContent =
-              "Créateur : " + (video.authorName || "Créateur TikTok") + ". Aperçu de la publication.";
-
-            const preview = document.createElement("div");
-            preview.id = "tiktokPreview";
-            preview.style.marginTop = "14px";
-            if (video.thumbnail) {
-              const image = document.createElement("img");
-              image.src = video.thumbnail;
-              image.alt = "Miniature TikTok";
-              image.loading = "lazy";
-              image.style.width = "100%";
-              image.style.maxWidth = "320px";
-              image.style.borderRadius = "12px";
-              preview.appendChild(image);
-            }
-            const originalLink = document.createElement("a");
-            originalLink.href = url;
-            originalLink.target = "_blank";
-            originalLink.rel = "noopener noreferrer";
-            originalLink.className = "original-link";
-            originalLink.textContent = "Ouvrir la vidéo sur TikTok ↗";
-            preview.appendChild(originalLink);
-            resultBox.appendChild(preview);
-          } else if (
-  (data.platform === "Facebook" || data.platform === "Instagram") &&
-  data.video
-) {
-  const video = data.video;
-
-  resultName.textContent =
-    video.title || "Vidéo " + data.platform;
-
-  resultMessage.textContent =
-    video.authorName
-      ? "Créateur : " + video.authorName
-      : "Aperçu de la publication :";
-
-  const preview = document.createElement("div");
-  preview.id = "metaPreview";
-  preview.style.marginTop = "14px";
-
-  if (video.thumbnail) {
-    const image = document.createElement("img");
-    image.src = video.thumbnail;
-    image.alt = "Miniature " + data.platform;
-    image.loading = "lazy";
-    image.style.width = "100%";
-    image.style.maxWidth = "320px";
-    image.style.maxHeight = "380px";
-    image.style.objectFit = "cover";
-    image.style.borderRadius = "12px";
-    preview.appendChild(image);
-  }
-
-  const link = document.createElement("a");
-  link.href = url;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.className = "original-link";
-  link.textContent = "Ouvrir sur " + data.platform + " ↗";
-
-  preview.appendChild(link);
-  resultBox.appendChild(preview);
-          } else {
-            resultName.textContent = data.message || "Le lien a été analysé.";
-            resultMessage.textContent = "Le lien a été analysé. Vérifie les possibilités de téléchargement.";
-          }
-
-          const socialPlatforms = ["YouTube","TikTok","Instagram","Facebook"];
-          if (
-            socialPlatforms.includes(data.platform) &&
-            data.downloadAvailable === true &&
-            typeof data.downloadUrl === "string" &&
-            data.downloadUrl.startsWith("/api/download-social?")
-          ) {
-            ajouterBoutonTelechargement(data.downloadUrl,data.platform,"socialDownload");
-          }
-
-          if (data.downloadGuide) {
-            const guide = document.createElement("p");
-            guide.id = "guideMessage";
-            guide.className = "result-message";
-            guide.style.marginTop = "14px";
-            guide.textContent = data.downloadGuide;
-            resultBox.appendChild(guide);
-          }
-        } catch (error) {
-          platformBadge.textContent = "Erreur";
-          resultName.textContent = "L’analyse n’a pas abouti";
-          resultMessage.textContent = error.message || "Impossible de joindre le serveur. Vérifie ta connexion.";
-        } finally {
-          analyzeButton.disabled = false;
-          analyzeButton.textContent = "Analyser le lien";
-        }
-      });
-
-      // Conversion MP4 / MP3
-      const convertForm = document.getElementById("convertForm");
-      const videoFile = document.getElementById("videoFile");
-      const convertFormat = document.getElementById("convertFormat");
-      const convertButton = document.getElementById("convertButton");
-      const convertStatus = document.getElementById("convertStatus");
-
-      convertForm.addEventListener("submit",async function(event) {
-        event.preventDefault();
-        const file = videoFile.files && videoFile.files[0];
-
-        if (!file) {
-          convertStatus.textContent = "Choisis d’abord une vidéo.";
-          return;
-        }
-        if (file.size > 500 * 1024 * 1024) {
-          convertStatus.textContent = "Ce fichier dépasse la limite de 500 Mo.";
-          return;
-        }
-
-        const format = convertFormat.value;
-        const formData = new FormData();
-        formData.append("video",file);
-        convertButton.disabled = true;
-        convertButton.textContent = "Conversion…";
-        convertStatus.textContent = "Conversion en cours. Garde cette page ouverte…";
-
-        try {
-          const response = await fetch("/api/convert/" + encodeURIComponent(format),{
-            method:"POST",
-            body:formData
-          });
-          if (!response.ok) {
-            let message = "La conversion a échoué.";
-            try {
-              const errorData = await response.json();
-              if (errorData && errorData.error) message = errorData.error;
-            } catch (_) {}
-            throw new Error(message);
-          }
-
-          const blob = await response.blob();
-          if (!blob.size) throw new Error("Le fichier converti est vide.");
-          const objectUrl = URL.createObjectURL(blob);
-          const extension = format === "mp3" ? "mp3" : "mp4";
-          const originalName = file.name.replace(/\.[^/.]+$/,"").replace(/[^\w\-]+/g,"_") || "multidownloader";
-          const link = document.createElement("a");
-          link.href = objectUrl;
-          link.download = originalName + "." + extension;
-          document.body.appendChild(link);
-          link.click();
-          link.remove();
-          setTimeout(function() { URL.revokeObjectURL(objectUrl); },60000);
-          convertStatus.textContent = "Conversion terminée ! Ton fichier " + extension.toUpperCase() + " a été transmis au navigateur.";
-        } catch (error) {
-          convertStatus.textContent = error.message || "Erreur pendant la conversion.";
-        } finally {
-          convertButton.disabled = false;
-          convertButton.textContent = "Convertir";
-        }
-      });
-
-      // Compression vidéo : résolutions 1080p, 720p et 480p
-      const compressFile = document.getElementById("compressFile");
-      const compressLevel = document.getElementById("compressLevel");
-      const compressButton = document.getElementById("compressButton");
-      const compressStatus = document.getElementById("compressStatus");
-
-      compressButton.addEventListener("click",async function() {
-        const file = compressFile.files && compressFile.files[0];
-        if (!file) {
-          compressStatus.textContent = "Choisis d’abord une vidéo.";
-          return;
-        }
-        if (file.size > 500 * 1024 * 1024) {
-          compressStatus.textContent = "Ce fichier dépasse la limite de 500 Mo.";
-          return;
-        }
-
-        const level = compressLevel.value;
-        const formData = new FormData();
-        formData.append("video",file);
-        compressButton.disabled = true;
-        compressButton.textContent = "Compression…";
-        compressStatus.textContent = "Compression en cours. Garde cette page ouverte…";
-
-        try {
-          const response = await fetch("/api/compress/" + encodeURIComponent(level),{
-            method:"POST",
-            body:formData
-          });
-          if (!response.ok) {
-            let message = "La compression a échoué.";
-            try {
-              const errorData = await response.json();
-              if (errorData && errorData.error) message = errorData.error;
-            } catch (_) {}
-            throw new Error(message);
-          }
-
-          const blob = await response.blob();
-          if (!blob.size) throw new Error("Le fichier compressé est vide.");
-          const objectUrl = URL.createObjectURL(blob);
-          const link = document.createElement("a");
-          link.href = objectUrl;
-          link.download = "multidownloader-compressed.mp4";
-          document.body.appendChild(link);
-          link.click();
-          link.remove();
-          setTimeout(function() { URL.revokeObjectURL(objectUrl); },60000);
-          compressStatus.textContent = "Compression terminée ! Ton fichier est prêt.";
-        } catch (error) {
-          compressStatus.textContent = error.message || "Erreur pendant la compression.";
-        } finally {
-          compressButton.disabled = false;
-          compressButton.textContent = "Compresser ma vidéo";
-        }
-      });
-
-      // Menu mobile
-      const menuButton = document.getElementById("menuBtn");
-      const mobilePanel = document.getElementById("mobilePanel");
-      if (menuButton && mobilePanel) {
-        menuButton.addEventListener("click",function() {
-          const isOpen = mobilePanel.classList.toggle("open");
-          menuButton.setAttribute("aria-expanded",String(isOpen));
-          menuButton.setAttribute("aria-label",isOpen ? "Fermer le menu" : "Ouvrir le menu");
-        });
-        mobilePanel.querySelectorAll("a").forEach(function(link) {
-          link.addEventListener("click",function() {
-            mobilePanel.classList.remove("open");
-            menuButton.setAttribute("aria-expanded","false");
-            menuButton.setAttribute("aria-label","Ouvrir le menu");
-          });
-        });
-      }
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded",initialiserMultiDownloader,{once:true});
-    } else {
-      initialiserMultiDownloader();
-    }
-  </script>
-
-  <script>
-    let deferredInstallPrompt = null;
-    const installButton = document.getElementById("installButton");
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load",function() {
-        navigator.serviceWorker.register("/service-worker.js")
-          .catch(function(error) { console.error("Service Worker :",error); });
-      });
-    }
-
-    window.addEventListener("beforeinstallprompt",function(event) {
-      event.preventDefault();
-      deferredInstallPrompt = event;
-    });
-
-    if (installButton) {
-      installButton.addEventListener("click",async function() {
-        if (!deferredInstallPrompt) {
-          alert(
-            "Pour installer MultiDownloader sur iPhone : ouvre cette page dans Safari, appuie sur Partager, puis sur Ajouter à l’écran d’accueil. Sur Android, consulte le menu de ton navigateur."
-          );
-          return;
-        }
-        deferredInstallPrompt.prompt();
-        await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-      });
-    }
-
-    window.addEventListener("appinstalled",function() {
-      if (installButton) installButton.hidden = true;
-    });
-  </script>
+<noscript>
+<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PNVP7934" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+
+<header>
+<nav class="nav">
+<a href="#" class="brand" aria-label="MultiDownloader accueil">
+<span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72c0 .78.85 1.26 1.52.86l10.7-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14Z"/></svg></span>
+<span class="brand-name">Multi<span>Downloader</span></span>
+</a>
+<div class="links">
+<a href="#telecharger">Outil</a><a href="#plateformes">Plateformes</a>
+<a href="#fonctionnement">Fonctionnement</a><a href="#faq">FAQ</a>
+</div>
+<div class="nav-actions">
+<button class="btn btn-soft" id="installButton" type="button">📱 Installer</button>
+<a href="#faq" class="btn btn-soft nav-link">FAQ</a>
+<a href="#telecharger" class="btn btn-primary nav-link">Essayer</a>
+</div>
+<button class="menu-btn" id="menuBtn" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+</nav>
+<div class="mobile-panel" id="mobilePanel">
+<a href="#telecharger">Outil</a><a href="#plateformes">Plateformes</a>
+<a href="#fonctionnement">Fonctionnement</a><a href="#faq">FAQ</a>
+</div>
+</header>
+
+<main>
+<section class="hero" id="telecharger">
+<div class="hero-copy">
+<div class="eyebrow"><span class="eyebrow-dot"></span> Un espace pour tes fichiers vidéo</div>
+<h1>Tes vidéos,<br><span>en toute simplicité.</span></h1>
+<p class="hero-description">Analyse les liens pris en charge, convertis tes fichiers en MP4 ou MP3, extrais une piste audio ou des sous-titres et ajuste leur résolution.</p>
+<div class="hero-actions">
+<a href="#app" class="btn btn-primary">Commencer →</a>
+<a href="#fonctionnement" class="btn btn-soft">Comment ça marche</a>
+</div>
+<div class="proof">
+<span><i>✓</i> Interface simple</span><span><i>✓</i> Mobile et ordinateur</span><span><i>✓</i> Sans inscription</span>
+</div>
+</div>
+
+<div class="app-card" id="app">
+<div class="app-top">
+<strong>Boîte à outils vidéo</strong>
+<span class="service-status"><i></i> Service en ligne</span>
+</div>
+
+<div class="tool-panel">
+<div class="tabs">
+<div class="tab">YouTube</div><div class="tab">TikTok</div>
+<div class="tab">Facebook</div><div class="tab">Instagram</div>
+</div>
+<form id="downloadForm">
+<div class="input-wrap">
+<input id="videoUrl" type="url" inputmode="url" placeholder="Colle ton lien vidéo ici..." aria-label="Lien de la vidéo" required>
+<button class="btn btn-soft paste-btn" id="pasteButton" type="button" aria-label="Coller un lien" title="Coller un lien">🔗</button>
+<button class="btn btn-primary" id="analyzeButton" type="submit">Analyser le lien</button>
+</div>
+</form>
+<div class="result" id="resultBox" role="status" aria-live="polite">
+<div class="result-title"><span id="resultName">Colle un lien pour commencer.</span><span class="badge" id="platformBadge">MultiDownloader</span></div>
+<p class="result-message" id="resultMessage">L’analyse indiquera si le lien est reconnu.</p>
+</div>
+</div>
+
+<div class="tool-card" id="convertir">
+<div class="tool-heading"><span class="tool-icon">⇩</span><h3>Convertir une vidéo</h3></div>
+<p class="tool-description">Transforme une vidéo que tu possèdes en MP4 ou extrais son audio au format MP3.</p>
+<form id="convertForm">
+<label class="file-label" for="videoFile">Choisir une vidéo
+<input id="videoFile" type="file" accept="video/*,.mkv,.mov,.avi,.webm,.m4v" required>
+</label>
+<div class="controls">
+<select id="convertFormat" aria-label="Format de sortie">
+<option value="mp4">MP4 — vidéo</option>
+<option value="mp3">MP3 — audio uniquement</option>
+</select>
+<button class="btn btn-primary" id="convertButton" type="submit">Convertir</button>
+</div>
+<p class="status" id="convertStatus" role="status" aria-live="polite">Taille maximale : 500 Mo.</p>
+</form>
+</div>
+
+<section class="compress-section" id="compression">
+<div class="tool-heading"><span class="tool-icon">▣</span><h3>Compresser une vidéo</h3></div>
+<p class="tool-description">Réduis la résolution de ta vidéo pour obtenir un fichier plus léger.</p>
+<label class="file-label" for="compressFile">Choisir une vidéo
+<input id="compressFile" type="file" accept="video/*">
+</label>
+<label for="compressLevel" style="display:block;margin-top:12px;font-size:11px;font-weight:800;color:#46564b">Résolution de sortie</label>
+<select class="compress-select" id="compressLevel">
+<option value="1080p">1080p — Haute qualité</option>
+<option value="720p" selected>720p — Recommandée</option>
+<option value="480p">480p — Fichier plus léger</option>
+</select>
+<button class="btn btn-primary" id="compressButton" type="button">Compresser ma vidéo</button>
+<p class="status" id="compressStatus" role="status" aria-live="polite">Taille maximale : 500 Mo. Durée maximale traitée : 5 minutes.</p>
+</section>
+
+<!-- NOUVELLE FONCTION : SÉLECTION DES PISTES AUDIO ET SOUS-TITRES -->
+<section class="track-section" id="mediaTracks">
+<div class="tool-heading"><span class="tool-icon">♫</span><h3>Pistes audio et sous-titres</h3></div>
+<p class="tool-description">Importe une vidéo depuis ton appareil pour afficher ses pistes audio et ses sous-titres. Tu pourras ensuite choisir précisément ce que tu souhaites exporter.</p>
+
+<label class="file-label" for="trackFile">Choisir une vidéo contenant des pistes audio ou des sous-titres
+<input id="trackFile" type="file" accept="video/*,.mkv,.mov,.avi,.webm,.m4v">
+</label>
+
+<button class="btn btn-primary" id="inspectTracksButton" type="button" style="width:100%;margin-top:10px">Analyser les pistes du fichier</button>
+<p class="status" id="trackStatus" role="status" aria-live="polite">Sélectionne une vidéo puis lance l'analyse.</p>
+
+<div class="track-group">
+<label for="audioTrackSelect">Choisir une piste audio</label>
+<select class="track-select" id="audioTrackSelect" disabled>
+<option value="">Aucune piste détectée</option>
+</select>
+<label for="audioTrackFormat" style="display:block;margin-top:10px;margin-bottom:7px;font-size:11px;font-weight:800;color:#46564b">Format audio de sortie</label>
+<select class="track-select" id="audioTrackFormat">
+<option value="mp3">MP3</option>
+<option value="m4a">M4A</option>
+<option value="wav">WAV</option>
+</select>
+<button class="btn btn-primary" id="extractAudioButton" type="button" disabled>Exporter cette piste audio</button>
+</div>
+
+<div class="track-group">
+<label for="subtitleTrackSelect">Choisir une piste de sous-titres</label>
+<select class="track-select" id="subtitleTrackSelect" disabled>
+<option value="">Aucun sous-titre détecté</option>
+</select>
+<label for="subtitleTrackFormat" style="display:block;margin-top:10px;margin-bottom:7px;font-size:11px;font-weight:800;color:#46564b">Format des sous-titres</label>
+<select class="track-select" id="subtitleTrackFormat">
+<option value="srt">SRT</option>
+<option value="vtt">VTT</option>
+</select>
+<button class="btn btn-primary" id="extractSubtitleButton" type="button" disabled>Exporter les sous-titres</button>
+</div>
+</section>
+
+<div class="legal">
+<strong>À noter :</strong> l’analyse d’un lien ne garantit pas que le téléchargement est disponible ou autorisé. Respecte les droits d’auteur et les conditions de chaque plateforme.
+</div>
+</div>
+</section>
+
+<div class="platform-strip" id="plateformes">
+<div class="platform"><span class="platform-symbol">▶</span>YouTube</div>
+<div class="platform"><span class="platform-symbol">♪</span>TikTok</div>
+<div class="platform"><span class="platform-symbol">f</span>Facebook</div>
+<div class="platform"><span class="platform-symbol">◎</span>Instagram</div>
+</div>
+
+<section class="content">
+<div class="section-head">
+<div class="section-kicker">Fonctionnalités</div>
+<h2>Les outils essentiels, au même endroit.</h2>
+<p>Analyse les liens pris en charge, convertis tes fichiers, choisis une résolution et extrais des pistes audio ou des sous-titres.</p>
+</div>
+<div class="features">
+<article class="feature"><div class="feature-icon">↗</div><h3>Analyse de liens</h3><p>Le service identifie certaines plateformes et affiche les informations disponibles pour le lien envoyé.</p></article>
+<article class="feature"><div class="feature-icon">⇩</div><h3>Conversion MP4 / MP3</h3><p>Convertis un fichier vidéo que tu possèdes en MP4 ou extrais son audio au format MP3.</p></article>
+<article class="feature"><div class="feature-icon">▣</div><h3>Compression vidéo</h3><p>Choisis une résolution de sortie en 1080p, 720p ou 480p selon tes besoins.</p></article>
+<article class="feature"><div class="feature-icon">♫</div><h3>Pistes audio</h3><p>Choisis une piste audio précise dans un fichier vidéo et exporte-la séparément.</p></article>
+<article class="feature"><div class="feature-icon">CC</div><h3>Sous-titres</h3><p>Repère les pistes de sous-titres intégrées et exporte-les en SRT ou VTT.</p></article>
+<article class="feature"><div class="feature-icon">✓</div><h3>Outils simples</h3><p>Retrouve les fonctions principales dans une interface adaptée au mobile et à l'ordinateur.</p></article>
+</div>
+</section>
+
+<section class="content" id="fonctionnement">
+<div class="section-head">
+<div class="section-kicker">Comment ça marche</div>
+<h2>Trois étapes simples.</h2>
+<p>Choisis l’outil dont tu as besoin, importe ton fichier ou colle un lien, puis récupère le résultat.</p>
+</div>
+<div class="steps">
+<div class="step-list">
+<div class="step"><div class="step-number">1</div><div><strong>Choisis ton action</strong><span>Colle un lien à analyser ou sélectionne un fichier vidéo sur ton appareil.</span></div></div>
+<div class="step"><div class="step-number">2</div><div><strong>Configure le résultat</strong><span>Choisis MP4, MP3, une résolution, une piste audio ou des sous-titres.</span></div></div>
+<div class="step"><div class="step-number">3</div><div><strong>Récupère ton fichier</strong><span>Lorsque le traitement est terminé, le résultat est envoyé à ton navigateur.</span></div></div>
+</div>
+<div class="preview">
+<div class="preview-card"><div class="preview-title">MultiDownloader</div><div class="preview-line"></div><div class="preview-line short"></div></div>
+<div class="format-row">
+<div class="format"><strong>MP4</strong><span>Format vidéo</span></div>
+<div class="format"><strong>MP3</strong><span>Format audio</span></div>
+<div class="format"><strong>720p</strong><span>Résolution HD</span></div>
+<div class="format"><strong>SRT</strong><span>Sous-titres</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="content" id="faq">
+<div class="section-head"><div class="section-kicker">FAQ</div><h2>Questions fréquentes.</h2></div>
+<div class="faq">
+<details open><summary>Est-ce que MultiDownloader prend en charge toutes les vidéos ?</summary><p>Non. La disponibilité dépend de la plateforme, de l’accès au contenu et des autorisations nécessaires.</p></details>
+<details><summary>Est-ce que je peux convertir mes propres vidéos ?</summary><p>Oui. Sélectionne un fichier vidéo que tu possèdes ou que tu es autorisé à utiliser, puis choisis MP4 ou MP3.</p></details>
+<details><summary>Quelles résolutions sont disponibles ?</summary><p>Tu peux choisir 1080p, 720p ou 480p pour la compression d'un fichier importé.</p></details>
+<details><summary>Comment extraire une piste audio précise ?</summary><p>Importe ton fichier dans la section Pistes audio et sous-titres, lance l'analyse, puis sélectionne la piste audio à exporter.</p></details>
+<details><summary>Comment exporter les sous-titres ?</summary><p>Importe une vidéo contenant des sous-titres intégrés, lance l'analyse, choisis la piste et le format SRT ou VTT.</p></details>
+<details><summary>Quelle est la taille maximale des fichiers ?</summary><p>Le formulaire est configuré pour accepter des fichiers jusqu’à 500 Mo. Le traitement réel dépend aussi des ressources disponibles sur le serveur.</p></details>
+<details><summary>Mes vidéos sont-elles conservées ?</summary><p>Les fichiers temporaires utilisés pour le traitement sont destinés à être supprimés après celui-ci. Évite d'envoyer des fichiers contenant des informations privées.</p></details>
+</div>
+</section>
+
+<div class="cta-band">
+<div class="cta-inner">
+<div><h2>MultiDownloader, simple et pratique.</h2><p>Analyse les liens pris en charge et transforme les fichiers que tu es autorisé à utiliser.</p></div>
+<a href="#telecharger" class="btn btn-primary">Essayer maintenant</a>
+</div>
+</div>
+</main>
+
+<footer>
+<div class="footer-grid">
+<div>
+<a href="#" class="brand" style="margin-bottom:10px">
+<span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72c0 .78.85 1.26 1.52.86l10.7-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14Z"/></svg></span>
+<span class="brand-name">Multi<span>Downloader</span></span>
+</a>
+<p>Outils vidéo pour fichiers personnels, autorisés ou libres de droits.</p>
+</div>
+<div><h4>Plateformes</h4><div class="footer-links"><a href="#plateformes">YouTube</a><a href="#plateformes">TikTok</a><a href="#plateformes">Facebook</a><a href="#plateformes">Instagram</a></div></div>
+<div><h4>Informations</h4><div class="footer-links">
+<a href="#fonctionnement">Fonctionnement</a><a href="#faq">FAQ</a>
+<a href="/about.html">À propos</a><a href="/contact.html">Contact</a>
+<a href="/privacy.html">Confidentialité</a><a href="/terms.html">Conditions d'utilisation</a>
+</div></div>
+</div>
+<div class="copyright">© 2026 MultiDownloader. Ce site n’est pas affilié à YouTube, TikTok, Facebook, Instagram ou Meta.</div>
+</footer>
+
+<script>
+"use strict";
+
+function afficherErreur(message) {
+const resultBox=document.getElementById("resultBox");
+document.getElementById("platformBadge").textContent="Information";
+document.getElementById("resultName").textContent="Téléchargement non disponible";
+document.getElementById("resultMessage").textContent=message;
+resultBox.classList.add("show");
+}
+
+function nettoyerAnciensResultats() {
+["youtubePreview","tiktokPreview","metaPreview","socialDownload","directDownload","guideMessage"]
+.forEach(function(id){const element=document.getElementById(id);if(element)element.remove();});
+}
+
+function telechargerBlob(blob,filename) {
+if(!blob||!blob.size)throw new Error("Le fichier reçu est vide.");
+const objectUrl=URL.createObjectURL(blob);
+const link=document.createElement("a");
+link.href=objectUrl;
+link.download=filename;
+document.body.appendChild(link);
+link.click();
+link.remove();
+setTimeout(function(){URL.revokeObjectURL(objectUrl);},60000);
+}
+
+async function lireErreur(response,defaultMessage) {
+let message=defaultMessage;
+try {
+const data=await response.json();
+if(data&&data.error)message=data.error;
+} catch(_) {}
+return message;
+}
+
+async function telechargerFichier(url,platform,button) {
+const originalText=button.textContent;
+button.disabled=true;
+button.textContent="Téléchargement en cours…";
+try {
+const response=await fetch(url,{method:"GET",credentials:"same-origin"});
+const contentType=response.headers.get("content-type")||"";
+if(!response.ok||contentType.includes("application/json")) {
+throw new Error(await lireErreur(response,"Le téléchargement n'a pas pu aboutir."));
+}
+const blob=await response.blob();
+telechargerBlob(blob,"multidownloader.mp4");
+document.getElementById("resultName").textContent="Téléchargement lancé !";
+document.getElementById("resultMessage").textContent="Le fichier a été transmis au navigateur. Vérifie tes téléchargements.";
+} catch(error) {
+afficherErreur(error.message||"Erreur réseau pendant le téléchargement.");
+} finally {
+button.disabled=false;
+button.textContent=originalText;
+}
+}
+
+function ajouterBoutonTelechargement(url,platform,id) {
+const resultBox=document.getElementById("resultBox");
+const button=document.createElement("button");
+button.type="button";
+button.id=id;
+button.className="btn btn-primary";
+button.textContent="⬇ Télécharger la vidéo";
+button.style.width="100%";
+button.style.marginTop="14px";
+button.addEventListener("click",function(){telechargerFichier(url,platform,button);});
+resultBox.appendChild(button);
+}
+
+function initialiserMultiDownloader() {
+const form=document.getElementById("downloadForm");
+const input=document.getElementById("videoUrl");
+const resultBox=document.getElementById("resultBox");
+const platformBadge=document.getElementById("platformBadge");
+const resultName=document.getElementById("resultName");
+const resultMessage=document.getElementById("resultMessage");
+const analyzeButton=document.getElementById("analyzeButton");
+const pasteButton=document.getElementById("pasteButton");
+
+pasteButton.addEventListener("click",async function(){
+try {
+if(!navigator.clipboard||!navigator.clipboard.readText)throw new Error("Presse-papiers indisponible.");
+const copiedText=await navigator.clipboard.readText();
+if(!copiedText.trim())throw new Error("Ton presse-papiers est vide.");
+input.value=copiedText.trim();
+input.focus();
+resultBox.classList.add("show");
+platformBadge.textContent="Lien collé";
+resultName.textContent="Lien ajouté avec succès";
+resultMessage.textContent="Tu peux maintenant appuyer sur Analyser le lien.";
+} catch(_) {
+resultBox.classList.add("show");
+platformBadge.textContent="Information";
+resultName.textContent="Impossible de coller le lien";
+resultMessage.textContent="Copie d'abord le lien vidéo puis colle-le manuellement dans le champ.";
+}
+});
+
+form.addEventListener("submit",async function(event){
+event.preventDefault();
+const url=input.value.trim();
+if(!url)return;
+nettoyerAnciensResultats();
+resultBox.classList.add("show");
+platformBadge.textContent="MultiDownloader";
+resultName.textContent="Analyse en cours…";
+resultMessage.textContent="Le serveur vérifie le lien. Patiente un instant.";
+analyzeButton.disabled=true;
+analyzeButton.textContent="Analyse…";
+try {
+const response=await fetch("/api/info",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({url:url})
+});
+let data;
+try{data=await response.json();}catch(_){throw new Error("Le serveur a renvoyé une réponse illisible.");}
+if(!response.ok||!data||data.ok!==true)throw new Error((data&&data.error)||"Analyse impossible pour ce lien.");
+platformBadge.textContent=data.platform||"Lien reconnu";
+
+if(data.platform==="Lien direct MP4"&&data.downloadAvailable===true){
+resultName.textContent="Vidéo MP4 vérifiée";
+resultMessage.textContent="Le fichier vidéo est accessible.";
+ajouterBoutonTelechargement("/api/download-direct?url="+encodeURIComponent(url),data.platform,"directDownload");
+} else if(data.platform==="YouTube"&&data.video){
+resultName.textContent=data.video.title||"Vidéo YouTube";
+resultMessage.textContent="Chaîne : "+(data.video.channel||"Non disponible")+". Les informations publiques ont été récupérées. Le téléchargement dépend de l'accès autorisé par YouTube.";
+if(data.video.thumbnail){
+const preview=document.createElement("div");preview.id="youtubePreview";preview.style.marginTop="12px";
+const image=document.createElement("img");image.src=data.video.thumbnail;image.alt="Miniature de la vidéo";image.loading="lazy";image.style.width="100%";image.style.maxWidth="320px";image.style.borderRadius="10px";
+preview.appendChild(image);resultBox.appendChild(preview);
+}
+} else if(data.platform==="TikTok"&&data.video){
+const video=data.video;
+resultName.textContent=video.title||"Vidéo TikTok";
+resultMessage.textContent="Créateur : "+(video.authorName||"Créateur TikTok")+". Aperçu de la publication.";
+const preview=document.createElement("div");preview.id="tiktokPreview";preview.style.marginTop="14px";
+if(video.thumbnail){
+const image=document.createElement("img");image.src=video.thumbnail;image.alt="Miniature TikTok";image.loading="lazy";image.style.width="100%";image.style.maxWidth="320px";image.style.borderRadius="12px";preview.appendChild(image);
+}
+const originalLink=document.createElement("a");originalLink.href=url;originalLink.target="_blank";originalLink.rel="noopener noreferrer";originalLink.className="original-link";originalLink.textContent="Ouvrir la vidéo sur TikTok ↗";
+preview.appendChild(originalLink);resultBox.appendChild(preview);
+} else if((data.platform==="Facebook"||data.platform==="Instagram")&&data.video){
+const video=data.video;
+resultName.textContent=video.title||"Vidéo "+data.platform;
+resultMessage.textContent=video.authorName?"Créateur : "+video.authorName:"Aperçu de la publication :";
+const preview=document.createElement("div");preview.id="metaPreview";preview.style.marginTop="14px";
+if(video.thumbnail){
+const image=document.createElement("img");image.src=video.thumbnail;image.alt="Miniature "+data.platform;image.loading="lazy";image.style.width="100%";image.style.maxWidth="320px";image.style.maxHeight="380px";image.style.objectFit="cover";image.style.borderRadius="12px";preview.appendChild(image);
+}
+const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.className="original-link";link.textContent="Ouvrir sur "+data.platform+" ↗";
+preview.appendChild(link);resultBox.appendChild(preview);
+} else {
+resultName.textContent=data.message||"Le lien a été analysé.";
+resultMessage.textContent="Le lien a été analysé. Vérifie les possibilités de téléchargement.";
+}
+
+const socialPlatforms=["YouTube","TikTok","Instagram","Facebook"];
+if(socialPlatforms.includes(data.platform)&&data.downloadAvailable===true&&typeof data.downloadUrl==="string"&&data.downloadUrl.startsWith("/api/download-social?")){
+ajouterBoutonTelechargement(data.downloadUrl,data.platform,"socialDownload");
+}
+if(data.downloadGuide){
+const guide=document.createElement("p");guide.id="guideMessage";guide.className="result-message";guide.style.marginTop="14px";guide.textContent=data.downloadGuide;resultBox.appendChild(guide);
+}
+} catch(error) {
+platformBadge.textContent="Erreur";
+resultName.textContent="L’analyse n’a pas abouti";
+resultMessage.textContent=error.message||"Impossible de joindre le serveur. Vérifie ta connexion.";
+} finally {
+analyzeButton.disabled=false;
+analyzeButton.textContent="Analyser le lien";
+}
+});
+
+// Conversion MP4 / MP3
+const convertForm=document.getElementById("convertForm");
+const videoFile=document.getElementById("videoFile");
+const convertFormat=document.getElementById("convertFormat");
+const convertButton=document.getElementById("convertButton");
+const convertStatus=document.getElementById("convertStatus");
+
+convertForm.addEventListener("submit",async function(event){
+event.preventDefault();
+const file=videoFile.files&&videoFile.files[0];
+if(!file){convertStatus.textContent="Choisis d’abord une vidéo.";return;}
+if(file.size>500*1024*1024){convertStatus.textContent="Ce fichier dépasse la limite de 500 Mo.";return;}
+const format=convertFormat.value;
+const formData=new FormData();formData.append("video",file);
+convertButton.disabled=true;convertButton.textContent="Conversion…";
+convertStatus.textContent="Conversion en cours. Garde cette page ouverte…";
+try {
+const response=await fetch("/api/convert/"+encodeURIComponent(format),{method:"POST",body:formData});
+if(!response.ok)throw new Error(await lireErreur(response,"La conversion a échoué."));
+const blob=await response.blob();
+const extension=format==="mp3"?"mp3":"mp4";
+const originalName=file.name.replace(/\.[^/.]+$/,"").replace(/[^\w\-]+/g,"_")||"multidownloader";
+telechargerBlob(blob,originalName+"."+extension);
+convertStatus.textContent="Conversion terminée ! Ton fichier "+extension.toUpperCase()+" a été transmis au navigateur.";
+} catch(error) {
+convertStatus.textContent=error.message||"Erreur pendant la conversion.";
+} finally {
+convertButton.disabled=false;convertButton.textContent="Convertir";
+}
+});
+
+// Compression vidéo avec choix de résolution
+const compressFile=document.getElementById("compressFile");
+const compressLevel=document.getElementById("compressLevel");
+const compressButton=document.getElementById("compressButton");
+const compressStatus=document.getElementById("compressStatus");
+
+compressButton.addEventListener("click",async function(){
+const file=compressFile.files&&compressFile.files[0];
+if(!file){compressStatus.textContent="Choisis d’abord une vidéo.";return;}
+if(file.size>500*1024*1024){compressStatus.textContent="Ce fichier dépasse la limite de 500 Mo.";return;}
+const level=compressLevel.value;
+const formData=new FormData();formData.append("video",file);
+compressButton.disabled=true;compressButton.textContent="Compression…";
+compressStatus.textContent="Compression en cours. Garde cette page ouverte…";
+try {
+const response=await fetch("/api/compress/"+encodeURIComponent(level),{method:"POST",body:formData});
+if(!response.ok)throw new Error(await lireErreur(response,"La compression a échoué."));
+const blob=await response.blob();
+telechargerBlob(blob,"multidownloader-"+level+".mp4");
+compressStatus.textContent="Compression terminée ! Ton fichier "+level+" est prêt.";
+} catch(error) {
+compressStatus.textContent=error.message||"Erreur pendant la compression.";
+} finally {
+compressButton.disabled=false;compressButton.textContent="Compresser ma vidéo";
+}
+});
+
+// Analyse des pistes audio et sous-titres
+const trackFile=document.getElementById("trackFile");
+const inspectTracksButton=document.getElementById("inspectTracksButton");
+const trackStatus=document.getElementById("trackStatus");
+const audioTrackSelect=document.getElementById("audioTrackSelect");
+const subtitleTrackSelect=document.getElementById("subtitleTrackSelect");
+const audioTrackFormat=document.getElementById("audioTrackFormat");
+const subtitleTrackFormat=document.getElementById("subtitleTrackFormat");
+const extractAudioButton=document.getElementById("extractAudioButton");
+const extractSubtitleButton=document.getElementById("extractSubtitleButton");
+
+let pistesAudio=[];
+let pistesSousTitres=[];
+let fichierAnalyse=null;
+
+function viderSelect(select,message) {
+select.innerHTML="";
+const option=document.createElement("option");
+option.value="";
+option.textContent=message;
+select.appendChild(option);
+select.disabled=true;
+}
+
+function remplirSelect(select,tracks,type) {
+select.innerHTML="";
+if(!Array.isArray(tracks)||tracks.length===0){
+viderSelect(select,"Aucune piste détectée");
+return;
+}
+tracks.forEach(function(track,index){
+const option=document.createElement("option");
+option.value=String(track.index!==undefined?track.index:index);
+let description=type+" "+(index+1);
+if(track.language)description+=" — "+track.language;
+if(track.codec)description+=" — "+track.codec;
+if(track.title)description+=" — "+track.title;
+if(track.channels)description+=" — "+track.channels+" canaux";
+option.textContent=description;
+select.appendChild(option);
+});
+select.disabled=false;
+}
+
+inspectTracksButton.addEventListener("click",async function(){
+const file=trackFile.files&&trackFile.files[0];
+if(!file){trackStatus.textContent="Choisis d’abord une vidéo.";return;}
+if(file.size>500*1024*1024){trackStatus.textContent="Ce fichier dépasse la limite de 500 Mo.";return;}
+
+fichierAnalyse=file;
+pistesAudio=[];pistesSousTitres=[];
+viderSelect(audioTrackSelect,"Analyse en cours…");
+viderSelect(subtitleTrackSelect,"Analyse en cours…");
+extractAudioButton.disabled=true;
+extractSubtitleButton.disabled=true;
+inspectTracksButton.disabled=true;
+inspectTracksButton.textContent="Analyse…";
+trackStatus.textContent="Recherche des pistes audio et des sous-titres…";
+
+try {
+const formData=new FormData();
+formData.append("video",file);
+const response=await fetch("/api/media/tracks",{method:"POST",body:formData});
+if(!response.ok)throw new Error(await lireErreur(response,"Impossible d'analyser les pistes du fichier."));
+const data=await response.json();
+
+pistesAudio=Array.isArray(data.audioTracks)?data.audioTracks:[];
+pistesSousTitres=Array.isArray(data.subtitleTracks)?data.subtitleTracks:[];
+
+remplirSelect(audioTrackSelect,pistesAudio,"Audio");
+remplirSelect(subtitleTrackSelect,pistesSousTitres,"Sous-titres");
+
+extractAudioButton.disabled=pistesAudio.length===0;
+extractSubtitleButton.disabled=pistesSousTitres.length===0;
+
+trackStatus.textContent=
+"Analyse terminée : "+pistesAudio.length+" piste(s) audio et "+
+pistesSousTitres.length+" piste(s) de sous-titres détectée(s).";
+
+if(pistesAudio.length===0&&pistesSousTitres.length===0){
+trackStatus.textContent="Aucune piste audio ou de sous-titres exploitable n'a été détectée.";
+}
+} catch(error) {
+viderSelect(audioTrackSelect,"Analyse impossible");
+viderSelect(subtitleTrackSelect,"Analyse impossible");
+trackStatus.textContent=error.message||"Erreur pendant l'analyse des pistes.";
+} finally {
+inspectTracksButton.disabled=false;
+inspectTracksButton.textContent="Analyser les pistes du fichier";
+}
+});
+
+// Export de la piste audio sélectionnée
+extractAudioButton.addEventListener("click",async function(){
+if(!fichierAnalyse){trackStatus.textContent="Analyse d'abord une vidéo.";return;}
+if(!audioTrackSelect.value){trackStatus.textContent="Choisis une piste audio.";return;}
+
+const index=audioTrackSelect.value;
+const format=audioTrackFormat.value;
+const formData=new FormData();
+formData.append("video",fichierAnalyse);
+
+extractAudioButton.disabled=true;
+extractAudioButton.textContent="Extraction…";
+trackStatus.textContent="Extraction de la piste audio en cours…";
+
+try {
+const response=await fetch("/api/media/audio/"+encodeURIComponent(index)+"/"+encodeURIComponent(format),{
+method:"POST",body:formData
+});
+if(!response.ok)throw new Error(await lireErreur(response,"L'extraction audio a échoué."));
+const blob=await response.blob();
+const baseName=fichierAnalyse.name.replace(/\.[^/.]+$/,"").replace(/[^\w\-]+/g,"_")||"multidownloader";
+telechargerBlob(blob,baseName+"-audio-"+index+"."+format);
+trackStatus.textContent="Piste audio exportée avec succès au format "+format.toUpperCase()+".";
+} catch(error) {
+trackStatus.textContent=error.message||"Erreur pendant l'extraction audio.";
+} finally {
+extractAudioButton.disabled=false;
+extractAudioButton.textContent="Exporter cette piste audio";
+}
+});
+
+// Export de la piste de sous-titres sélectionnée
+extractSubtitleButton.addEventListener("click",async function(){
+if(!fichierAnalyse){trackStatus.textContent="Analyse d'abord une vidéo.";return;}
+if(!subtitleTrackSelect.value){trackStatus.textContent="Choisis une piste de sous-titres.";return;}
+
+const index=subtitleTrackSelect.value;
+const format=subtitleTrackFormat.value;
+const formData=new FormData();
+formData.append("video",fichierAnalyse);
+
+extractSubtitleButton.disabled=true;
+extractSubtitleButton.textContent="Export…";
+trackStatus.textContent="Exportation des sous-titres en cours…";
+
+try {
+const response=await fetch("/api/media/subtitles/"+encodeURIComponent(index)+"/"+encodeURIComponent(format),{
+method:"POST",body:formData
+});
+if(!response.ok)throw new Error(await lireErreur(response,"L'exportation des sous-titres a échoué."));
+const blob=await response.blob();
+const baseName=fichierAnalyse.name.replace(/\.[^/.]+$/,"").replace(/[^\w\-]+/g,"_")||"multidownloader";
+telechargerBlob(blob,baseName+"-subtitles-"+index+"."+format);
+trackStatus.textContent="Sous-titres exportés avec succès au format "+format.toUpperCase()+".";
+} catch(error) {
+trackStatus.textContent=error.message||"Erreur pendant l'exportation des sous-titres.";
+} finally {
+extractSubtitleButton.disabled=false;
+extractSubtitleButton.textContent="Exporter les sous-titres";
+}
+});
+
+// Menu mobile
+const menuButton=document.getElementById("menuBtn");
+const mobilePanel=document.getElementById("mobilePanel");
+if(menuButton&&mobilePanel){
+menuButton.addEventListener("click",function(){
+const isOpen=mobilePanel.classList.toggle("open");
+menuButton.setAttribute("aria-expanded",String(isOpen));
+menuButton.setAttribute("aria-label",isOpen?"Fermer le menu":"Ouvrir le menu");
+});
+mobilePanel.querySelectorAll("a").forEach(function(link){
+link.addEventListener("click",function(){
+mobilePanel.classList.remove("open");
+menuButton.setAttribute("aria-expanded","false");
+menuButton.setAttribute("aria-label","Ouvrir le menu");
+});
+});
+}
+}
+
+if(document.readyState==="loading"){
+document.addEventListener("DOMContentLoaded",initialiserMultiDownloader,{once:true});
+}else{
+initialiserMultiDownloader();
+}
+
+// Installation PWA
+let deferredInstallPrompt=null;
+const installButton=document.getElementById("installButton");
+
+if("serviceWorker" in navigator){
+window.addEventListener("load",function(){
+navigator.serviceWorker.register("/service-worker.js")
+.catch(function(error){console.error("Service Worker :",error);});
+});
+}
+
+window.addEventListener("beforeinstallprompt",function(event){
+event.preventDefault();
+deferredInstallPrompt=event;
+});
+
+if(installButton){
+installButton.addEventListener("click",async function(){
+if(!deferredInstallPrompt){
+alert("Pour installer MultiDownloader sur iPhone : ouvre cette page dans Safari, appuie sur Partager, puis sur Ajouter à l’écran d’accueil. Sur Android, consulte le menu de ton navigateur.");
+return;
+}
+deferredInstallPrompt.prompt();
+await deferredInstallPrompt.userChoice;
+deferredInstallPrompt=null;
+});
+}
+
+window.addEventListener("appinstalled",function(){
+if(installButton)installButton.hidden=true;
+});
+</script>
 </body>
 </html>
