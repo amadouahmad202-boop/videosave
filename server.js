@@ -97,27 +97,27 @@ app.use(express.json({ limit: "1mb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
 // Vérification des adresses IP publiques
+
 function isPublicIPv4(ip) {
+  if (net.isIP(ip) !== 4) return false;
+
   const parts = ip.split(".").map(Number);
-
-  if (
-    parts.length !== 4 ||
-    parts.some(n => !Number.isInteger(n) || n < 0 || n > 255)
-  ) {
-    return false;
-  }
-
   const [a, b, c] = parts;
 
   if (
-    a === 0 || a === 10 || a === 127 ||
+    a === 0 ||
+    a === 10 ||
+    a === 127 ||
     a >= 224 ||
     (a === 100 && b >= 64 && b <= 127) ||
     (a === 169 && b === 254) ||
     (a === 172 && b >= 16 && b <= 31) ||
+    (a === 192 && b === 0) ||
+    (a === 192 && b === 88 && c === 99) ||
     (a === 192 && b === 168) ||
-    (a === 192 && b === 0 && c === 0) ||
-    (a === 198 && (b === 18 || b === 19))
+    (a === 198 && (b === 18 || b === 19)) ||
+    (a === 198 && b === 51 && c === 100) ||
+    (a === 203 && b === 0 && c === 113)
   ) {
     return false;
   }
@@ -126,15 +126,12 @@ function isPublicIPv4(ip) {
 }
 
 function isPublicIP(ip) {
-  const version = net.isIP(ip);
-
-  if (version === 4) return isPublicIPv4(ip);
-  if (version === 6) return false;
-
-  return false;
+  return net.isIP(ip) === 4 && isPublicIPv4(ip);
 }
 
-// Validation des liens publics
+
+
+// Validation des liens publics avec adresse IP vérifiée
 async function validateDirectUrl(value) {
   let parsed;
 
@@ -163,93 +160,140 @@ async function validateDirectUrl(value) {
     throw new Error("Adresse de serveur non autorisée.");
   }
 
+  let address;
+
   if (net.isIP(hostname)) {
-    if (!isPublicIP(hostname)) {
+    if (!isPublicIP(hostname) || net.isIP(hostname) !== 4) {
       throw new Error("Adresse IP non publique.");
     }
+
+    address = hostname;
   } else {
     let addresses;
 
     try {
-      addresses = await dns.lookup(hostname, { all: true });
+      addresses = await dns.lookup(hostname, {
+        all: true,
+        verbatim: true
+      });
     } catch {
       throw new Error("Impossible de trouver le serveur du lien.");
     }
 
-    const ipv4Addresses = addresses.filter(
+    const ipv4 = ipv4Addresses[0];
+
+if (
+  ipv4Addresses.length === 0 ||
+  ipv4Addresses.some(item => !isPublicIPv4(item.address))
+) {
+      throw new Error("Le serveur du lien n'est pas autorisé.");
+    }
+
+    const ipv4 = addresses.find(
       item => net.isIP(item.address) === 4
     );
 
-    if (
-      ipv4Addresses.length === 0 ||
-      ipv4Addresses.some(item => !isPublicIPv4(item.address))
-    ) {
-      throw new Error("Le serveur du lien n'est pas autorisé.");
+    if (!ipv4) {
+      throw new Error("Aucune adresse IPv4 publique disponible.");
     }
+
+    address = ipv4.address;
   }
 
-  return parsed;
+  return { parsed, address };
 }
 
-// Vérification du fichier MP4 distant
+
+// Connexion HTTP sécurisée sur l'adresse IP vérifiée
+function requestPinned(parsed, address, options = {}) {
+  return new Promise((resolve, reject) => {
+    const transport = parsed.protocol === "https:" ? https : http;
+
+    const req = transport.request(parsed, {
+      method: options.method || "GET",
+      headers: options.headers || {},
+      lookup: (hostname, lookupOptions, callback) => {
+        if (lookupOptions && lookupOptions.all) {
+          return callback(null, [
+            { address, family: 4 }
+          ]);
+        }
+
+        callback(null, address, 4);
+      }
+    }, resolve);
+
+    req.setTimeout(options.timeout || 12000, () => {
+      req.destroy(new Error("Délai de connexion dépassé."));
+    });
+
+    req.on("error", reject);
+    req.end();
+  });
+}
+
+
+// Vérification du fichier MP4 distant avec connexion IP sécurisée
 async function inspectDirectVideo(value) {
-  const parsed = await validateDirectUrl(value);
+  const { parsed, address } = await validateDirectUrl(value);
 
   let response;
 
   try {
-    response = await fetch(parsed, {
+    response = await requestPinned(parsed, address, {
       method: "GET",
       headers: { Range: "bytes=0-31" },
-      redirect: "manual",
-      signal: AbortSignal.timeout(12000)
+      timeout: 12000
     });
   } catch {
     throw new Error("Impossible de joindre le fichier vidéo.");
   }
 
-  if (response.status >= 300 && response.status < 400) {
-    await response.body?.cancel();
+  if (response.statusCode >= 300 && response.statusCode < 400) {
+    response.destroy();
     throw new Error("Les redirections ne sont pas acceptées pour ce lien.");
   }
 
-  if (!response.ok || !response.body) {
-    await response.body?.cancel();
+  if (
+    ![200, 206].includes(response.statusCode) ||
+    response.destroyed
+  ) {
+    response.destroy();
     throw new Error("Le fichier vidéo est inaccessible.");
   }
 
   const contentType = (
-    response.headers.get("content-type") || ""
+    response.headers["content-type"] || ""
   ).toLowerCase();
 
   if (
     !contentType.includes("video/mp4") &&
     !contentType.includes("application/octet-stream")
   ) {
-    await response.body.cancel();
+    response.destroy();
     throw new Error("Cette adresse ne semble pas pointer vers une vidéo MP4.");
   }
 
-  const reader = response.body.getReader();
-  let header = new Uint8Array(0);
+  const header = Buffer.alloc(8);
+  let offset = 0;
 
   try {
-    while (header.length < 8) {
-      const { done, value } = await reader.read();
+    for await (const chunk of response) {
+      const count = Math.min(8 - offset, chunk.length);
+      chunk.copy(header, offset, 0, count);
+      offset += count;
 
-      if (done) break;
-
-      const combined = new Uint8Array(header.length + value.length);
-      combined.set(header);
-      combined.set(value, header.length);
-      header = combined;
+      if (offset >= 8) break;
     }
-  } finally {
-    await reader.cancel().catch(() => {});
+  } catch {
+    response.destroy();
+    throw new Error("Impossible de lire le fichier vidéo.");
   }
 
+  response.destroy();
+
   const isMp4 =
-    header.length >= 8 &&
+    offset >= 8 &&
     header[4] === 0x66 &&
     header[5] === 0x74 &&
     header[6] === 0x79 &&
@@ -259,16 +303,16 @@ async function inspectDirectVideo(value) {
     throw new Error("Le contenu reçu n'est pas un fichier MP4 valide.");
   }
 
-  const contentRange = response.headers.get("content-range") || "";
+  const contentRange = response.headers["content-range"] || "";
   const rangeMatch = contentRange.match(/\/(\d+)$/);
-  const lengthHeader = response.headers.get("content-length");
+  const lengthHeader = response.headers["content-length"];
 
   const size = rangeMatch
     ? Number(rangeMatch[1])
     : Number(lengthHeader || 0);
 
   if (size > MAX_VIDEO_SIZE) {
-    throw new Error("La vidéo dépasse la limite de 100 Mo.");
+    throw new Error("La vidéo dépasse la limite autorisée.");
   }
 
   return {
@@ -277,6 +321,8 @@ async function inspectDirectVideo(value) {
     contentType
   };
 }
+
+
 
 // Reconnaissance des plateformes
 function detectPlatform(url) {
@@ -944,8 +990,11 @@ app.post("/api/info", async (req, res) => {
   });
 });
 
+
 // Téléchargement d'un lien direct MP4 vérifié
 app.get("/api/download-direct", async (req, res) => {
+  let response;
+
   try {
     const url = req.query.url;
 
@@ -957,24 +1006,15 @@ app.get("/api/download-direct", async (req, res) => {
     }
 
     await inspectDirectVideo(url);
-    const parsed = await validateDirectUrl(url);
 
-    const response = await fetch(parsed, {
-      redirect: "manual",
-      signal: AbortSignal.timeout(120000)
+    const { parsed, address } = await validateDirectUrl(url);
+
+    response = await requestPinned(parsed, address, {
+      timeout: 120000
     });
 
-    if (!response.ok || !response.body) {
-      await response.body?.cancel();
-
-      return res.status(422).json({
-        ok: false,
-        error: "Impossible de récupérer le fichier vidéo."
-      });
-    }
-
-    if (response.status >= 300 && response.status < 400) {
-      await response.body.cancel();
+    if (response.statusCode >= 300 && response.statusCode < 400) {
+      response.destroy();
 
       return res.status(400).json({
         ok: false,
@@ -982,15 +1022,27 @@ app.get("/api/download-direct", async (req, res) => {
       });
     }
 
+    if (
+      ![200, 206].includes(response.statusCode) ||
+      response.destroyed
+    ) {
+      response.destroy();
+
+      return res.status(422).json({
+        ok: false,
+        error: "Impossible de récupérer le fichier vidéo."
+      });
+    }
+
     const contentType = (
-      response.headers.get("content-type") || ""
+      response.headers["content-type"] || ""
     ).toLowerCase();
 
     if (
       !contentType.includes("video/mp4") &&
       !contentType.includes("application/octet-stream")
     ) {
-      await response.body.cancel();
+      response.destroy();
 
       return res.status(400).json({
         ok: false,
@@ -998,14 +1050,16 @@ app.get("/api/download-direct", async (req, res) => {
       });
     }
 
-    const remoteSize = Number(response.headers.get("content-length") || 0);
+    const remoteSize = Number(
+      response.headers["content-length"] || 0
+    );
 
     if (remoteSize > MAX_VIDEO_SIZE) {
-      await response.body.cancel();
+      response.destroy();
 
       return res.status(413).json({
         ok: false,
-        error: "La vidéo dépasse la limite de 100 Mo."
+        error: "La vidéo dépasse la limite autorisée."
       });
     }
 
@@ -1023,7 +1077,7 @@ app.get("/api/download-direct", async (req, res) => {
 
         if (total > MAX_VIDEO_SIZE) {
           return callback(
-            new Error("La vidéo dépasse la limite de 100 Mo.")
+            new Error("La vidéo dépasse la limite autorisée.")
           );
         }
 
@@ -1031,12 +1085,13 @@ app.get("/api/download-direct", async (req, res) => {
       }
     });
 
-    await pipeline(
-      Readable.fromWeb(response.body),
-      limiter,
-      res
-    );
+    await pipeline(response, limiter, res);
+
   } catch (error) {
+    if (response && !response.destroyed) {
+      response.destroy();
+    }
+
     console.error("Erreur téléchargement direct:", error.message);
 
     if (!res.headersSent) {
@@ -1049,6 +1104,7 @@ app.get("/api/download-direct", async (req, res) => {
     }
   }
 });
+
 
 // Téléchargement des vidéos des plateformes sociales
 app.get("/api/download-social", (req, res) => {
