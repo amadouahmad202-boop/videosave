@@ -9,7 +9,6 @@
 <link rel="manifest" href="/manifest.json">
 <title>MultiDownloader — Outils vidéo simples et rapides</title>
 
-<!-- Google Tag Manager -->
 <script>
 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -17,8 +16,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-PNVP7934');
 </script>
-
-<!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8865433662800137" crossorigin="anonymous"></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -121,6 +118,13 @@ input::placeholder{color:#93a097}
 .track-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
 .track-actions .btn{width:100%}
 .track-select:disabled{background:#f4f6f4;color:#879188}
+.remote-options{display:none;margin-top:14px;padding:14px;border:1px solid #d6eadc;border-radius:15px;background:white}
+.remote-options.show{display:block}
+.remote-options h4{font-size:13px;margin:0 0 12px}
+.remote-group{margin-top:12px}
+.remote-group label{display:block;margin-bottom:7px;font-size:11px;font-weight:800;color:#46564b}
+.remote-group select{width:100%;min-height:43px;padding:10px;border:1px solid #d8e4db;border-radius:11px;background:white;font-size:12px}
+.remote-download{width:100%;margin-top:14px}
 .legal{margin-top:13px;padding:13px 15px;border-radius:13px;background:#f5f8f5;border:1px solid var(--line);color:#647168;font-size:10px;line-height:1.65}
 .legal strong{color:#267746}
 .platform-strip{width:min(1160px,calc(100% - 40px));margin:0 auto 25px;display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
@@ -268,12 +272,48 @@ h1{font-size:clamp(39px,12vw,54px)}
 <div class="result" id="resultBox" role="status" aria-live="polite">
 <div class="result-title"><span id="resultName">Colle un lien pour commencer.</span><span class="badge" id="platformBadge">MultiDownloader</span></div>
 <p class="result-message" id="resultMessage">L’analyse indiquera si le lien est reconnu.</p>
+<div class="remote-options" id="remoteOptions">
+<h4>Options disponibles pour ce lien</h4>
+<div class="remote-group">
+<label for="remoteVideoFormat">Qualité vidéo</label>
+<select id="remoteVideoFormat" disabled><option value="">Aucune qualité reçue</option></select>
+</div>
+<div class="remote-group">
+<label for="remoteAudioTrack">Piste audio / langue</label>
+<select id="remoteAudioTrack" disabled><option value="">Aucune piste reçue</option></select>
+</div>
+<div class="remote-group">
+<label for="remoteAudioFormat">Format audio</label>
+<select id="remoteAudioFormat">
+<option value="mp3">MP3</option>
+<option value="m4a">M4A</option>
+<option value="wav">WAV</option>
+</select>
+</div>
+<div class="remote-group">
+<label for="remoteSubtitleTrack">Sous-titres / langue</label>
+<select id="remoteSubtitleTrack" disabled><option value="">Aucun sous-titre reçu</option></select>
+</div>
+<div class="remote-group">
+<label for="remoteSubtitleFormat">Format des sous-titres</label>
+<select id="remoteSubtitleFormat">
+<option value="srt">SRT</option>
+<option value="vtt">VTT</option>
+</select>
+</div>
+<div class="track-actions">
+<button class="btn btn-primary" id="remoteVideoButton" type="button" disabled>Télécharger la vidéo</button>
+<button class="btn btn-soft" id="remoteAudioButton" type="button" disabled>Exporter l'audio</button>
+</div>
+<button class="btn btn-soft" id="remoteSubtitleButton" type="button" disabled style="width:100%;margin-top:9px">Exporter les sous-titres</button>
+<p class="status" id="remoteStatus" role="status" aria-live="polite">Les options disponibles apparaîtront après l'analyse.</p>
+</div>
 </div>
 </div>
 
 <div class="tool-card" id="convertir">
 <div class="tool-heading"><span class="tool-icon">⇩</span><h3>Convertir une vidéo</h3></div>
-<p class="tool-description">Transforme une vidéo que tu possèdes en MP4 ou extrais son audio au format MP3.</p>
+<p class="tool-description">Transforme une vidéo que tu possèdes en MP4 ou extrais son audio au format MP3, M4A ou WAV.</p>
 <form id="convertForm">
 <label class="file-label" for="videoFile">Choisir une vidéo
 <input id="videoFile" type="file" accept="video/*,.mkv,.mov,.avi,.webm,.m4v" required>
@@ -281,7 +321,9 @@ h1{font-size:clamp(39px,12vw,54px)}
 <div class="controls">
 <select id="convertFormat" aria-label="Format de sortie">
 <option value="mp4">MP4 — vidéo</option>
-<option value="mp3">MP3 — audio uniquement</option>
+<option value="mp3">MP3 — audio</option>
+<option value="m4a">M4A — audio</option>
+<option value="wav">WAV — audio</option>
 </select>
 <button class="btn btn-primary" id="convertButton" type="submit">Convertir</button>
 </div>
@@ -305,48 +347,36 @@ h1{font-size:clamp(39px,12vw,54px)}
 <p class="status" id="compressStatus" role="status" aria-live="polite">Taille maximale : 500 Mo. Durée maximale traitée : 5 minutes.</p>
 </section>
 
-<!-- NOUVELLE FONCTION : SÉLECTION DES PISTES AUDIO ET SOUS-TITRES -->
 <section class="track-section" id="mediaTracks">
 <div class="tool-heading"><span class="tool-icon">♫</span><h3>Pistes audio et sous-titres</h3></div>
-<p class="tool-description">Importe une vidéo depuis ton appareil pour afficher ses pistes audio et ses sous-titres. Tu pourras ensuite choisir précisément ce que tu souhaites exporter.</p>
-
+<p class="tool-description">Importe une vidéo depuis ton appareil pour afficher ses pistes audio et ses sous-titres. Choisis ensuite la piste et le format à exporter.</p>
 <label class="file-label" for="trackFile">Choisir une vidéo contenant des pistes audio ou des sous-titres
 <input id="trackFile" type="file" accept="video/*,.mkv,.mov,.avi,.webm,.m4v">
 </label>
-
 <button class="btn btn-primary" id="inspectTracksButton" type="button" style="width:100%;margin-top:10px">Analyser les pistes du fichier</button>
 <p class="status" id="trackStatus" role="status" aria-live="polite">Sélectionne une vidéo puis lance l'analyse.</p>
-
 <div class="track-group">
 <label for="audioTrackSelect">Choisir une piste audio</label>
-<select class="track-select" id="audioTrackSelect" disabled>
-<option value="">Aucune piste détectée</option>
-</select>
+<select class="track-select" id="audioTrackSelect" disabled><option value="">Aucune piste détectée</option></select>
 <label for="audioTrackFormat" style="display:block;margin-top:10px;margin-bottom:7px;font-size:11px;font-weight:800;color:#46564b">Format audio de sortie</label>
 <select class="track-select" id="audioTrackFormat">
-<option value="mp3">MP3</option>
-<option value="m4a">M4A</option>
-<option value="wav">WAV</option>
+<option value="mp3">MP3</option><option value="m4a">M4A</option><option value="wav">WAV</option>
 </select>
 <button class="btn btn-primary" id="extractAudioButton" type="button" disabled>Exporter cette piste audio</button>
 </div>
-
 <div class="track-group">
 <label for="subtitleTrackSelect">Choisir une piste de sous-titres</label>
-<select class="track-select" id="subtitleTrackSelect" disabled>
-<option value="">Aucun sous-titre détecté</option>
-</select>
+<select class="track-select" id="subtitleTrackSelect" disabled><option value="">Aucun sous-titre détecté</option></select>
 <label for="subtitleTrackFormat" style="display:block;margin-top:10px;margin-bottom:7px;font-size:11px;font-weight:800;color:#46564b">Format des sous-titres</label>
 <select class="track-select" id="subtitleTrackFormat">
-<option value="srt">SRT</option>
-<option value="vtt">VTT</option>
+<option value="srt">SRT</option><option value="vtt">VTT</option>
 </select>
 <button class="btn btn-primary" id="extractSubtitleButton" type="button" disabled>Exporter les sous-titres</button>
 </div>
 </section>
 
 <div class="legal">
-<strong>À noter :</strong> l’analyse d’un lien ne garantit pas que le téléchargement est disponible ou autorisé. Respecte les droits d’auteur et les conditions de chaque plateforme.
+<strong>À noter :</strong> l’analyse d’un lien ne garantit pas que le téléchargement est disponible ou autorisé. Respecte les droits d’auteur et les conditions de chaque plateforme. Utilise uniquement les contenus que tu possèdes ou que tu es autorisé à télécharger.
 </div>
 </div>
 </section>
@@ -366,10 +396,10 @@ h1{font-size:clamp(39px,12vw,54px)}
 </div>
 <div class="features">
 <article class="feature"><div class="feature-icon">↗</div><h3>Analyse de liens</h3><p>Le service identifie certaines plateformes et affiche les informations disponibles pour le lien envoyé.</p></article>
-<article class="feature"><div class="feature-icon">⇩</div><h3>Conversion MP4 / MP3</h3><p>Convertis un fichier vidéo que tu possèdes en MP4 ou extrais son audio au format MP3.</p></article>
-<article class="feature"><div class="feature-icon">▣</div><h3>Compression vidéo</h3><p>Choisis une résolution de sortie en 1080p, 720p ou 480p selon tes besoins.</p></article>
+<article class="feature"><div class="feature-icon">⇩</div><h3>Conversion vidéo et audio</h3><p>Convertis tes fichiers en MP4, MP3, M4A ou WAV.</p></article>
+<article class="feature"><div class="feature-icon">▣</div><h3>Compression vidéo</h3><p>Choisis une résolution de sortie en 1080p, 720p ou 480p.</p></article>
 <article class="feature"><div class="feature-icon">♫</div><h3>Pistes audio</h3><p>Choisis une piste audio précise dans un fichier vidéo et exporte-la séparément.</p></article>
-<article class="feature"><div class="feature-icon">CC</div><h3>Sous-titres</h3><p>Repère les pistes de sous-titres intégrées et exporte-les en SRT ou VTT.</p></article>
+<article class="feature"><div class="feature-icon">CC</div><h3>Sous-titres</h3><p>Repère les pistes de sous-titres disponibles et exporte-les en SRT ou VTT.</p></article>
 <article class="feature"><div class="feature-icon">✓</div><h3>Outils simples</h3><p>Retrouve les fonctions principales dans une interface adaptée au mobile et à l'ordinateur.</p></article>
 </div>
 </section>
@@ -383,7 +413,7 @@ h1{font-size:clamp(39px,12vw,54px)}
 <div class="steps">
 <div class="step-list">
 <div class="step"><div class="step-number">1</div><div><strong>Choisis ton action</strong><span>Colle un lien à analyser ou sélectionne un fichier vidéo sur ton appareil.</span></div></div>
-<div class="step"><div class="step-number">2</div><div><strong>Configure le résultat</strong><span>Choisis MP4, MP3, une résolution, une piste audio ou des sous-titres.</span></div></div>
+<div class="step"><div class="step-number">2</div><div><strong>Configure le résultat</strong><span>Choisis MP4, MP3, M4A, WAV, une résolution, une piste audio ou des sous-titres.</span></div></div>
 <div class="step"><div class="step-number">3</div><div><strong>Récupère ton fichier</strong><span>Lorsque le traitement est terminé, le résultat est envoyé à ton navigateur.</span></div></div>
 </div>
 <div class="preview">
@@ -402,8 +432,8 @@ h1{font-size:clamp(39px,12vw,54px)}
 <div class="section-head"><div class="section-kicker">FAQ</div><h2>Questions fréquentes.</h2></div>
 <div class="faq">
 <details open><summary>Est-ce que MultiDownloader prend en charge toutes les vidéos ?</summary><p>Non. La disponibilité dépend de la plateforme, de l’accès au contenu et des autorisations nécessaires.</p></details>
-<details><summary>Est-ce que je peux convertir mes propres vidéos ?</summary><p>Oui. Sélectionne un fichier vidéo que tu possèdes ou que tu es autorisé à utiliser, puis choisis MP4 ou MP3.</p></details>
-<details><summary>Quelles résolutions sont disponibles ?</summary><p>Tu peux choisir 1080p, 720p ou 480p pour la compression d'un fichier importé.</p></details>
+<details><summary>Est-ce que je peux convertir mes propres vidéos ?</summary><p>Oui. Sélectionne un fichier vidéo que tu possèdes ou que tu es autorisé à utiliser, puis choisis MP4, MP3, M4A ou WAV.</p></details>
+<details><summary>Quelles résolutions sont disponibles ?</summary><p>Tu peux choisir 1080p, 720p ou 480p pour la compression d'un fichier importé. Pour un lien distant, les qualités dépendent des formats proposés par la source.</p></details>
 <details><summary>Comment extraire une piste audio précise ?</summary><p>Importe ton fichier dans la section Pistes audio et sous-titres, lance l'analyse, puis sélectionne la piste audio à exporter.</p></details>
 <details><summary>Comment exporter les sous-titres ?</summary><p>Importe une vidéo contenant des sous-titres intégrés, lance l'analyse, choisis la piste et le format SRT ou VTT.</p></details>
 <details><summary>Quelle est la taille maximale des fichiers ?</summary><p>Le formulaire est configuré pour accepter des fichiers jusqu’à 500 Mo. Le traitement réel dépend aussi des ressources disponibles sur le serveur.</p></details>
@@ -475,7 +505,7 @@ if(data&&data.error)message=data.error;
 return message;
 }
 
-async function telechargerFichier(url,platform,button) {
+async function telechargerFichier(url,platform,button,filename) {
 const originalText=button.textContent;
 button.disabled=true;
 button.textContent="Téléchargement en cours…";
@@ -486,7 +516,7 @@ if(!response.ok||contentType.includes("application/json")) {
 throw new Error(await lireErreur(response,"Le téléchargement n'a pas pu aboutir."));
 }
 const blob=await response.blob();
-telechargerBlob(blob,"multidownloader.mp4");
+telechargerBlob(blob,filename||"multidownloader.mp4");
 document.getElementById("resultName").textContent="Téléchargement lancé !";
 document.getElementById("resultMessage").textContent="Le fichier a été transmis au navigateur. Vérifie tes téléchargements.";
 } catch(error) {
@@ -506,8 +536,119 @@ button.className="btn btn-primary";
 button.textContent="⬇ Télécharger la vidéo";
 button.style.width="100%";
 button.style.marginTop="14px";
-button.addEventListener("click",function(){telechargerFichier(url,platform,button);});
+button.addEventListener("click",function(){telechargerFichier(url,platform,button,"multidownloader.mp4");});
 resultBox.appendChild(button);
+}
+
+function ajouterOption(select,value,label) {
+const option=document.createElement("option");
+option.value=String(value);
+option.textContent=label;
+select.appendChild(option);
+}
+
+function remplirOptionsDistant(data) {
+const box=document.getElementById("remoteOptions");
+const videoSelect=document.getElementById("remoteVideoFormat");
+const audioSelect=document.getElementById("remoteAudioTrack");
+const subtitleSelect=document.getElementById("remoteSubtitleTrack");
+const videoButton=document.getElementById("remoteVideoButton");
+const audioButton=document.getElementById("remoteAudioButton");
+const subtitleButton=document.getElementById("remoteSubtitleButton");
+
+videoSelect.innerHTML="";
+audioSelect.innerHTML="";
+subtitleSelect.innerHTML="";
+
+const formats=Array.isArray(data.formats)?data.formats:[];
+const audioTracks=Array.isArray(data.audioTracks)?data.audioTracks:[];
+const subtitleTracks=Array.isArray(data.subtitleTracks)?data.subtitleTracks:[];
+
+formats.forEach(function(item){
+if(!item||item.id===undefined)return;
+const label=item.label||item.resolution||item.quality||"Qualité disponible";
+ajouterOption(videoSelect,item.id,label);
+});
+
+audioTracks.forEach(function(item,index){
+if(!item)return;
+const value=item.id!==undefined?item.id:index;
+let label=item.language||item.lang||"Piste audio "+(index+1);
+if(item.label)label+=" — "+item.label;
+ajouterOption(audioSelect,value,label);
+});
+
+subtitleTracks.forEach(function(item,index){
+if(!item)return;
+const value=item.id!==undefined?item.id:(item.language||item.lang||index);
+let label=item.language||item.lang||"Sous-titres "+(index+1);
+if(item.label)label+=" — "+item.label;
+ajouterOption(subtitleSelect,value,label);
+});
+
+videoSelect.disabled=formats.length===0;
+audioSelect.disabled=audioTracks.length===0;
+subtitleSelect.disabled=subtitleTracks.length===0;
+
+if(!formats.length)ajouterOption(videoSelect,"","Aucune qualité vidéo disponible");
+if(!audioTracks.length)ajouterOption(audioSelect,"","Aucune piste audio disponible");
+if(!subtitleTracks.length)ajouterOption(subtitleSelect,"","Aucun sous-titre disponible");
+
+videoButton.disabled=formats.length===0;
+audioButton.disabled=audioTracks.length===0;
+subtitleButton.disabled=subtitleTracks.length===0;
+
+box.classList.add("show");
+
+const status=document.getElementById("remoteStatus");
+status.textContent=formats.length+" qualité(s), "+audioTracks.length+" piste(s) audio et "+subtitleTracks.length+" piste(s) de sous-titres détectée(s).";
+}
+
+async function telechargerOptionDistant(type,button) {
+const originalText=button.textContent;
+const url=document.getElementById("videoUrl").value.trim();
+const videoFormat=document.getElementById("remoteVideoFormat").value;
+const audioTrack=document.getElementById("remoteAudioTrack").value;
+const audioFormat=document.getElementById("remoteAudioFormat").value;
+const subtitleTrack=document.getElementById("remoteSubtitleTrack").value;
+const subtitleFormat=document.getElementById("remoteSubtitleFormat").value;
+const status=document.getElementById("remoteStatus");
+
+if(!url){status.textContent="Colle et analyse d'abord un lien.";return;}
+
+const params=new URLSearchParams({url:url,type:type});
+if(type==="video")params.set("format",videoFormat);
+if(type==="audio"){
+params.set("audioTrack",audioTrack);
+params.set("audioFormat",audioFormat);
+}
+if(type==="subtitle"){
+params.set("subtitleTrack",subtitleTrack);
+params.set("subtitleFormat",subtitleFormat);
+}
+
+button.disabled=true;
+button.textContent="Préparation…";
+status.textContent="Le serveur prépare ton fichier. Patiente…";
+
+try {
+const response=await fetch("/api/media/remote/download?"+params.toString(),{
+method:"GET",credentials:"same-origin"
+});
+const contentType=response.headers.get("content-type")||"";
+if(!response.ok||contentType.includes("application/json")){
+throw new Error(await lireErreur(response,"Le fichier distant n'a pas pu être préparé."));
+}
+const blob=await response.blob();
+const extensions={video:"mp4",audio:audioFormat,subtitle:subtitleFormat};
+telechargerBlob(blob,"multidownloader-"+type+"."+extensions[type]);
+status.textContent="Fichier transmis au navigateur.";
+} catch(error) {
+status.textContent=error.message||"Une erreur est survenue.";
+} finally {
+button.disabled=false;
+button.textContent=originalText;
+}
 }
 
 function initialiserMultiDownloader() {
@@ -544,12 +685,15 @@ event.preventDefault();
 const url=input.value.trim();
 if(!url)return;
 nettoyerAnciensResultats();
+document.getElementById("remoteOptions").classList.remove("show");
+document.getElementById("remoteStatus").textContent="Analyse des options disponibles…";
 resultBox.classList.add("show");
 platformBadge.textContent="MultiDownloader";
 resultName.textContent="Analyse en cours…";
 resultMessage.textContent="Le serveur vérifie le lien. Patiente un instant.";
 analyzeButton.disabled=true;
 analyzeButton.textContent="Analyse…";
+
 try {
 const response=await fetch("/api/info",{
 method:"POST",
@@ -567,7 +711,7 @@ resultMessage.textContent="Le fichier vidéo est accessible.";
 ajouterBoutonTelechargement("/api/download-direct?url="+encodeURIComponent(url),data.platform,"directDownload");
 } else if(data.platform==="YouTube"&&data.video){
 resultName.textContent=data.video.title||"Vidéo YouTube";
-resultMessage.textContent="Chaîne : "+(data.video.channel||"Non disponible")+". Les informations publiques ont été récupérées. Le téléchargement dépend de l'accès autorisé par YouTube.";
+resultMessage.textContent="Chaîne : "+(data.video.channel||"Non disponible")+". Les possibilités dépendent des formats accessibles.";
 if(data.video.thumbnail){
 const preview=document.createElement("div");preview.id="youtubePreview";preview.style.marginTop="12px";
 const image=document.createElement("img");image.src=data.video.thumbnail;image.alt="Miniature de la vidéo";image.loading="lazy";image.style.width="100%";image.style.maxWidth="320px";image.style.borderRadius="10px";
@@ -602,6 +746,13 @@ const socialPlatforms=["YouTube","TikTok","Instagram","Facebook"];
 if(socialPlatforms.includes(data.platform)&&data.downloadAvailable===true&&typeof data.downloadUrl==="string"&&data.downloadUrl.startsWith("/api/download-social?")){
 ajouterBoutonTelechargement(data.downloadUrl,data.platform,"socialDownload");
 }
+
+if(data.remoteOptions){
+remplirOptionsDistant(data.remoteOptions);
+}else if(Array.isArray(data.formats)||Array.isArray(data.audioTracks)||Array.isArray(data.subtitleTracks)){
+remplirOptionsDistant(data);
+}
+
 if(data.downloadGuide){
 const guide=document.createElement("p");guide.id="guideMessage";guide.className="result-message";guide.style.marginTop="14px";guide.textContent=data.downloadGuide;resultBox.appendChild(guide);
 }
@@ -615,7 +766,11 @@ analyzeButton.textContent="Analyser le lien";
 }
 });
 
-// Conversion MP4 / MP3
+document.getElementById("remoteVideoButton").addEventListener("click",function(){telechargerOptionDistant("video",this);});
+document.getElementById("remoteAudioButton").addEventListener("click",function(){telechargerOptionDistant("audio",this);});
+document.getElementById("remoteSubtitleButton").addEventListener("click",function(){telechargerOptionDistant("subtitle",this);});
+
+// Conversion vidéo et audio
 const convertForm=document.getElementById("convertForm");
 const videoFile=document.getElementById("videoFile");
 const convertFormat=document.getElementById("convertFormat");
@@ -635,10 +790,9 @@ try {
 const response=await fetch("/api/convert/"+encodeURIComponent(format),{method:"POST",body:formData});
 if(!response.ok)throw new Error(await lireErreur(response,"La conversion a échoué."));
 const blob=await response.blob();
-const extension=format==="mp3"?"mp3":"mp4";
 const originalName=file.name.replace(/\.[^/.]+$/,"").replace(/[^\w\-]+/g,"_")||"multidownloader";
-telechargerBlob(blob,originalName+"."+extension);
-convertStatus.textContent="Conversion terminée ! Ton fichier "+extension.toUpperCase()+" a été transmis au navigateur.";
+telechargerBlob(blob,originalName+"."+format);
+convertStatus.textContent="Conversion terminée ! Ton fichier "+format.toUpperCase()+" a été transmis au navigateur.";
 } catch(error) {
 convertStatus.textContent=error.message||"Erreur pendant la conversion.";
 } finally {
@@ -646,7 +800,7 @@ convertButton.disabled=false;convertButton.textContent="Convertir";
 }
 });
 
-// Compression vidéo avec choix de résolution
+// Compression vidéo
 const compressFile=document.getElementById("compressFile");
 const compressLevel=document.getElementById("compressLevel");
 const compressButton=document.getElementById("compressButton");
@@ -673,7 +827,7 @@ compressButton.disabled=false;compressButton.textContent="Compresser ma vidéo";
 }
 });
 
-// Analyse des pistes audio et sous-titres
+// Analyse des pistes audio et sous-titres des fichiers importés
 const trackFile=document.getElementById("trackFile");
 const inspectTracksButton=document.getElementById("inspectTracksButton");
 const trackStatus=document.getElementById("trackStatus");
@@ -721,68 +875,44 @@ inspectTracksButton.addEventListener("click",async function(){
 const file=trackFile.files&&trackFile.files[0];
 if(!file){trackStatus.textContent="Choisis d’abord une vidéo.";return;}
 if(file.size>500*1024*1024){trackStatus.textContent="Ce fichier dépasse la limite de 500 Mo.";return;}
-
 fichierAnalyse=file;
 pistesAudio=[];pistesSousTitres=[];
 viderSelect(audioTrackSelect,"Analyse en cours…");
 viderSelect(subtitleTrackSelect,"Analyse en cours…");
-extractAudioButton.disabled=true;
-extractSubtitleButton.disabled=true;
-inspectTracksButton.disabled=true;
-inspectTracksButton.textContent="Analyse…";
+extractAudioButton.disabled=true;extractSubtitleButton.disabled=true;
+inspectTracksButton.disabled=true;inspectTracksButton.textContent="Analyse…";
 trackStatus.textContent="Recherche des pistes audio et des sous-titres…";
-
 try {
-const formData=new FormData();
-formData.append("video",file);
+const formData=new FormData();formData.append("video",file);
 const response=await fetch("/api/media/tracks",{method:"POST",body:formData});
 if(!response.ok)throw new Error(await lireErreur(response,"Impossible d'analyser les pistes du fichier."));
 const data=await response.json();
-
 pistesAudio=Array.isArray(data.audioTracks)?data.audioTracks:[];
 pistesSousTitres=Array.isArray(data.subtitleTracks)?data.subtitleTracks:[];
-
 remplirSelect(audioTrackSelect,pistesAudio,"Audio");
 remplirSelect(subtitleTrackSelect,pistesSousTitres,"Sous-titres");
-
 extractAudioButton.disabled=pistesAudio.length===0;
 extractSubtitleButton.disabled=pistesSousTitres.length===0;
-
-trackStatus.textContent=
-"Analyse terminée : "+pistesAudio.length+" piste(s) audio et "+
-pistesSousTitres.length+" piste(s) de sous-titres détectée(s).";
-
-if(pistesAudio.length===0&&pistesSousTitres.length===0){
-trackStatus.textContent="Aucune piste audio ou de sous-titres exploitable n'a été détectée.";
-}
+trackStatus.textContent="Analyse terminée : "+pistesAudio.length+" piste(s) audio et "+pistesSousTitres.length+" piste(s) de sous-titres détectée(s).";
+if(pistesAudio.length===0&&pistesSousTitres.length===0)trackStatus.textContent="Aucune piste audio ou de sous-titres exploitable n'a été détectée.";
 } catch(error) {
 viderSelect(audioTrackSelect,"Analyse impossible");
 viderSelect(subtitleTrackSelect,"Analyse impossible");
 trackStatus.textContent=error.message||"Erreur pendant l'analyse des pistes.";
 } finally {
-inspectTracksButton.disabled=false;
-inspectTracksButton.textContent="Analyser les pistes du fichier";
+inspectTracksButton.disabled=false;inspectTracksButton.textContent="Analyser les pistes du fichier";
 }
 });
 
-// Export de la piste audio sélectionnée
 extractAudioButton.addEventListener("click",async function(){
 if(!fichierAnalyse){trackStatus.textContent="Analyse d'abord une vidéo.";return;}
 if(!audioTrackSelect.value){trackStatus.textContent="Choisis une piste audio.";return;}
-
-const index=audioTrackSelect.value;
-const format=audioTrackFormat.value;
-const formData=new FormData();
-formData.append("video",fichierAnalyse);
-
-extractAudioButton.disabled=true;
-extractAudioButton.textContent="Extraction…";
+const index=audioTrackSelect.value;const format=audioTrackFormat.value;
+const formData=new FormData();formData.append("video",fichierAnalyse);
+extractAudioButton.disabled=true;extractAudioButton.textContent="Extraction…";
 trackStatus.textContent="Extraction de la piste audio en cours…";
-
 try {
-const response=await fetch("/api/media/audio/"+encodeURIComponent(index)+"/"+encodeURIComponent(format),{
-method:"POST",body:formData
-});
+const response=await fetch("/api/media/audio/"+encodeURIComponent(index)+"/"+encodeURIComponent(format),{method:"POST",body:formData});
 if(!response.ok)throw new Error(await lireErreur(response,"L'extraction audio a échoué."));
 const blob=await response.blob();
 const baseName=fichierAnalyse.name.replace(/\.[^/.]+$/,"").replace(/[^\w\-]+/g,"_")||"multidownloader";
@@ -791,29 +921,19 @@ trackStatus.textContent="Piste audio exportée avec succès au format "+format.t
 } catch(error) {
 trackStatus.textContent=error.message||"Erreur pendant l'extraction audio.";
 } finally {
-extractAudioButton.disabled=false;
-extractAudioButton.textContent="Exporter cette piste audio";
+extractAudioButton.disabled=false;extractAudioButton.textContent="Exporter cette piste audio";
 }
 });
 
-// Export de la piste de sous-titres sélectionnée
 extractSubtitleButton.addEventListener("click",async function(){
 if(!fichierAnalyse){trackStatus.textContent="Analyse d'abord une vidéo.";return;}
 if(!subtitleTrackSelect.value){trackStatus.textContent="Choisis une piste de sous-titres.";return;}
-
-const index=subtitleTrackSelect.value;
-const format=subtitleTrackFormat.value;
-const formData=new FormData();
-formData.append("video",fichierAnalyse);
-
-extractSubtitleButton.disabled=true;
-extractSubtitleButton.textContent="Export…";
+const index=subtitleTrackSelect.value;const format=subtitleTrackFormat.value;
+const formData=new FormData();formData.append("video",fichierAnalyse);
+extractSubtitleButton.disabled=true;extractSubtitleButton.textContent="Export…";
 trackStatus.textContent="Exportation des sous-titres en cours…";
-
 try {
-const response=await fetch("/api/media/subtitles/"+encodeURIComponent(index)+"/"+encodeURIComponent(format),{
-method:"POST",body:formData
-});
+const response=await fetch("/api/media/subtitles/"+encodeURIComponent(index)+"/"+encodeURIComponent(format),{method:"POST",body:formData});
 if(!response.ok)throw new Error(await lireErreur(response,"L'exportation des sous-titres a échoué."));
 const blob=await response.blob();
 const baseName=fichierAnalyse.name.replace(/\.[^/.]+$/,"").replace(/[^\w\-]+/g,"_")||"multidownloader";
@@ -822,8 +942,7 @@ trackStatus.textContent="Sous-titres exportés avec succès au format "+format.t
 } catch(error) {
 trackStatus.textContent=error.message||"Erreur pendant l'exportation des sous-titres.";
 } finally {
-extractSubtitleButton.disabled=false;
-extractSubtitleButton.textContent="Exporter les sous-titres";
+extractSubtitleButton.disabled=false;extractSubtitleButton.textContent="Exporter les sous-titres";
 }
 });
 
@@ -855,19 +974,14 @@ initialiserMultiDownloader();
 // Installation PWA
 let deferredInstallPrompt=null;
 const installButton=document.getElementById("installButton");
-
 if("serviceWorker" in navigator){
 window.addEventListener("load",function(){
-navigator.serviceWorker.register("/service-worker.js")
-.catch(function(error){console.error("Service Worker :",error);});
+navigator.serviceWorker.register("/service-worker.js").catch(function(error){console.error("Service Worker :",error);});
 });
 }
-
 window.addEventListener("beforeinstallprompt",function(event){
-event.preventDefault();
-deferredInstallPrompt=event;
+event.preventDefault();deferredInstallPrompt=event;
 });
-
 if(installButton){
 installButton.addEventListener("click",async function(){
 if(!deferredInstallPrompt){
@@ -879,7 +993,6 @@ await deferredInstallPrompt.userChoice;
 deferredInstallPrompt=null;
 });
 }
-
 window.addEventListener("appinstalled",function(){
 if(installButton)installButton.hidden=true;
 });
