@@ -661,20 +661,21 @@ status.textContent+=" Aucune piste audio exploitable n'a été signalée par la 
 }
 }
 
+
 /* Analyse des options disponibles pour un lien distant */
 
 async function analyserOptionsDistantes(url) {
   const box = document.getElementById("remoteOptions");
   const status = document.getElementById("remoteStatus");
 
-  const videoFormat = document.getElementById("remoteVideoFormat");
-  const audioTrack = document.getElementById("remoteAudioTrack");
-  const subtitleTrack = document.getElementById("remoteSubtitleTrack");
+  const videoSelect = document.getElementById("remoteVideoFormat");
+  const audioSelect = document.getElementById("remoteAudioTrack");
+  const subtitleSelect = document.getElementById("remoteSubtitleTrack");
 
   box.classList.add("show");
 
   status.textContent =
-    "Recherche des qualités vidéo, pistes audio et sous-titres…";
+    "Recherche des qualités, pistes audio et sous-titres…";
 
   try {
     const response = await fetch("/api/media/remote/info", {
@@ -686,38 +687,44 @@ async function analyserOptionsDistantes(url) {
       body: JSON.stringify({ url: url })
     });
 
-    const data = await response.json();
+    let data;
+
+    try {
+      data = await response.json();
+    } catch (_) {
+      throw new Error("Réponse illisible pendant la recherche des options.");
+    }
 
     if (!response.ok || !data || data.ok !== true) {
       throw new Error(
-        data?.error || "Les options n'ont pas pu être récupérées."
+        data?.error || "Les options distantes n'ont pas pu être récupérées."
       );
     }
 
     remplirOptionsDistant(data);
 
-    status.textContent = "Options disponibles chargées.";
-
-    box.classList.add("show");
-
     return true;
 
   } catch (error) {
-    videoFormat.innerHTML =
+    videoSelect.innerHTML =
       '<option value="">Qualités indisponibles</option>';
 
-    audioTrack.innerHTML =
+    audioSelect.innerHTML =
       '<option value="">Pistes audio indisponibles</option>';
 
-    subtitleTrack.innerHTML =
+    subtitleSelect.innerHTML =
       '<option value="">Sous-titres indisponibles</option>';
+
+    videoSelect.disabled = true;
+    audioSelect.disabled = true;
+    subtitleSelect.disabled = true;
 
     document.getElementById("remoteVideoButton").disabled = true;
     document.getElementById("remoteAudioButton").disabled = true;
     document.getElementById("remoteSubtitleButton").disabled = true;
 
     status.textContent =
-      error.message || "Impossible de récupérer les options.";
+      error.message || "Impossible de récupérer les options de ce lien.";
 
     box.classList.add("show");
 
@@ -1009,13 +1016,30 @@ data.downloadUrl.startsWith("/api/download-social?")
 ajouterBoutonTelechargement(data.downloadUrl,data.platform,"socialDownload");
 }
 
+
 /* Chargement des options distantes avec les vrais champs du serveur */
 
-if(socialPlatforms.includes(data.platform)){
-await analyserOptionsDistantes(url);
-} else if(data.remoteOptions){
-remplirOptionsDistant(data.remoteOptions);
+if (socialPlatforms.includes(data.platform)) {
+
+  const remoteBox = document.getElementById("remoteOptions");
+
+  // Déplacer le panneau après la miniature et le titre
+  resultBox.appendChild(remoteBox);
+
+  // Afficher immédiatement les options en chargement
+  remoteBox.classList.add("show");
+
+  await analyserOptionsDistantes(url);
+
+} else if (data.remoteOptions) {
+
+  const remoteBox = document.getElementById("remoteOptions");
+
+  resultBox.appendChild(remoteBox);
+
+  remplirOptionsDistant(data.remoteOptions);
 }
+
 
 if(data.downloadGuide){
 const guide=document.createElement("p");
