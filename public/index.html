@@ -81,8 +81,6 @@ h1 span{color:var(--green)}
 .tab{padding:10px 4px;border:1px solid var(--line);border-radius:10px;background:white;text-align:center;color:#526158;font-size:10px;font-weight:800}
 .input-wrap{display:grid;grid-template-columns:minmax(0,1fr) 47px;gap:9px}
 .input-wrap input{min-width:0;width:100%;height:49px;padding:0 14px;border:1px solid #d8e4db;border-radius:12px;outline:0;background:white;color:var(--ink);font-size:13px}
-input:focus,select:focus{border-color:var(--green)!important;box-shadow:0 0 0 3px rgba(14,170,89,.1);outline:0}
-input::placeholder{color:#93a097}
 .paste-btn{width:47px;height:49px;padding:0;font-size:18px}
 #analyzeButton{grid-column:1/-1;width:100%;min-height:47px;background:var(--yellow);color:#3d3100}
 #analyzeButton:hover{background:#ffcf25}
@@ -280,7 +278,7 @@ h1{font-size:clamp(39px,12vw,54px)}
 </div>
 <div class="remote-group">
 <label for="remoteAudioTrack">Piste audio / langue</label>
-<select id="remoteAudioTrack" disabled><option value="">Aucune piste reçue</option></select>
+<select id="remoteAudioTrack" disabled><option value="">Sélection automatique</option></select>
 </div>
 <div class="remote-group">
 <label for="remoteAudioFormat">Format audio</label>
@@ -471,6 +469,8 @@ h1{font-size:clamp(39px,12vw,54px)}
 <script>
 "use strict";
 
+/* Fonctions générales */
+
 function afficherErreur(message) {
 const resultBox=document.getElementById("resultBox");
 document.getElementById("platformBadge").textContent="Information";
@@ -481,7 +481,10 @@ resultBox.classList.add("show");
 
 function nettoyerAnciensResultats() {
 ["youtubePreview","tiktokPreview","metaPreview","socialDownload","directDownload","guideMessage"]
-.forEach(function(id){const element=document.getElementById(id);if(element)element.remove();});
+.forEach(function(id){
+const element=document.getElementById(id);
+if(element)element.remove();
+});
 }
 
 function telechargerBlob(blob,filename) {
@@ -501,6 +504,7 @@ let message=defaultMessage;
 try {
 const data=await response.json();
 if(data&&data.error)message=data.error;
+else if(data&&data.message)message=data.message;
 } catch(_) {}
 return message;
 }
@@ -529,6 +533,7 @@ button.textContent=originalText;
 
 function ajouterBoutonTelechargement(url,platform,id) {
 const resultBox=document.getElementById("resultBox");
+if(document.getElementById(id))return;
 const button=document.createElement("button");
 button.type="button";
 button.id=id;
@@ -536,7 +541,9 @@ button.className="btn btn-primary";
 button.textContent="⬇ Télécharger la vidéo";
 button.style.width="100%";
 button.style.marginTop="14px";
-button.addEventListener("click",function(){telechargerFichier(url,platform,button,"multidownloader.mp4");});
+button.addEventListener("click",function(){
+telechargerFichier(url,platform,button,"multidownloader.mp4");
+});
 resultBox.appendChild(button);
 }
 
@@ -547,6 +554,8 @@ option.textContent=label;
 select.appendChild(option);
 }
 
+/* Remplissage des options distantes selon la réponse réelle du serveur */
+
 function remplirOptionsDistant(data) {
 const box=document.getElementById("remoteOptions");
 const videoSelect=document.getElementById("remoteVideoFormat");
@@ -555,54 +564,139 @@ const subtitleSelect=document.getElementById("remoteSubtitleTrack");
 const videoButton=document.getElementById("remoteVideoButton");
 const audioButton=document.getElementById("remoteAudioButton");
 const subtitleButton=document.getElementById("remoteSubtitleButton");
+const status=document.getElementById("remoteStatus");
 
 videoSelect.innerHTML="";
 audioSelect.innerHTML="";
 subtitleSelect.innerHTML="";
 
-const formats=Array.isArray(data.formats)?data.formats:[];
+const qualities=Array.isArray(data.qualities)?data.qualities:[];
 const audioTracks=Array.isArray(data.audioTracks)?data.audioTracks:[];
-const subtitleTracks=Array.isArray(data.subtitleTracks)?data.subtitleTracks:[];
+const subtitles=Array.isArray(data.subtitles)?data.subtitles:[];
 
-formats.forEach(function(item){
-if(!item||item.id===undefined)return;
-const label=item.label||item.resolution||item.quality||"Qualité disponible";
-ajouterOption(videoSelect,item.id,label);
+qualities.forEach(function(item){
+if(!item||item.formatId===undefined||item.formatId===null)return;
+
+let label=item.resolution||(
+item.height?item.height+"p":"Qualité disponible"
+);
+
+if(item.extension)label+=" · "+item.extension.toUpperCase();
+if(item.fps)label+=" · "+item.fps+" fps";
+if(item.filesize){
+const size=(Number(item.filesize)/1024/1024).toFixed(1);
+if(Number.isFinite(Number(size)))label+=" · "+size+" Mo";
+}
+if(item.hasAudio)label+=" · Audio inclus";
+
+ajouterOption(videoSelect,item.formatId,label);
 });
 
 audioTracks.forEach(function(item,index){
-if(!item)return;
-const value=item.id!==undefined?item.id:index;
-let label=item.language||item.lang||"Piste audio "+(index+1);
-if(item.label)label+=" — "+item.label;
-ajouterOption(audioSelect,value,label);
+if(!item||item.formatId===undefined||item.formatId===null)return;
+
+let label=item.language&&item.language!=="und"
+?item.language
+:"Piste audio "+(index+1);
+
+if(item.title)label+=" — "+item.title;
+if(item.extension)label+=" · "+item.extension.toUpperCase();
+
+ajouterOption(audioSelect,item.formatId,label);
 });
 
-subtitleTracks.forEach(function(item,index){
-if(!item)return;
-const value=item.id!==undefined?item.id:(item.language||item.lang||index);
-let label=item.language||item.lang||"Sous-titres "+(index+1);
-if(item.label)label+=" — "+item.label;
-ajouterOption(subtitleSelect,value,label);
+subtitles.forEach(function(item){
+if(!item||!item.language)return;
+
+const source=item.source==="automatic"?"automatic":"manual";
+let label=item.language;
+
+if(item.title)label+=" — "+item.title;
+label+=source==="automatic"?" (automatique)":" (disponible)";
+
+const option=document.createElement("option");
+option.value=item.language;
+option.textContent=label;
+option.dataset.source=source;
+subtitleSelect.appendChild(option);
 });
 
-videoSelect.disabled=formats.length===0;
-audioSelect.disabled=audioTracks.length===0;
-subtitleSelect.disabled=subtitleTracks.length===0;
+videoSelect.disabled=qualities.length===0;
+if(qualities.length===0){
+ajouterOption(videoSelect,"","Aucune qualité vidéo disponible");
+}
 
-if(!formats.length)ajouterOption(videoSelect,"","Aucune qualité vidéo disponible");
-if(!audioTracks.length)ajouterOption(audioSelect,"","Aucune piste audio disponible");
-if(!subtitleTracks.length)ajouterOption(subtitleSelect,"","Aucun sous-titre disponible");
+const audioPossible=data.audioAvailable===true||
+audioTracks.length>0||
+qualities.some(function(item){return item&&item.hasAudio===true;});
 
-videoButton.disabled=formats.length===0;
-audioButton.disabled=audioTracks.length===0;
-subtitleButton.disabled=subtitleTracks.length===0;
+if(audioTracks.length===0){
+ajouterOption(audioSelect,"","Sélection automatique de la meilleure piste");
+audioSelect.disabled=true;
+}else{
+audioSelect.disabled=false;
+}
+
+if(subtitles.length===0){
+ajouterOption(subtitleSelect,"","Aucun sous-titre disponible");
+subtitleSelect.disabled=true;
+}else{
+subtitleSelect.disabled=false;
+}
+
+videoButton.disabled=qualities.length===0;
+audioButton.disabled=!audioPossible;
+subtitleButton.disabled=subtitles.length===0;
 
 box.classList.add("show");
 
-const status=document.getElementById("remoteStatus");
-status.textContent=formats.length+" qualité(s), "+audioTracks.length+" piste(s) audio et "+subtitleTracks.length+" piste(s) de sous-titres détectée(s).";
+const parts=[];
+parts.push(qualities.length+" qualité(s) vidéo");
+parts.push(audioTracks.length+" piste(s) audio identifiée(s)");
+parts.push(subtitles.length+" piste(s) de sous-titres");
+
+status.textContent=parts.join(" · ")+".";
+if(!audioPossible){
+status.textContent+=" Aucune piste audio exploitable n'a été signalée par la source.";
 }
+}
+
+/* Analyse des options disponibles pour un lien distant */
+
+async function analyserOptionsDistantes(url) {
+const status=document.getElementById("remoteStatus");
+status.textContent="Recherche des qualités, pistes audio et sous-titres…";
+
+try {
+const response=await fetch("/api/media/remote/info",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+credentials:"same-origin",
+body:JSON.stringify({url:url})
+});
+
+let data;
+try {
+data=await response.json();
+} catch(_) {
+throw new Error("Réponse illisible pendant la recherche des options.");
+}
+
+if(!response.ok||!data||data.ok!==true){
+throw new Error((data&&data.error)||"Les options distantes n'ont pas pu être récupérées.");
+}
+
+remplirOptionsDistant(data);
+return true;
+
+} catch(error) {
+status.textContent=error.message||"Impossible de récupérer les options de ce lien.";
+document.getElementById("remoteOptions").classList.add("show");
+return false;
+}
+}
+
+/* Téléchargement vidéo, audio ou sous-titres depuis un lien distant */
 
 async function telechargerOptionDistant(type,button) {
 const originalText=button.textContent;
@@ -612,19 +706,45 @@ const audioTrack=document.getElementById("remoteAudioTrack").value;
 const audioFormat=document.getElementById("remoteAudioFormat").value;
 const subtitleTrack=document.getElementById("remoteSubtitleTrack").value;
 const subtitleFormat=document.getElementById("remoteSubtitleFormat").value;
+const subtitleOption=document.getElementById("remoteSubtitleTrack").selectedOptions[0];
 const status=document.getElementById("remoteStatus");
 
-if(!url){status.textContent="Colle et analyse d'abord un lien.";return;}
-
-const params=new URLSearchParams({url:url,type:type});
-if(type==="video")params.set("format",videoFormat);
-if(type==="audio"){
-params.set("audioTrack",audioTrack);
-params.set("audioFormat",audioFormat);
+if(!url){
+status.textContent="Colle et analyse d'abord un lien.";
+return;
 }
+
+if(type==="video"&&!videoFormat){
+status.textContent="Aucune qualité vidéo n'est disponible.";
+return;
+}
+
+if(type==="subtitle"&&!subtitleTrack){
+status.textContent="Aucun sous-titre n'a été sélectionné.";
+return;
+}
+
+const params=new URLSearchParams();
+params.set("url",url);
+
+let endpoint="/api/media/remote/download";
+
+if(type==="video"){
+params.set("type","video");
+params.set("formatId",videoFormat);
+}
+
+if(type==="audio"){
+params.set("type","audio");
+params.set("audioFormat",audioFormat);
+if(audioTrack)params.set("formatId",audioTrack);
+}
+
 if(type==="subtitle"){
-params.set("subtitleTrack",subtitleTrack);
-params.set("subtitleFormat",subtitleFormat);
+endpoint="/api/media/remote/subtitles";
+params.set("language",subtitleTrack);
+params.set("format",subtitleFormat);
+params.set("source",subtitleOption&&subtitleOption.dataset.source==="automatic"?"automatic":"manual");
 }
 
 button.disabled=true;
@@ -632,24 +752,38 @@ button.textContent="Préparation…";
 status.textContent="Le serveur prépare ton fichier. Patiente…";
 
 try {
-const response=await fetch("/api/media/remote/download?"+params.toString(),{
-method:"GET",credentials:"same-origin"
+const response=await fetch(endpoint+"?"+params.toString(),{
+method:"GET",
+credentials:"same-origin"
 });
+
 const contentType=response.headers.get("content-type")||"";
+
 if(!response.ok||contentType.includes("application/json")){
 throw new Error(await lireErreur(response,"Le fichier distant n'a pas pu être préparé."));
 }
+
 const blob=await response.blob();
-const extensions={video:"mp4",audio:audioFormat,subtitle:subtitleFormat};
+
+const extensions={
+video:"mp4",
+audio:audioFormat,
+subtitle:subtitleFormat
+};
+
 telechargerBlob(blob,"multidownloader-"+type+"."+extensions[type]);
-status.textContent="Fichier transmis au navigateur.";
+
+status.textContent="Fichier transmis au navigateur. Vérifie tes téléchargements.";
+
 } catch(error) {
-status.textContent=error.message||"Une erreur est survenue.";
+status.textContent=error.message||"Une erreur est survenue pendant le téléchargement.";
 } finally {
 button.disabled=false;
 button.textContent=originalText;
 }
 }
+
+/* Application principale */
 
 function initialiserMultiDownloader() {
 const form=document.getElementById("downloadForm");
@@ -663,15 +797,19 @@ const pasteButton=document.getElementById("pasteButton");
 
 pasteButton.addEventListener("click",async function(){
 try {
-if(!navigator.clipboard||!navigator.clipboard.readText)throw new Error("Presse-papiers indisponible.");
+if(!navigator.clipboard||!navigator.clipboard.readText){
+throw new Error("Presse-papiers indisponible.");
+}
 const copiedText=await navigator.clipboard.readText();
 if(!copiedText.trim())throw new Error("Ton presse-papiers est vide.");
+
 input.value=copiedText.trim();
 input.focus();
 resultBox.classList.add("show");
 platformBadge.textContent="Lien collé";
 resultName.textContent="Lien ajouté avec succès";
 resultMessage.textContent="Tu peux maintenant appuyer sur Analyser le lien.";
+
 } catch(_) {
 resultBox.classList.add("show");
 platformBadge.textContent="Information";
@@ -682,15 +820,28 @@ resultMessage.textContent="Copie d'abord le lien vidéo puis colle-le manuelleme
 
 form.addEventListener("submit",async function(event){
 event.preventDefault();
+
 const url=input.value.trim();
 if(!url)return;
+
 nettoyerAnciensResultats();
+
 document.getElementById("remoteOptions").classList.remove("show");
+document.getElementById("remoteVideoFormat").innerHTML="<option value=''>Chargement…</option>";
+document.getElementById("remoteAudioTrack").innerHTML="<option value=''>Chargement…</option>";
+document.getElementById("remoteSubtitleTrack").innerHTML="<option value=''>Chargement…</option>";
+
+document.getElementById("remoteVideoButton").disabled=true;
+document.getElementById("remoteAudioButton").disabled=true;
+document.getElementById("remoteSubtitleButton").disabled=true;
+
 document.getElementById("remoteStatus").textContent="Analyse des options disponibles…";
+
 resultBox.classList.add("show");
 platformBadge.textContent="MultiDownloader";
 resultName.textContent="Analyse en cours…";
 resultMessage.textContent="Le serveur vérifie le lien. Patiente un instant.";
+
 analyzeButton.disabled=true;
 analyzeButton.textContent="Analyse…";
 
@@ -698,64 +849,153 @@ try {
 const response=await fetch("/api/info",{
 method:"POST",
 headers:{"Content-Type":"application/json"},
+credentials:"same-origin",
 body:JSON.stringify({url:url})
 });
+
 let data;
-try{data=await response.json();}catch(_){throw new Error("Le serveur a renvoyé une réponse illisible.");}
-if(!response.ok||!data||data.ok!==true)throw new Error((data&&data.error)||"Analyse impossible pour ce lien.");
+try {
+data=await response.json();
+} catch(_) {
+throw new Error("Le serveur a renvoyé une réponse illisible.");
+}
+
+if(!response.ok||!data||data.ok!==true){
+throw new Error((data&&data.error)||"Analyse impossible pour ce lien.");
+}
+
 platformBadge.textContent=data.platform||"Lien reconnu";
 
 if(data.platform==="Lien direct MP4"&&data.downloadAvailable===true){
 resultName.textContent="Vidéo MP4 vérifiée";
 resultMessage.textContent="Le fichier vidéo est accessible.";
-ajouterBoutonTelechargement("/api/download-direct?url="+encodeURIComponent(url),data.platform,"directDownload");
+
+ajouterBoutonTelechargement(
+"/api/download-direct?url="+encodeURIComponent(url),
+data.platform,
+"directDownload"
+);
+
 } else if(data.platform==="YouTube"&&data.video){
 resultName.textContent=data.video.title||"Vidéo YouTube";
 resultMessage.textContent="Chaîne : "+(data.video.channel||"Non disponible")+". Les possibilités dépendent des formats accessibles.";
+
 if(data.video.thumbnail){
-const preview=document.createElement("div");preview.id="youtubePreview";preview.style.marginTop="12px";
-const image=document.createElement("img");image.src=data.video.thumbnail;image.alt="Miniature de la vidéo";image.loading="lazy";image.style.width="100%";image.style.maxWidth="320px";image.style.borderRadius="10px";
-preview.appendChild(image);resultBox.appendChild(preview);
+const preview=document.createElement("div");
+preview.id="youtubePreview";
+preview.style.marginTop="12px";
+
+const image=document.createElement("img");
+image.src=data.video.thumbnail;
+image.alt="Miniature de la vidéo";
+image.loading="lazy";
+image.style.width="100%";
+image.style.maxWidth="320px";
+image.style.borderRadius="10px";
+
+preview.appendChild(image);
+resultBox.appendChild(preview);
 }
+
 } else if(data.platform==="TikTok"&&data.video){
 const video=data.video;
+
 resultName.textContent=video.title||"Vidéo TikTok";
 resultMessage.textContent="Créateur : "+(video.authorName||"Créateur TikTok")+". Aperçu de la publication.";
-const preview=document.createElement("div");preview.id="tiktokPreview";preview.style.marginTop="14px";
+
+const preview=document.createElement("div");
+preview.id="tiktokPreview";
+preview.style.marginTop="14px";
+
 if(video.thumbnail){
-const image=document.createElement("img");image.src=video.thumbnail;image.alt="Miniature TikTok";image.loading="lazy";image.style.width="100%";image.style.maxWidth="320px";image.style.borderRadius="12px";preview.appendChild(image);
+const image=document.createElement("img");
+image.src=video.thumbnail;
+image.alt="Miniature TikTok";
+image.loading="lazy";
+image.style.width="100%";
+image.style.maxWidth="320px";
+image.style.borderRadius="12px";
+preview.appendChild(image);
 }
-const originalLink=document.createElement("a");originalLink.href=url;originalLink.target="_blank";originalLink.rel="noopener noreferrer";originalLink.className="original-link";originalLink.textContent="Ouvrir la vidéo sur TikTok ↗";
-preview.appendChild(originalLink);resultBox.appendChild(preview);
+
+const originalLink=document.createElement("a");
+originalLink.href=url;
+originalLink.target="_blank";
+originalLink.rel="noopener noreferrer";
+originalLink.className="original-link";
+originalLink.textContent="Ouvrir la vidéo sur TikTok ↗";
+
+preview.appendChild(originalLink);
+resultBox.appendChild(preview);
+
 } else if((data.platform==="Facebook"||data.platform==="Instagram")&&data.video){
 const video=data.video;
+
 resultName.textContent=video.title||"Vidéo "+data.platform;
 resultMessage.textContent=video.authorName?"Créateur : "+video.authorName:"Aperçu de la publication :";
-const preview=document.createElement("div");preview.id="metaPreview";preview.style.marginTop="14px";
+
+const preview=document.createElement("div");
+preview.id="metaPreview";
+preview.style.marginTop="14px";
+
 if(video.thumbnail){
-const image=document.createElement("img");image.src=video.thumbnail;image.alt="Miniature "+data.platform;image.loading="lazy";image.style.width="100%";image.style.maxWidth="320px";image.style.maxHeight="380px";image.style.objectFit="cover";image.style.borderRadius="12px";preview.appendChild(image);
+const image=document.createElement("img");
+image.src=video.thumbnail;
+image.alt="Miniature "+data.platform;
+image.loading="lazy";
+image.style.width="100%";
+image.style.maxWidth="320px";
+image.style.maxHeight="380px";
+image.style.objectFit="cover";
+image.style.borderRadius="12px";
+preview.appendChild(image);
 }
-const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.className="original-link";link.textContent="Ouvrir sur "+data.platform+" ↗";
-preview.appendChild(link);resultBox.appendChild(preview);
+
+const link=document.createElement("a");
+link.href=url;
+link.target="_blank";
+link.rel="noopener noreferrer";
+link.className="original-link";
+link.textContent="Ouvrir sur "+data.platform+" ↗";
+
+preview.appendChild(link);
+resultBox.appendChild(preview);
+
 } else {
 resultName.textContent=data.message||"Le lien a été analysé.";
 resultMessage.textContent="Le lien a été analysé. Vérifie les possibilités de téléchargement.";
 }
 
+/* Ancien téléchargement social conservé en solution de secours */
+
 const socialPlatforms=["YouTube","TikTok","Instagram","Facebook"];
-if(socialPlatforms.includes(data.platform)&&data.downloadAvailable===true&&typeof data.downloadUrl==="string"&&data.downloadUrl.startsWith("/api/download-social?")){
+
+if(
+socialPlatforms.includes(data.platform)&&
+data.downloadAvailable===true&&
+typeof data.downloadUrl==="string"&&
+data.downloadUrl.startsWith("/api/download-social?")
+){
 ajouterBoutonTelechargement(data.downloadUrl,data.platform,"socialDownload");
 }
 
-if(data.remoteOptions){
+/* Chargement des options distantes avec les vrais champs du serveur */
+
+if(socialPlatforms.includes(data.platform)){
+await analyserOptionsDistantes(url);
+} else if(data.remoteOptions){
 remplirOptionsDistant(data.remoteOptions);
-}else if(Array.isArray(data.formats)||Array.isArray(data.audioTracks)||Array.isArray(data.subtitleTracks)){
-remplirOptionsDistant(data);
 }
 
 if(data.downloadGuide){
-const guide=document.createElement("p");guide.id="guideMessage";guide.className="result-message";guide.style.marginTop="14px";guide.textContent=data.downloadGuide;resultBox.appendChild(guide);
+const guide=document.createElement("p");
+guide.id="guideMessage";
+guide.className="result-message";
+guide.style.marginTop="14px";
+guide.textContent=data.downloadGuide;
+resultBox.appendChild(guide);
 }
+
 } catch(error) {
 platformBadge.textContent="Erreur";
 resultName.textContent="L’analyse n’a pas abouti";
@@ -766,11 +1006,22 @@ analyzeButton.textContent="Analyser le lien";
 }
 });
 
-document.getElementById("remoteVideoButton").addEventListener("click",function(){telechargerOptionDistant("video",this);});
-document.getElementById("remoteAudioButton").addEventListener("click",function(){telechargerOptionDistant("audio",this);});
-document.getElementById("remoteSubtitleButton").addEventListener("click",function(){telechargerOptionDistant("subtitle",this);});
+/* Boutons de téléchargement distant */
 
-// Conversion vidéo et audio
+document.getElementById("remoteVideoButton").addEventListener("click",function(){
+telechargerOptionDistant("video",this);
+});
+
+document.getElementById("remoteAudioButton").addEventListener("click",function(){
+telechargerOptionDistant("audio",this);
+});
+
+document.getElementById("remoteSubtitleButton").addEventListener("click",function(){
+telechargerOptionDistant("subtitle",this);
+});
+
+/* Conversion vidéo et audio */
+
 const convertForm=document.getElementById("convertForm");
 const videoFile=document.getElementById("videoFile");
 const convertFormat=document.getElementById("convertFormat");
@@ -779,28 +1030,57 @@ const convertStatus=document.getElementById("convertStatus");
 
 convertForm.addEventListener("submit",async function(event){
 event.preventDefault();
+
 const file=videoFile.files&&videoFile.files[0];
-if(!file){convertStatus.textContent="Choisis d’abord une vidéo.";return;}
-if(file.size>500*1024*1024){convertStatus.textContent="Ce fichier dépasse la limite de 500 Mo.";return;}
+
+if(!file){
+convertStatus.textContent="Choisis d’abord une vidéo.";
+return;
+}
+
+if(file.size>500*1024*1024){
+convertStatus.textContent="Ce fichier dépasse la limite de 500 Mo.";
+return;
+}
+
 const format=convertFormat.value;
-const formData=new FormData();formData.append("video",file);
-convertButton.disabled=true;convertButton.textContent="Conversion…";
+const formData=new FormData();
+formData.append("video",file);
+
+convertButton.disabled=true;
+convertButton.textContent="Conversion…";
 convertStatus.textContent="Conversion en cours. Garde cette page ouverte…";
+
 try {
-const response=await fetch("/api/convert/"+encodeURIComponent(format),{method:"POST",body:formData});
-if(!response.ok)throw new Error(await lireErreur(response,"La conversion a échoué."));
+const response=await fetch("/api/convert/"+encodeURIComponent(format),{
+method:"POST",
+body:formData
+});
+
+if(!response.ok){
+throw new Error(await lireErreur(response,"La conversion a échoué."));
+}
+
 const blob=await response.blob();
-const originalName=file.name.replace(/\.[^/.]+$/,"").replace(/[^\w\-]+/g,"_")||"multidownloader";
+
+const originalName=file.name
+.replace(/\.[^/.]+$/,"")
+.replace(/[^\w\-]+/g,"_")||"multidownloader";
+
 telechargerBlob(blob,originalName+"."+format);
+
 convertStatus.textContent="Conversion terminée ! Ton fichier "+format.toUpperCase()+" a été transmis au navigateur.";
+
 } catch(error) {
 convertStatus.textContent=error.message||"Erreur pendant la conversion.";
 } finally {
-convertButton.disabled=false;convertButton.textContent="Convertir";
+convertButton.disabled=false;
+convertButton.textContent="Convertir";
 }
 });
 
-// Compression vidéo
+/* Compression vidéo */
+
 const compressFile=document.getElementById("compressFile");
 const compressLevel=document.getElementById("compressLevel");
 const compressButton=document.getElementById("compressButton");
@@ -808,26 +1088,51 @@ const compressStatus=document.getElementById("compressStatus");
 
 compressButton.addEventListener("click",async function(){
 const file=compressFile.files&&compressFile.files[0];
-if(!file){compressStatus.textContent="Choisis d’abord une vidéo.";return;}
-if(file.size>500*1024*1024){compressStatus.textContent="Ce fichier dépasse la limite de 500 Mo.";return;}
+
+if(!file){
+compressStatus.textContent="Choisis d’abord une vidéo.";
+return;
+}
+
+if(file.size>500*1024*1024){
+compressStatus.textContent="Ce fichier dépasse la limite de 500 Mo.";
+return;
+}
+
 const level=compressLevel.value;
-const formData=new FormData();formData.append("video",file);
-compressButton.disabled=true;compressButton.textContent="Compression…";
+const formData=new FormData();
+formData.append("video",file);
+
+compressButton.disabled=true;
+compressButton.textContent="Compression…";
 compressStatus.textContent="Compression en cours. Garde cette page ouverte…";
+
 try {
-const response=await fetch("/api/compress/"+encodeURIComponent(level),{method:"POST",body:formData});
-if(!response.ok)throw new Error(await lireErreur(response,"La compression a échoué."));
+const response=await fetch("/api/compress/"+encodeURIComponent(level),{
+method:"POST",
+body:formData
+});
+
+if(!response.ok){
+throw new Error(await lireErreur(response,"La compression a échoué."));
+}
+
 const blob=await response.blob();
+
 telechargerBlob(blob,"multidownloader-"+level+".mp4");
+
 compressStatus.textContent="Compression terminée ! Ton fichier "+level+" est prêt.";
+
 } catch(error) {
 compressStatus.textContent=error.message||"Erreur pendant la compression.";
 } finally {
-compressButton.disabled=false;compressButton.textContent="Compresser ma vidéo";
+compressButton.disabled=false;
+compressButton.textContent="Compresser ma vidéo";
 }
 });
 
-// Analyse des pistes audio et sous-titres des fichiers importés
+/* Analyse des pistes audio et sous-titres des fichiers importés */
+
 const trackFile=document.getElementById("trackFile");
 const inspectTracksButton=document.getElementById("inspectTracksButton");
 const trackStatus=document.getElementById("trackStatus");
@@ -853,108 +1158,218 @@ select.disabled=true;
 
 function remplirSelect(select,tracks,type) {
 select.innerHTML="";
+
 if(!Array.isArray(tracks)||tracks.length===0){
 viderSelect(select,"Aucune piste détectée");
 return;
 }
+
 tracks.forEach(function(track,index){
 const option=document.createElement("option");
 option.value=String(track.index!==undefined?track.index:index);
+
 let description=type+" "+(index+1);
+
 if(track.language)description+=" — "+track.language;
 if(track.codec)description+=" — "+track.codec;
 if(track.title)description+=" — "+track.title;
 if(track.channels)description+=" — "+track.channels+" canaux";
+
 option.textContent=description;
 select.appendChild(option);
 });
+
 select.disabled=false;
 }
 
 inspectTracksButton.addEventListener("click",async function(){
 const file=trackFile.files&&trackFile.files[0];
-if(!file){trackStatus.textContent="Choisis d’abord une vidéo.";return;}
-if(file.size>500*1024*1024){trackStatus.textContent="Ce fichier dépasse la limite de 500 Mo.";return;}
+
+if(!file){
+trackStatus.textContent="Choisis d’abord une vidéo.";
+return;
+}
+
+if(file.size>500*1024*1024){
+trackStatus.textContent="Ce fichier dépasse la limite de 500 Mo.";
+return;
+}
+
 fichierAnalyse=file;
-pistesAudio=[];pistesSousTitres=[];
+pistesAudio=[];
+pistesSousTitres=[];
+
 viderSelect(audioTrackSelect,"Analyse en cours…");
 viderSelect(subtitleTrackSelect,"Analyse en cours…");
-extractAudioButton.disabled=true;extractSubtitleButton.disabled=true;
-inspectTracksButton.disabled=true;inspectTracksButton.textContent="Analyse…";
+
+extractAudioButton.disabled=true;
+extractSubtitleButton.disabled=true;
+
+inspectTracksButton.disabled=true;
+inspectTracksButton.textContent="Analyse…";
 trackStatus.textContent="Recherche des pistes audio et des sous-titres…";
+
 try {
-const formData=new FormData();formData.append("video",file);
-const response=await fetch("/api/media/tracks",{method:"POST",body:formData});
-if(!response.ok)throw new Error(await lireErreur(response,"Impossible d'analyser les pistes du fichier."));
+const formData=new FormData();
+formData.append("video",file);
+
+const response=await fetch("/api/media/tracks",{
+method:"POST",
+body:formData
+});
+
+if(!response.ok){
+throw new Error(await lireErreur(response,"Impossible d'analyser les pistes du fichier."));
+}
+
 const data=await response.json();
+
 pistesAudio=Array.isArray(data.audioTracks)?data.audioTracks:[];
 pistesSousTitres=Array.isArray(data.subtitleTracks)?data.subtitleTracks:[];
+
 remplirSelect(audioTrackSelect,pistesAudio,"Audio");
 remplirSelect(subtitleTrackSelect,pistesSousTitres,"Sous-titres");
+
 extractAudioButton.disabled=pistesAudio.length===0;
 extractSubtitleButton.disabled=pistesSousTitres.length===0;
+
 trackStatus.textContent="Analyse terminée : "+pistesAudio.length+" piste(s) audio et "+pistesSousTitres.length+" piste(s) de sous-titres détectée(s).";
-if(pistesAudio.length===0&&pistesSousTitres.length===0)trackStatus.textContent="Aucune piste audio ou de sous-titres exploitable n'a été détectée.";
+
+if(pistesAudio.length===0&&pistesSousTitres.length===0){
+trackStatus.textContent="Aucune piste audio ou de sous-titres exploitable n'a été détectée.";
+}
+
 } catch(error) {
 viderSelect(audioTrackSelect,"Analyse impossible");
 viderSelect(subtitleTrackSelect,"Analyse impossible");
 trackStatus.textContent=error.message||"Erreur pendant l'analyse des pistes.";
 } finally {
-inspectTracksButton.disabled=false;inspectTracksButton.textContent="Analyser les pistes du fichier";
+inspectTracksButton.disabled=false;
+inspectTracksButton.textContent="Analyser les pistes du fichier";
 }
 });
 
+/* Extraction d'une piste audio importée */
+
 extractAudioButton.addEventListener("click",async function(){
-if(!fichierAnalyse){trackStatus.textContent="Analyse d'abord une vidéo.";return;}
-if(!audioTrackSelect.value){trackStatus.textContent="Choisis une piste audio.";return;}
-const index=audioTrackSelect.value;const format=audioTrackFormat.value;
-const formData=new FormData();formData.append("video",fichierAnalyse);
-extractAudioButton.disabled=true;extractAudioButton.textContent="Extraction…";
+if(!fichierAnalyse){
+trackStatus.textContent="Analyse d'abord une vidéo.";
+return;
+}
+
+if(!audioTrackSelect.value){
+trackStatus.textContent="Choisis une piste audio.";
+return;
+}
+
+const index=audioTrackSelect.value;
+const format=audioTrackFormat.value;
+
+const formData=new FormData();
+formData.append("video",fichierAnalyse);
+
+extractAudioButton.disabled=true;
+extractAudioButton.textContent="Extraction…";
 trackStatus.textContent="Extraction de la piste audio en cours…";
+
 try {
-const response=await fetch("/api/media/audio/"+encodeURIComponent(index)+"/"+encodeURIComponent(format),{method:"POST",body:formData});
-if(!response.ok)throw new Error(await lireErreur(response,"L'extraction audio a échoué."));
+const response=await fetch(
+"/api/media/audio/"+encodeURIComponent(index)+"/"+encodeURIComponent(format),
+{
+method:"POST",
+body:formData
+}
+);
+
+if(!response.ok){
+throw new Error(await lireErreur(response,"L'extraction audio a échoué."));
+}
+
 const blob=await response.blob();
-const baseName=fichierAnalyse.name.replace(/\.[^/.]+$/,"").replace(/[^\w\-]+/g,"_")||"multidownloader";
+
+const baseName=fichierAnalyse.name
+.replace(/\.[^/.]+$/,"")
+.replace(/[^\w\-]+/g,"_")||"multidownloader";
+
 telechargerBlob(blob,baseName+"-audio-"+index+"."+format);
+
 trackStatus.textContent="Piste audio exportée avec succès au format "+format.toUpperCase()+".";
+
 } catch(error) {
 trackStatus.textContent=error.message||"Erreur pendant l'extraction audio.";
 } finally {
-extractAudioButton.disabled=false;extractAudioButton.textContent="Exporter cette piste audio";
+extractAudioButton.disabled=false;
+extractAudioButton.textContent="Exporter cette piste audio";
 }
 });
 
+/* Extraction des sous-titres d'un fichier importé */
+
 extractSubtitleButton.addEventListener("click",async function(){
-if(!fichierAnalyse){trackStatus.textContent="Analyse d'abord une vidéo.";return;}
-if(!subtitleTrackSelect.value){trackStatus.textContent="Choisis une piste de sous-titres.";return;}
-const index=subtitleTrackSelect.value;const format=subtitleTrackFormat.value;
-const formData=new FormData();formData.append("video",fichierAnalyse);
-extractSubtitleButton.disabled=true;extractSubtitleButton.textContent="Export…";
+if(!fichierAnalyse){
+trackStatus.textContent="Analyse d'abord une vidéo.";
+return;
+}
+
+if(!subtitleTrackSelect.value){
+trackStatus.textContent="Choisis une piste de sous-titres.";
+return;
+}
+
+const index=subtitleTrackSelect.value;
+const format=subtitleTrackFormat.value;
+
+const formData=new FormData();
+formData.append("video",fichierAnalyse);
+
+extractSubtitleButton.disabled=true;
+extractSubtitleButton.textContent="Export…";
 trackStatus.textContent="Exportation des sous-titres en cours…";
+
 try {
-const response=await fetch("/api/media/subtitles/"+encodeURIComponent(index)+"/"+encodeURIComponent(format),{method:"POST",body:formData});
-if(!response.ok)throw new Error(await lireErreur(response,"L'exportation des sous-titres a échoué."));
+const response=await fetch(
+"/api/media/subtitles/"+encodeURIComponent(index)+"/"+encodeURIComponent(format),
+{
+method:"POST",
+body:formData
+}
+);
+
+if(!response.ok){
+throw new Error(await lireErreur(response,"L'exportation des sous-titres a échoué."));
+}
+
 const blob=await response.blob();
-const baseName=fichierAnalyse.name.replace(/\.[^/.]+$/,"").replace(/[^\w\-]+/g,"_")||"multidownloader";
+
+const baseName=fichierAnalyse.name
+.replace(/\.[^/.]+$/,"")
+.replace(/[^\w\-]+/g,"_")||"multidownloader";
+
 telechargerBlob(blob,baseName+"-subtitles-"+index+"."+format);
+
 trackStatus.textContent="Sous-titres exportés avec succès au format "+format.toUpperCase()+".";
+
 } catch(error) {
 trackStatus.textContent=error.message||"Erreur pendant l'exportation des sous-titres.";
 } finally {
-extractSubtitleButton.disabled=false;extractSubtitleButton.textContent="Exporter les sous-titres";
+extractSubtitleButton.disabled=false;
+extractSubtitleButton.textContent="Exporter les sous-titres";
 }
 });
 
-// Menu mobile
+/* Menu mobile */
+
 const menuButton=document.getElementById("menuBtn");
 const mobilePanel=document.getElementById("mobilePanel");
+
 if(menuButton&&mobilePanel){
 menuButton.addEventListener("click",function(){
 const isOpen=mobilePanel.classList.toggle("open");
+
 menuButton.setAttribute("aria-expanded",String(isOpen));
 menuButton.setAttribute("aria-label",isOpen?"Fermer le menu":"Ouvrir le menu");
 });
+
 mobilePanel.querySelectorAll("a").forEach(function(link){
 link.addEventListener("click",function(){
 mobilePanel.classList.remove("open");
@@ -965,34 +1380,45 @@ menuButton.setAttribute("aria-label","Ouvrir le menu");
 }
 }
 
+/* Initialisation */
+
 if(document.readyState==="loading"){
 document.addEventListener("DOMContentLoaded",initialiserMultiDownloader,{once:true});
 }else{
 initialiserMultiDownloader();
 }
 
-// Installation PWA
+/* Installation PWA */
+
 let deferredInstallPrompt=null;
 const installButton=document.getElementById("installButton");
+
 if("serviceWorker" in navigator){
 window.addEventListener("load",function(){
-navigator.serviceWorker.register("/service-worker.js").catch(function(error){console.error("Service Worker :",error);});
+navigator.serviceWorker.register("/service-worker.js").catch(function(error){
+console.error("Service Worker :",error);
+});
 });
 }
+
 window.addEventListener("beforeinstallprompt",function(event){
-event.preventDefault();deferredInstallPrompt=event;
+event.preventDefault();
+deferredInstallPrompt=event;
 });
+
 if(installButton){
 installButton.addEventListener("click",async function(){
 if(!deferredInstallPrompt){
 alert("Pour installer MultiDownloader sur iPhone : ouvre cette page dans Safari, appuie sur Partager, puis sur Ajouter à l’écran d’accueil. Sur Android, consulte le menu de ton navigateur.");
 return;
 }
+
 deferredInstallPrompt.prompt();
 await deferredInstallPrompt.userChoice;
 deferredInstallPrompt=null;
 });
 }
+
 window.addEventListener("appinstalled",function(){
 if(installButton)installButton.hidden=true;
 });
