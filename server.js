@@ -732,7 +732,9 @@ async function getYouTubeInfo(videoId) {
   apiUrl.searchParams.set("key", apiKey);
 
   try {
-    const response = await fetch(apiUrl);
+    const response = await fetch(apiUrl, {
+  signal: AbortSignal.timeout(12000)
+}); 
 
     if (!response.ok) {
       return {
