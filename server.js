@@ -96,6 +96,7 @@ app.use(cors());
 app.use(express.json({ limit: "1mb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
+
 // Vérification des adresses IP publiques
 
 function isPublicIPv4(ip) {
@@ -116,8 +117,8 @@ function isPublicIPv4(ip) {
     (a === 192 && b === 88 && c === 99) ||
     (a === 192 && b === 168) ||
     (a === 198 && (b === 18 || b === 19)) ||
-    (a === 198 && b === 51 && c === 100) ||
-    (a === 203 && b === 0 && c === 113)
+    (a === 198 && b === 51) ||
+    (a === 203 && b === 0) 
   ) {
     return false;
   }
