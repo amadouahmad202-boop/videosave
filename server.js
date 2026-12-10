@@ -199,11 +199,23 @@ async function validateDirectUrl(value) {
 }
 
 
-
 // Connexion HTTP sécurisée sur l'adresse IP vérifiée
 function requestPinned(parsed, address, options = {}) {
   return new Promise((resolve, reject) => {
     const transport = parsed.protocol === "https:" ? https : http;
+
+    const timeout = options.timeout || 12000;
+    const maxDuration = options.maxDuration || 120000;
+
+    let settled = false;
+    let responseReceived = false;
+
+    const finishError = error => {
+      if (settled) return;
+      settled = true;
+      req.destroy();
+      reject(error);
+    };
 
     const req = transport.request(parsed, {
       method: options.method || "GET",
@@ -217,13 +229,39 @@ function requestPinned(parsed, address, options = {}) {
 
         callback(null, address, 4);
       }
-    }, resolve);
+    }, response => {
+      if (settled) {
+        response.destroy();
+        return;
+      }
 
-    req.setTimeout(options.timeout || 12000, () => {
-      req.destroy(new Error("Délai de connexion dépassé."));
+      responseReceived = true;
+      settled = true;
+      clearTimeout(totalTimer);
+      resolve(response);
     });
 
-    req.on("error", reject);
+    const totalTimer = setTimeout(() => {
+      finishError(
+        new Error("Durée maximale de connexion dépassée.")
+      );
+    }, maxDuration);
+
+    req.setTimeout(timeout, () => {
+      finishError(
+        new Error("Connexion trop lente ou inactive.")
+      );
+    });
+
+    req.on("error", error => {
+      clearTimeout(totalTimer);
+
+      if (!settled) {
+        settled = true;
+        reject(error);
+      }
+    });
+
     req.end();
   });
 }
