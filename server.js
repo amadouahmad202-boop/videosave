@@ -91,6 +91,37 @@ app.use(
 
 app.use(cors());
 app.use(express.json({ limit: "1mb" }));
+// ======================================================
+// FICHIERS SEO : ROBOTS.TXT ET SITEMAP.XML
+// ======================================================
+
+app.get("/robots.txt", (req, res) => {
+  res
+    .status(200)
+    .type("text/plain")
+    .send(
+      "User-agent: *\n" +
+      "Allow: /\n\n" +
+      "Sitemap: https://multidownloader.app/sitemap.xml\n"
+    );
+});
+
+app.get("/sitemap.xml", (req, res) => {
+  const sitemap = [
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    "  <url>",
+    "    <loc>https://multidownloader.app/</loc>",
+    "  </url>",
+    "</urlset>"
+  ].join("\n");
+
+  res
+    .status(200)
+    .type("application/xml")
+    .send(sitemap);
+});
+
+// FICHIERS STATIQUES DU SITE
 app.use(express.static(path.join(__dirname, "public")));
 
 // ======================================================
