@@ -1,6 +1,7 @@
+
 {
-  "name": "VideoSave",
-  "short_name": "VideoSave",
+  "name": "Multi Down",
+  "short_name": "Multi Down",
   "description": "Télécharger et convertir vos fichiers vidéo et audio.",
   "start_url": "/",
   "scope": "/",
@@ -19,4 +20,4 @@
       "type": "image/png"
     }
   ]
-} 
+}
