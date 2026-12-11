@@ -2251,6 +2251,7 @@ app.post("/api/convert/:format", (req, res) => {
 // COMPRESSION VIDÉO
 // ======================================================
 
+
 app.post("/api/compress/:level", (req, res) => {
   const profiles = {
     "1080p": { width: 1920, height: 1080, crf: "23" },
@@ -2288,49 +2289,91 @@ app.post("/api/compress/:level", (req, res) => {
       `${randomUUID()}-compressed.mp4`
     );
 
-    const scaleFilter =
-      `scale=w='min(${profile.width},iw)':` +
-      `h='min(${profile.height},ih)':` +
-      "force_original_aspect_ratio=decrease:" +
-      "force_divisible_by=2";
+    // Vérifier la durée réelle de la vidéo avant compression.
+    execFile(
+      "ffprobe",
+      [
+        "-v", "error",
+        "-show_entries", "format=duration",
+        "-of", "default=noprint_wrappers=1:nokey=1",
+        inputPath
+      ],
+      { timeout: 30000 },
+      (probeError, stdout) => {
+        if (probeError) {
+          removeFile(inputPath);
 
-    const args = [
-      "-y",
-      "-i", inputPath,
-      "-map", "0:v:0",
-      "-map", "0:a?",
-      "-vf", scaleFilter,
-      "-c:v", "libx264",
-      "-preset", "ultrafast",
-      "-crf", profile.crf,
-      "-threads", "1",
-      "-c:a", "aac",
-      "-b:a", "96k",
-      "-movflags", "+faststart",
-      "-t", "300",
-      outputPath
-    ];
+          return res.status(422).json({
+            ok: false,
+            error: "Impossible de vérifier la durée de cette vidéo. Essaie un autre fichier."
+          });
+        }
 
-    execFile("ffmpeg", args, { timeout: 180000 }, error => {
-      removeFile(inputPath);
+        const duration = Number(stdout.trim());
 
-      if (error) {
-        removeFile(outputPath);
+        if (!Number.isFinite(duration) || duration <= 0) {
+          removeFile(inputPath);
 
-        return res.status(422).json({
-          ok: false,
-          error: "La compression a échoué. Essaie une vidéo plus courte ou une résolution inférieure."
+          return res.status(422).json({
+            ok: false,
+            error: "La durée de cette vidéo n'a pas pu être déterminée."
+          });
+        }
+
+        if (duration > 300) {
+          removeFile(inputPath);
+
+          return res.status(422).json({
+            ok: false,
+            error: "Cette vidéo dépasse la durée maximale de 5 minutes. Choisis une vidéo plus courte."
+          });
+        }
+
+        const scaleFilter =
+          `scale=w='min(${profile.width},iw)':` +
+          `h='min(${profile.height},ih)':` +
+          "force_original_aspect_ratio=decrease:" +
+          "force_divisible_by=2";
+
+        const args = [
+          "-y",
+          "-i", inputPath,
+          "-map", "0:v:0",
+          "-map", "0:a?",
+          "-vf", scaleFilter,
+          "-c:v", "libx264",
+          "-preset", "ultrafast",
+          "-crf", profile.crf,
+          "-threads", "1",
+          "-c:a", "aac",
+          "-b:a", "96k",
+          "-movflags", "+faststart",
+          outputPath
+        ];
+
+        execFile("ffmpeg", args, { timeout: 180000 }, error => {
+          removeFile(inputPath);
+
+          if (error) {
+            removeFile(outputPath);
+
+            return res.status(422).json({
+              ok: false,
+              error: "La compression a échoué. Essaie une vidéo plus courte ou une résolution inférieure."
+            });
+          }
+
+          res.download(
+            outputPath,
+            "multidownloader-compressed.mp4",
+            () => removeFile(outputPath)
+          );
         });
       }
-
-      res.download(
-        outputPath,
-        "multidownloader-compressed.mp4",
-        () => removeFile(outputPath)
-      );
-    });
+    );
   });
 });
+
 
 // ======================================================
 // DÉTECTION DES PISTES AUDIO ET SOUS-TITRES D'UN FICHIER
