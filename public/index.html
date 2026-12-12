@@ -230,7 +230,6 @@ h1{font-size:clamp(38px,11vw,53px)}
 <a href="#faq">FAQ</a>
 </div>
 
-J'ai supprimé le bouton Installé maintenant je veux que la langue apparaissent bien à gauche de menu
 
 <div class="nav-actions">
 <select class="language-select" id="languageSelect" aria-label="Choisir la langue">
@@ -240,6 +239,18 @@ J'ai supprimé le bouton Installé maintenant je veux que la langue apparaissent
 <option value="es">Espagne🇪🇸</option>
 <option value="ar">Arabe🇸🇦</option>
 </select>
+  .nav-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.language-select {
+  order: -1;
+  margin-right: 10px;
+  cursor: pointer;
+}
 }
 <a href="#faq" class="btn btn-soft nav-link">FAQ</a>
 <a href="#telecharger" class="btn btn-primary nav-link" data-i18n="try">Essayer</a>
