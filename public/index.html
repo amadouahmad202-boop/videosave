@@ -55,6 +55,21 @@ f.parentNode.insertBefore(j,f);
 --shadow:0 20px 55px rgba(0,0,0,.07);
 --radius:22px
 }
+
+/* Bouton Sombre / Clair */
+.theme-toggle {
+  height: 42px;
+  padding: 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+  
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;color:var(--ink);background:var(--bg);font-family:"DM Sans",Arial,sans-serif;font-size:16px}
@@ -241,7 +256,10 @@ h1{font-size:clamp(38px,11vw,53px)}
 <a href="#faq" class="btn btn-soft nav-link">FAQ</a>
 <a href="#telecharger" class="btn btn-primary nav-link" data-i18n="try">Essayer</a>
 </div>
- 
+<button class="theme-toggle" id="themeToggle" type="button">
+  🌙 Sombre
+</button>
+  
 <button class="menu-btn" id="menuBtn" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
 <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
 </button>
@@ -1082,6 +1100,54 @@ deferredInstallPrompt=null;
 window.addEventListener("appinstalled",function(){
 if(installButton)installButton.hidden=true;
 });
+const themeToggle = document.getElementById("themeToggle");
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+
+    const isDark = document.body.classList.contains("dark-mode");
+
+    themeToggle.textContent = isDark ? "☀️ Clair" : "🌙 Sombre";
+
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+  });
+
+  // Restaurer le thème choisi
+  if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark-mode");
+    themeToggle.textContent = "☀️ Clair";
+  }
+}
+/* MODE SOMBRE */
+body.dark-mode {
+  background: #121212;
+  color: #ffffff;
+}
+
+body.dark-mode header,
+body.dark-mode .container,
+body.dark-mode .card,
+body.dark-mode .nav-actions {
+  background-color: #1e1e1e;
+  color: #ffffff;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  background: #292929;
+  color: #ffffff;
+  border-color: #444444;
+}
+
+body.dark-mode button {
+  color: #ffffff;
+}
+
+body.dark-mode a {
+  color: #90caf9;
+} 
 </script>
 </body>
 </html>
