@@ -5,8 +5,7 @@
   "description": "VideoSave - traitement et téléchargement de vidéos autorisées",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "postinstall": "python3 -m pip install --user --upgrade 'yt-dlp[default]'"
+    "start": "node server.js"
   },
   "dependencies": {
     "express": "^4.21.2",
@@ -15,4 +14,3 @@
     "multer": "^2.0.2"
   }
 }
- 
