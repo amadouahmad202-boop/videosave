@@ -1013,36 +1013,17 @@ L’analyse indiquera si le lien est reconnu.
 </select>
 </div>
 
-<div class="remote-group">
-<label for="remoteAudioTrack">Piste audio / langue</label>
-<select id="remoteAudioTrack" disabled>
-<option value="">Sélection automatique</option>
-</select>
-</div>
+<button
+  class="btn btn-primary remote-download"
+  id="remoteVideoButton"
+  type="button"
+  disabled>
+  Télécharger la vidéo
+</button>
 
-<div class="remote-group">
-<label for="remoteAudioFormat">Format audio</label>
-<select id="remoteAudioFormat">
-<option value="mp3">MP3</option>
-<option value="m4a">M4A</option>
-<option value="wav">WAV</option>
-</select>
-</div>
-
-<div class="remote-group">
-<label for="remoteSubtitleTrack">Sous-titres / langue</label>
-<select id="remoteSubtitleTrack" disabled>
-<option value="">Aucun sous-titre reçu</option>
-</select>
-</div>
-
-<div class="remote-group">
-<label for="remoteSubtitleFormat">Format des sous-titres</label>
-<select id="remoteSubtitleFormat">
-<option value="srt">SRT</option>
-<option value="vtt">VTT</option>
-</select>
-</div>
+<p class="status" id="remoteStatus" role="status" aria-live="polite">
+  Les qualités disponibles apparaîtront après l'analyse.
+</p>
 
 <div class="track-actions">
 <button class="btn btn-primary" id="remoteVideoButton" type="button" disabled>Télécharger la vidéo</button>
