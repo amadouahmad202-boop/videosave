@@ -1,40 +1,33 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="description" content="Multi Down propose des outils pratiques pour analyser certains liens vidéo, convertir tes fichiers en MP4, MP3, M4A et WAV et extraire les pistes audio et les sous-titres compatibles.">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Multi Down propose des outils simples pour analyser des liens vidéo compatibles et convertir tes fichiers vidéo en MP4 ou en audio MP3, M4A et WAV.">
 <title>Multi Down – Outils vidéo et audio</title>
-
 <link rel="icon" type="image/png" href="/icon.png">
-<link rel="shortcut icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
+<meta name="theme-color" content="#f7faf8">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Multi Down">
 <meta property="og:title" content="Multi Down – Outils vidéo et audio">
-<meta property="og:description" content="Analyse certains liens vidéo, convertis tes fichiers et extrais les pistes audio et les sous-titres compatibles avec Multi Down.">
+<meta property="og:description" content="Analyse des liens vidéo compatibles et convertis tes fichiers avec Multi Down.">
 <meta property="og:url" content="https://multidownloader.app/">
 <meta property="og:image" content="https://multidownloader.app/banniere.png">
-<meta property="og:image:secure_url" content="https://multidownloader.app/banniere.png">
-<meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="Multi Down – Outils vidéo et audio">
-
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Multi Down – Outils vidéo et audio">
-<meta name="twitter:description" content="Analyse certains liens vidéo, convertis tes fichiers et extrais les pistes audio et les sous-titres compatibles.">
+<meta name="twitter:description" content="Des outils pratiques pour analyser et convertir tes fichiers vidéo.">
 <meta name="twitter:image" content="https://multidownloader.app/banniere.png">
-<meta name="twitter:image:alt" content="Multi Down – Outils vidéo">
 
 <script>
 (function(w,d,s,l,i){
 w[l]=w[l]||[];
 w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
-var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),
+var f=d.getElementsByTagName(s)[0],j=d.createElement(s),
 dl=l!='dataLayer'?'&l='+l:'';
 j.async=true;
 j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
@@ -49,935 +42,237 @@ f.parentNode.insertBefore(j,f);
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
---bg:#f7faf8;
---surface:#fff;
---ink:#14251b;
---muted:#66756b;
---line:#e3ebe5;
---green:#0eaa59;
---green-dark:#078747;
---green-soft:#eaf8ef;
---yellow:#ffda55;
---shadow:0 22px 60px rgba(24,55,35,.09);
---radius:24px;
+:root{
+--bg:#f7faf8;--surface:#fff;--ink:#14251b;--muted:#66756b;
+--line:#e3ebe5;--green:#0eaa59;--green-dark:#078747;
+--green-soft:#eaf8ef;--yellow:#ffda55;
+--shadow:0 22px 60px rgba(24,55,35,.09);--radius:22px
 }
-
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;color:var(--ink);background:var(--bg);font-family:"DM Sans",Arial,sans-serif}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit}
-button{-webkit-tap-highlight-color:transparent}
-.container{width:min(1160px,calc(100% - 40px));margin-inline:auto}
-
-header{
-position:sticky;
-top:0;
-z-index:20;
-background:rgba(255,255,255,.92);
-backdrop-filter:blur(18px);
-border-bottom:1px solid rgba(226,235,228,.9)
-}
-
-.nav{
-width:min(1160px,calc(100% - 40px));
-margin:auto;
-min-height:76px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:22px
-}
-
-.brand{
-display:inline-flex;
-align-items:center;
-gap:10px;
-font-family:Manrope,sans-serif;
-font-size:21px;
-font-weight:800;
-letter-spacing:-.8px;
-white-space:nowrap
-}
-
-.brand-name{color:var(--ink)}
+button{cursor:pointer}
+.container{width:min(1160px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{width:min(1160px,calc(100% - 40px));min-height:74px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;font:800 21px Manrope,sans-serif;white-space:nowrap}
 .brand-name span{color:var(--green)}
-
-.logo{
-width:40px;
-height:40px;
-display:grid;
-place-items:center;
-border-radius:14px;
-color:white;
-background:linear-gradient(145deg,#25d878,#07964b);
-box-shadow:0 7px 18px rgba(14,170,89,.22)
-}
-
+.logo{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;color:white;background:linear-gradient(145deg,#25d878,#07964b)}
 .logo svg{width:21px;height:21px;fill:currentColor}
-.links,.nav-actions{display:flex;align-items:center;gap:25px}
-.links a{color:#526158;font-size:13px;font-weight:700}
+.links,.nav-actions{display:flex;align-items:center;gap:20px}
+.links a{color:#526158;font-size:12px;font-weight:700}
 .links a:hover,footer a:hover{color:var(--green-dark)}
-.nav-actions{gap:10px}
-
-.btn{
-min-height:45px;
-padding:12px 18px;
-border:0;
-border-radius:13px;
-display:inline-flex;
-align-items:center;
-justify-content:center;
-gap:8px;
-font-weight:800;
-font-size:13px;
-cursor:pointer;
-transition:transform .18s,box-shadow .18s,background .18s
-}
-
+.nav-actions{gap:8px}
+.btn{min-height:44px;padding:11px 17px;border:0;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:800;transition:.18s}
 .btn:hover{transform:translateY(-1px)}
-.btn:disabled{opacity:.6;cursor:wait;transform:none}
-
-.btn-primary{
-color:white;
-background:linear-gradient(135deg,#19c96a,#07964b);
-box-shadow:0 7px 18px rgba(8,160,79,.18)
-}
-
-.btn-primary:hover{box-shadow:0 10px 24px rgba(8,160,79,.25)}
-
-.btn-soft{
-color:#34453a;
-background:white;
-border:1px solid var(--line)
-}
-
-.btn-soft:hover{border-color:#9bd5ae;color:var(--green-dark)}
-
-.menu-btn{
-display:none;
-width:43px;
-height:43px;
-border:1px solid var(--line);
-border-radius:12px;
-background:white;
-color:var(--ink);
-align-items:center;
-justify-content:center
-}
-
-.mobile-panel{
-display:none;
-padding:8px 20px 17px;
-background:white;
-border-top:1px solid var(--line)
-}
-
+.btn:disabled{opacity:.55;cursor:wait;transform:none}
+.btn-primary{color:white;background:linear-gradient(135deg,#19c96a,#07964b);box-shadow:0 7px 18px rgba(8,160,79,.18)}
+.btn-soft{color:#34453a;background:white;border:1px solid var(--line)}
+.language-select{height:40px;padding:0 9px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font-size:12px;font-weight:700}
+.menu-btn{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:11px;background:white}
+.mobile-panel{display:none;padding:8px 20px 17px;background:white;border-top:1px solid var(--line)}
 .mobile-panel.open{display:grid}
-.mobile-panel a{padding:12px 0;border-bottom:1px solid var(--line);font-weight:700}
-
+.mobile-panel a{padding:11px 0;border-bottom:1px solid var(--line);font-weight:700}
 main{overflow:hidden}
-
-.hero{
-width:min(1160px,calc(100% - 40px));
-margin:auto;
-padding:58px 0 48px;
-display:grid;
-grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
-gap:48px;
-align-items:center
-}
-
-.hero-copy{max-width:490px}
-
-.eyebrow{
-display:inline-flex;
-align-items:center;
-gap:8px;
-padding:8px 12px;
-border-radius:999px;
-color:#187341;
-background:var(--green-soft);
-border:1px solid #d5efde;
-font-size:11px;
-font-weight:800;
-letter-spacing:.04em;
-margin-bottom:20px
-}
-
-.eyebrow-dot{
-width:7px;
-height:7px;
-border-radius:50%;
-background:var(--green)
-}
-
-h1,h2,h3,h4{
-font-family:Manrope,sans-serif;
-letter-spacing:-1.1px
-}
-
-h1{margin:0;font-size:clamp(42px,5.6vw,68px);line-height:1.03}
+.hero{width:min(1160px,calc(100% - 40px));margin:auto;padding:55px 0 45px;display:grid;grid-template-columns:1fr 1.08fr;gap:45px;align-items:center}
+.hero-copy{max-width:500px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:30px;color:#187341;background:var(--green-soft);border:1px solid #d5efde;font-size:11px;font-weight:800;margin-bottom:18px}
+.eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+h1,h2,h3,h4{font-family:Manrope,sans-serif;letter-spacing:-.7px}
+h1{margin:0;font-size:clamp(40px,5.5vw,66px);line-height:1.06}
 h1 span{color:var(--green)}
-
-.hero-description{
-max-width:490px;
-color:var(--muted);
-font-size:16px;
-line-height:1.8;
-margin:22px 0 25px
-}
-
-.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
-
-.proof{
-display:flex;
-flex-wrap:wrap;
-gap:15px;
-margin-top:24px;
-color:#5d6c62;
-font-size:11px;
-font-weight:700
-}
-
+.hero-description{color:var(--muted);font-size:15px;line-height:1.8;margin:20px 0 24px}
+.hero-actions,.proof{display:flex;flex-wrap:wrap;gap:10px}
+.proof{margin-top:22px;color:#5d6c62;font-size:11px;font-weight:700}
 .proof span{display:flex;align-items:center;gap:6px}
-
-.proof i{
-width:18px;
-height:18px;
-display:grid;
-place-items:center;
-border-radius:50%;
-background:var(--green-soft);
-color:var(--green-dark);
-font-style:normal
-}
-
-.app-card{
-min-width:0;
-padding:22px;
-background:var(--surface);
-border:1px solid var(--line);
-border-radius:26px;
-box-shadow:var(--shadow)
-}
-
-.app-top{
-display:flex;
-align-items:center;
-justify-content:space-between;
-margin-bottom:17px
-}
-
+.proof i{width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:var(--green-soft);color:var(--green-dark);font-style:normal}
+.app-card{min-width:0;padding:21px;background:white;border:1px solid var(--line);border-radius:25px;box-shadow:var(--shadow)}
+.app-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:8px}
 .app-top strong{font:800 15px Manrope,sans-serif}
-
-.service-status{
-display:inline-flex;
-align-items:center;
-gap:7px;
-padding:7px 10px;
-border-radius:999px;
-color:#16804a;
-background:var(--green-soft);
-font-size:10px;
-font-weight:800
-}
-
-.service-status i{
-width:7px;
-height:7px;
-border-radius:50%;
-background:#16b765
-}
-
-.tool-panel{
-padding:16px;
-background:#f8fbf9;
-border:1px solid var(--line);
-border-radius:19px
-}
-
-.tabs{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:7px;
-margin-bottom:14px
-}
-
-.tab{
-padding:10px 4px;
-border:1px solid var(--line);
-border-radius:10px;
-background:white;
-text-align:center;
-color:#526158;
-font-size:10px;
-font-weight:800
-}
-
-.input-wrap{
-display:grid;
-grid-template-columns:minmax(0,1fr) 47px;
-gap:9px
-}
-
-.input-wrap input{
-min-width:0;
-width:100%;
-height:49px;
-padding:0 14px;
-border:1px solid #d8e4db;
-border-radius:12px;
-outline:0;
-background:white;
-color:var(--ink);
-font-size:13px
-}
-
-.paste-btn{width:47px;height:49px;padding:0;font-size:18px}
-
-#analyzeButton{
-grid-column:1/-1;
-width:100%;
-min-height:47px;
-background:var(--yellow);
-color:#3d3100
-}
-
+.service-status{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:30px;color:#16804a;background:var(--green-soft);font-size:10px;font-weight:800}
+.service-status i{width:7px;height:7px;border-radius:50%;background:#16b765}
+.tool-panel{padding:15px;background:#f8fbf9;border:1px solid var(--line);border-radius:18px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:13px}
+.tab{padding:10px 4px;border:1px solid var(--line);border-radius:10px;background:white;text-align:center;color:#526158;font-size:10px;font-weight:800}
+.input-wrap{display:grid;grid-template-columns:minmax(0,1fr) 45px;gap:8px}
+.input-wrap input{width:100%;min-width:0;height:48px;padding:0 13px;border:1px solid #d8e4db;border-radius:11px;outline:0;background:white;color:var(--ink);font-size:13px}
+.paste-btn{width:45px;height:48px;padding:0;font-size:17px}
+#analyzeButton{grid-column:1/-1;width:100%;min-height:46px;background:var(--yellow);color:#3d3100}
 #analyzeButton:hover{background:#ffcf25}
-
-.result{
-display:none;
-margin-top:13px;
-padding:15px;
-border:1px solid #cfe8d6;
-border-radius:14px;
-background:#f2faf4;
-overflow-wrap:anywhere
-}
-
+.result{display:none;margin-top:13px;padding:14px;border:1px solid #cfe8d6;border-radius:13px;background:#f2faf4;overflow-wrap:anywhere}
 .result.show{display:block}
-
-.result-title{
-display:flex;
-align-items:flex-start;
-justify-content:space-between;
-gap:10px;
-margin-bottom:7px;
-font-weight:800;
-font-size:13px
-}
-
-.badge{
-flex:none;
-padding:5px 9px;
-border-radius:999px;
-background:#e3f5e8;
-color:#16804a;
-font-size:10px
-}
-
-.result-message{
-margin:0;
-color:var(--muted);
-font-size:12px;
-line-height:1.65
-}
-
-.original-link{
-display:inline-block;
-margin-top:12px;
-color:var(--green-dark);
-font-size:12px;
-font-weight:800;
-text-decoration:underline
-}
-
+.result-title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:7px;font-weight:800;font-size:13px}
+.badge{padding:5px 9px;border-radius:30px;background:#e3f5e8;color:#16804a;font-size:10px}
+.result-message{margin:0;color:var(--muted);font-size:12px;line-height:1.65}
 .result img{display:block;height:auto;max-width:100%}
-
-.tool-card{
-margin-top:13px;
-padding:17px;
-border:1px solid var(--line);
-border-radius:17px;
-background:white
-}
-
-.tool-heading{
-display:flex;
-align-items:center;
-gap:10px;
-margin-bottom:7px
-}
-
-.tool-icon{
-width:35px;
-height:35px;
-display:grid;
-place-items:center;
-flex:none;
-border-radius:11px;
-background:var(--green-soft);
-color:var(--green-dark);
-font-size:18px
-}
-
-.tool-heading h3{margin:0;font-size:16px}
-
-.tool-description{
-margin:0 0 13px;
-color:var(--muted);
-font-size:11px;
-line-height:1.6
-}
-
-.file-label{
-display:block;
-padding:12px;
-border:1px dashed #c8d9cd;
-border-radius:12px;
-background:#f8fbf9;
-color:#425248;
-font-size:12px;
-font-weight:700;
-cursor:pointer
-}
-
-.file-label input{
-display:block;
-width:100%;
-margin-top:8px;
-color:var(--muted);
-font-size:11px
-}
-
-.controls{
-display:grid;
-grid-template-columns:minmax(0,1fr) auto;
-gap:9px;
-margin-top:10px
-}
-
-.controls select,.track-select{
-width:100%;
-min-width:0;
-min-height:44px;
-padding:10px 12px;
-border:1px solid #d8e4db;
-border-radius:11px;
-background:white;
-color:var(--ink);
-font-size:12px
-}
-
-.status{
-min-height:18px;
-margin:10px 0 0;
-color:var(--muted);
-font-size:11px;
-line-height:1.55
-}
-
-.track-section{
-margin-top:13px;
-padding:17px;
-border:1px solid #d6eadc;
-border-radius:17px;
-background:#fff
-}
-
-.track-section .tool-heading{margin-bottom:7px}
-.track-group{margin-top:13px}
-
-.track-group label{
-display:block;
-margin-bottom:7px;
-font-size:11px;
-font-weight:800;
-color:#46564b
-}
-
-.track-group .btn{width:100%;margin-top:9px}
-
-.track-actions{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:9px;
-margin-top:10px
-}
-
-.track-actions .btn{width:100%}
-
-.track-select:disabled{
-background:#f4f6f4;
-color:#879188
-}
-
-.remote-options{
-display:none;
-margin-top:14px;
-padding:14px;
-border:1px solid #d6eadc;
-border-radius:15px;
-background:white
-}
-
+.original-link{display:inline-block;margin-top:12px;color:var(--green-dark);font-size:12px;font-weight:800;text-decoration:underline}
+.remote-options{display:none;margin-top:13px;padding:13px;border:1px solid #d6eadc;border-radius:14px;background:white}
 .remote-options.show{display:block}
-.remote-options h4{font-size:13px;margin:0 0 12px}
-.remote-group{margin-top:12px}
-
-.remote-group label{
-display:block;
-margin-bottom:7px;
-font-size:11px;
-font-weight:800;
-color:#46564b
-}
-
-.remote-group select{
-width:100%;
-min-height:43px;
-padding:10px;
-border:1px solid #d8e4db;
-border-radius:11px;
-background:white;
-font-size:12px
-}
-
-.remote-download{width:100%;margin-top:14px}
-
-.legal{
-margin-top:13px;
-padding:13px 15px;
-border-radius:13px;
-background:#f5f8f5;
-border:1px solid var(--line);
-color:#647168;
-font-size:10px;
-line-height:1.65
-}
-
-.legal strong{color:#267746}
-
-.platform-strip{
-width:min(1160px,calc(100% - 40px));
-margin:0 auto 25px;
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:11px
-}
-
-.platform{
-display:flex;
-align-items:center;
-gap:11px;
-padding:15px;
-border:1px solid var(--line);
-border-radius:14px;
-background:white;
-color:#34453a;
-font-size:12px;
-font-weight:800
-}
-
-.platform-symbol{
-width:30px;
-height:30px;
-display:grid;
-place-items:center;
-border-radius:9px;
-background:#f0f5f1;
-font-size:15px
-}
-
-.content{
-width:min(1160px,calc(100% - 40px));
-margin:auto;
-padding:65px 0
-}
-
-.section-head{max-width:700px;margin-bottom:27px}
-
-.section-kicker{
-margin-bottom:10px;
-color:var(--green-dark);
-font-size:10px;
-font-weight:900;
-letter-spacing:.14em;
-text-transform:uppercase
-}
-
-h2{
-margin:0;
-font-size:clamp(31px,4.5vw,48px);
-line-height:1.12
-}
-
-.section-head p{
-margin:13px 0 0;
-color:var(--muted);
-font-size:14px;
-line-height:1.8
-}
-
-.features{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:14px
-}
-
-.feature{
-padding:23px;
-border:1px solid var(--line);
-border-radius:19px;
-background:white
-}
-
-.feature-icon{
-width:42px;
-height:42px;
-display:grid;
-place-items:center;
-margin-bottom:15px;
-border-radius:13px;
-background:var(--green-soft);
-color:var(--green-dark);
-font-size:20px
-}
-
-.feature h3{margin:0 0 8px;font-size:17px}
-
-.feature p{
-margin:0;
-color:var(--muted);
-font-size:12px;
-line-height:1.75
-}
-
-.steps{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:24px;
-align-items:center
-}
-
-.step-list{display:grid;gap:11px}
-
-.step{
-display:flex;
-gap:13px;
-align-items:flex-start;
-padding:16px;
-border:1px solid var(--line);
-border-radius:15px;
-background:white
-}
-
-.step-number{
-width:32px;
-height:32px;
-display:grid;
-place-items:center;
-flex:none;
-border-radius:10px;
-background:var(--green);
-color:white;
-font-weight:900
-}
-
+.remote-options h4{font-size:14px;margin:0 0 10px}
+.remote-group label{display:block;margin-bottom:7px;font-size:11px;font-weight:800;color:#46564b}
+.remote-group select,.controls select{width:100%;min-height:43px;padding:10px;border:1px solid #d8e4db;border-radius:10px;background:white;font-size:12px}
+.remote-download{width:100%;margin-top:12px}
+.status{min-height:18px;margin:9px 0 0;color:var(--muted);font-size:11px;line-height:1.55}
+.tool-card{margin-top:13px;padding:16px;border:1px solid var(--line);border-radius:16px;background:white}
+.tool-heading{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.tool-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:var(--green-soft);color:var(--green-dark);font-size:18px}
+.tool-heading h3{margin:0;font-size:16px}
+.tool-description{margin:0 0 12px;color:var(--muted);font-size:11px;line-height:1.7}
+.file-label{display:block;padding:12px;border:1px dashed #c8d9cd;border-radius:11px;background:#f8fbf9;color:#425248;font-size:12px;font-weight:700;cursor:pointer}
+.file-label input{display:block;width:100%;margin-top:8px;color:var(--muted);font-size:11px}
+.controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-top:10px}
+.legal{margin-top:14px;padding:11px 13px;border-radius:12px;background:#f5f8f5;border:1px solid var(--line);color:#647168;font-size:10px;line-height:1.65}
+.platform-strip{width:min(1160px,calc(100% - 40px));margin:0 auto 25px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.platform{display:flex;align-items:center;gap:10px;padding:14px;border:1px solid var(--line);border-radius:13px;background:white;color:#34453a;font-size:12px;font-weight:800}
+.platform-symbol{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:#f0f5f1;font-size:15px}
+.content{width:min(1160px,calc(100% - 40px));margin:auto;padding:58px 0}
+.section-head{max-width:740px;margin-bottom:25px}
+.section-kicker{margin-bottom:10px;color:var(--green-dark);font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+h2{margin:0;font-size:clamp(30px,4.3vw,46px);line-height:1.15}
+.section-head p{margin:13px 0 0;color:var(--muted);font-size:14px;line-height:1.8}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.feature{padding:21px;border:1px solid var(--line);border-radius:17px;background:white}
+.feature-icon{width:40px;height:40px;display:grid;place-items:center;margin-bottom:13px;border-radius:12px;background:var(--green-soft);color:var(--green-dark);font-size:19px}
+.feature h3{margin:0 0 8px;font-size:16px}
+.feature p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:23px;align-items:center}
+.step-list{display:grid;gap:10px}
+.step{display:flex;gap:12px;padding:15px;border:1px solid var(--line);border-radius:14px;background:white}
+.step-number{width:31px;height:31px;display:grid;place-items:center;flex:none;border-radius:9px;background:var(--green);color:white;font-weight:900}
 .step strong{display:block;margin:1px 0 5px;font-size:13px}
-
-.step span{
-color:var(--muted);
-font-size:11px;
-line-height:1.65
-}
-
-.preview{
-display:grid;
-gap:12px;
-padding:23px;
-border:1px solid var(--line);
-border-radius:22px;
-background:#f0f7f2
-}
-
-.preview-card{
-padding:19px;
-border:1px solid var(--line);
-border-radius:15px;
-background:white
-}
-
-.preview-title{margin-bottom:13px;font:800 17px Manrope,sans-serif}
-
-.preview-line{
-height:8px;
-margin:9px 0;
-border-radius:20px;
-background:#e8efea
-}
-
+.step span{color:var(--muted);font-size:11px;line-height:1.7}
+.preview{display:grid;gap:11px;padding:20px;border:1px solid var(--line);border-radius:20px;background:#f0f7f2}
+.preview-card{padding:17px;border:1px solid var(--line);border-radius:14px;background:white}
+.preview-title{margin-bottom:12px;font:800 16px Manrope,sans-serif}
+.preview-line{height:8px;margin:9px 0;border-radius:20px;background:#e8efea}
 .preview-line.short{width:62%}
-
-.format-row{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:10px
-}
-
-.format{
-padding:13px;
-border:1px solid #d8ebde;
-border-radius:13px;
-background:white
-}
-
+.format-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.format{padding:12px;border:1px solid #d8ebde;border-radius:12px;background:white}
 .format strong{color:var(--green-dark);font-size:13px}
-
-.format span{
-display:block;
-margin-top:4px;
-color:var(--muted);
-font-size:10px
-}
-
-.faq{display:grid;gap:10px}
-
-details{
-padding:16px 18px;
-border:1px solid var(--line);
-border-radius:14px;
-background:white
-}
-
+.format span{display:block;margin-top:4px;color:var(--muted);font-size:10px}
+.faq{display:grid;gap:9px}
+details{padding:15px 17px;border:1px solid var(--line);border-radius:13px;background:white}
 summary{cursor:pointer;font:800 13px Manrope,sans-serif}
-
-details p{
-margin:11px 0 0;
-color:var(--muted);
-font-size:12px;
-line-height:1.75
-}
-
-details a{
-color:var(--green-dark);
-text-decoration:underline
-}
-
-.cta-band{
-width:min(1160px,calc(100% - 40px));
-margin:15px auto 65px
-}
-
-.cta-inner{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:25px;
-padding:34px;
-border:1px solid #d6eadc;
-border-radius:22px;
-background:linear-gradient(120deg,#eaf8ef,#f7fcf8)
-}
-
-.cta-inner h2{font-size:clamp(25px,3.5vw,36px)}
-
-.cta-inner p{
-max-width:650px;
-margin:10px 0 0;
-color:#5f6f64;
-font-size:13px;
-line-height:1.7
-}
-
-footer{
-padding:40px 20px 22px;
-border-top:1px solid var(--line);
-background:white
-}
-
-.footer-grid{
-width:min(1160px,100%);
-margin:auto;
-display:grid;
-grid-template-columns:1.5fr 1fr 1fr;
-gap:28px
-}
-
+details p{margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.8}
+details a{color:var(--green-dark);text-decoration:underline}
+.cta-band{width:min(1160px,calc(100% - 40px));margin:10px auto 60px}
+.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:30px;border:1px solid #d6eadc;border-radius:21px;background:linear-gradient(120deg,#eaf8ef,#f7fcf8)}
+.cta-inner h2{font-size:clamp(24px,3.3vw,35px)}
+.cta-inner p{max-width:650px;margin:10px 0 0;color:#5f6f64;font-size:13px;line-height:1.8}
+footer{padding:38px 20px 20px;border-top:1px solid var(--line);background:white}
+.footer-grid{width:min(1160px,100%);margin:auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:26px}
 footer h4{margin:0 0 10px;font-size:13px}
-
-footer p,footer a{
-color:#68766d;
-font-size:11px;
-line-height:1.8
-}
-
+footer p,footer a{color:#68766d;font-size:11px;line-height:1.8}
 .footer-links{display:grid;gap:4px}
-
-.copyright{
-width:min(1160px,100%);
-margin:25px auto 0;
-padding-top:17px;
-border-top:1px solid var(--line);
-color:#89958d;
-font-size:10px;
-line-height:1.7
-}
-
+.copyright{width:min(1160px,100%);margin:23px auto 0;padding-top:15px;border-top:1px solid var(--line);color:#89958d;font-size:10px;line-height:1.8}
 @media(max-width:900px){
-.links{display:none}
-.menu-btn{display:flex}
-.nav-actions .nav-link{display:none}
-.hero{grid-template-columns:1fr;gap:28px;padding-top:35px}
+.links{display:none}.menu-btn{display:block}.nav-actions .nav-link{display:none}
+.hero{grid-template-columns:1fr;gap:25px;padding-top:32px}
 .app-card{grid-row:1;max-width:760px;width:100%;margin:auto}
 .hero-copy{grid-row:2;max-width:760px}
-.features{grid-template-columns:1fr 1fr}
-.steps{grid-template-columns:1fr}
+.features{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}
 }
-
 @media(max-width:600px){
-.container,.nav,.hero,.platform-strip,.content,.cta-band{
-width:calc(100% - 30px)
-}
-
-.nav{min-height:67px}
-.brand{font-size:19px}
-
-#installButton{
-min-height:39px;
-padding:8px 10px;
-font-size:10px
-}
-
-.hero{padding:23px 0 33px;gap:27px}
-h1{font-size:clamp(39px,12vw,54px)}
-
-.hero-description{font-size:14px;line-height:1.75}
-.proof{gap:10px;font-size:10px}
-.app-card{padding:13px;border-radius:21px}
-.tool-panel{padding:10px}
+.container,.nav,.hero,.platform-strip,.content,.cta-band{width:calc(100% - 30px)}
+.nav{min-height:66px}.brand{font-size:19px}
+#installButton{min-height:38px;padding:7px 9px;font-size:10px}
+.language-select{max-width:83px;font-size:10px}
+.hero{padding:22px 0 30px;gap:24px}
+h1{font-size:clamp(38px,11vw,53px)}
+.hero-description{font-size:14px}
+.app-card{padding:12px;border-radius:20px}.tool-panel{padding:10px}
 .tabs{grid-template-columns:repeat(2,1fr)}
-.tab{padding:9px 4px}
-
-.input-wrap{
-grid-template-columns:minmax(0,1fr) 44px;
-gap:7px
-}
-
-.input-wrap input,.paste-btn{height:47px}
-.paste-btn{width:44px}
-
-.tool-card,.track-section{padding:14px}
+.input-wrap{grid-template-columns:minmax(0,1fr) 43px;gap:7px}
+.input-wrap input,.paste-btn{height:46px}.paste-btn{width:43px}
 .controls{grid-template-columns:1fr}
-.track-actions{grid-template-columns:1fr}
-
-.platform-strip{
-grid-template-columns:1fr 1fr;
-gap:8px
-}
-
-.platform{padding:11px 9px;font-size:10px;gap:7px}
-.platform-symbol{width:26px;height:26px}
-.content{padding:48px 0}
-.features{grid-template-columns:1fr}
-.cta-band{margin-bottom:45px}
-.cta-inner{display:block;padding:25px 20px}
-.cta-inner .btn{margin-top:17px;width:100%}
-.footer-grid{grid-template-columns:1fr;gap:19px}
+.platform-strip{grid-template-columns:1fr 1fr;gap:8px}
+.platform{padding:10px 8px;font-size:10px;gap:7px}
+.platform-symbol{width:25px;height:25px}
+.content{padding:45px 0}.features{grid-template-columns:1fr}
+.cta-band{margin-bottom:42px}.cta-inner{display:block;padding:23px 18px}
+.cta-inner .btn{width:100%;margin-top:16px}
+.footer-grid{grid-template-columns:1fr;gap:18px}
 }
 </style>
 </head>
 
 <body>
-
 <noscript>
 <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PNVP7934" height="0" width="0" style="display:none;visibility:hidden"></iframe>
 </noscript>
 
 <header>
 <nav class="nav">
-
 <a href="/" class="brand" aria-label="Accueil Multi Down">
 <span class="logo" aria-hidden="true">
-<svg viewBox="0 0 24 24">
-<path d="M8 5.14v13.72c0 .78.85 1.26 1.52.86l10.7-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14Z"/>
-</svg>
+<svg viewBox="0 0 24 24"><path d="M8 5.14v13.72c0 .78.85 1.26 1.52.86l10.7-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14Z"/></svg>
 </span>
 <span class="brand-name">Multi Down</span>
 </a>
 
 <div class="links">
-<a href="#telecharger">Outil</a>
-<a href="#plateformes">Plateformes</a>
-<a href="#fonctionnement">Fonctionnement</a>
-<a href="#conseils">Conseils</a>
+<a href="#telecharger" data-i18n="navTool">Outil</a>
+<a href="#plateformes" data-i18n="navPlatforms">Plateformes</a>
+<a href="#fonctionnement" data-i18n="navHow">Fonctionnement</a>
+<a href="#conseils" data-i18n="navTips">Conseils</a>
 <a href="#faq">FAQ</a>
 </div>
 
 <div class="nav-actions">
-<button class="btn btn-soft" id="installButton" type="button">📱 Installer</button>
+<select class="language-select" id="languageSelect" aria-label="Choisir la langue">
+<option value="fr">Français</option>
+<option value="en">English</option>
+<option value="ar">العربية</option>
+<option value="es">Español</option>
+<option value="pt">Português</option>
+</select>
+<button class="btn btn-soft" id="installButton" type="button" data-i18n="install">📱 Installer</button>
 <a href="#faq" class="btn btn-soft nav-link">FAQ</a>
-<a href="#telecharger" class="btn btn-primary nav-link">Essayer</a>
+<a href="#telecharger" class="btn btn-primary nav-link" data-i18n="try">Essayer</a>
 </div>
 
 <button class="menu-btn" id="menuBtn" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
-<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-<path d="M4 7h16M4 12h16M4 17h16"/>
-</svg>
+<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
 </button>
-
 </nav>
 
 <div class="mobile-panel" id="mobilePanel">
-<a href="#telecharger">Outil</a>
-<a href="#plateformes">Plateformes</a>
-<a href="#fonctionnement">Fonctionnement</a>
-<a href="#conseils">Conseils pratiques</a>
+<a href="#telecharger" data-i18n="navTool">Outil</a>
+<a href="#plateformes" data-i18n="navPlatforms">Plateformes</a>
+<a href="#fonctionnement" data-i18n="navHow">Fonctionnement</a>
+<a href="#conseils" data-i18n="navTips">Conseils pratiques</a>
 <a href="#faq">FAQ</a>
 </div>
 </header>
 
 <main>
-
 <section class="hero" id="telecharger">
-
 <div class="hero-copy">
-<div class="eyebrow">
-<span class="eyebrow-dot"></span>
-Un espace pour tes fichiers vidéo
-</div>
-
-<h1>Tes vidéos,<br><span>en toute simplicité.</span></h1>
-
-<p class="hero-description">
-Analyse les informations de certains liens compatibles, convertis tes fichiers en MP4 ou en audio, et extrais les pistes audio ou les sous-titres disponibles.
-</p>
-
+<div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="eyebrow">Un espace simple pour tes fichiers vidéo</span></div>
+<h1 data-i18n="heroTitle">Tes vidéos,<br><span>en toute simplicité.</span></h1>
+<p class="hero-description" data-i18n="heroDesc">Analyse les informations de certains liens vidéo compatibles et convertis tes fichiers personnels en formats vidéo ou audio courants.</p>
 <div class="hero-actions">
-<a href="#app" class="btn btn-primary">Commencer →</a>
-<a href="#fonctionnement" class="btn btn-soft">Comment ça marche</a>
+<a href="#app" class="btn btn-primary" data-i18n="start">Commencer →</a>
+<a href="#fonctionnement" class="btn btn-soft" data-i18n="howWorks">Comment ça marche</a>
 </div>
-
 <div class="proof">
-<span><i>✓</i> Interface simple</span>
-<span><i>✓</i> Mobile et ordinateur</span>
-<span><i>✓</i> Sans inscription</span>
+<span><i>✓</i><span data-i18n="proof1">Interface simple</span></span>
+<span><i>✓</i><span data-i18n="proof2">Mobile et ordinateur</span></span>
+<span><i>✓</i><span data-i18n="proof3">Sans inscription</span></span>
 </div>
 </div>
 
 <div class="app-card" id="app">
-
 <div class="app-top">
-<strong>Boîte à outils vidéo</strong>
-<span class="service-status"><i></i> Outils vidéo</span>
+<strong data-i18n="toolbox">Boîte à outils vidéo</strong>
+<span class="service-status"><i></i><span data-i18n="service">Outils vidéo</span></span>
 </div>
 
 <div class="tool-panel">
-
 <div class="tabs">
-<div class="tab">YouTube · Analyse</div>
+<div class="tab">YouTube</div>
 <div class="tab">TikTok</div>
 <div class="tab">Facebook</div>
 <div class="tab">Instagram</div>
@@ -987,79 +282,39 @@ Analyse les informations de certains liens compatibles, convertis tes fichiers e
 <div class="input-wrap">
 <input id="videoUrl" type="url" inputmode="url" placeholder="Colle ton lien vidéo ici..." aria-label="Lien de la vidéo" required>
 <button class="btn btn-soft paste-btn" id="pasteButton" type="button" aria-label="Coller un lien" title="Coller un lien">🔗</button>
-<button class="btn btn-primary" id="analyzeButton" type="submit">Analyser le lien</button>
+<button class="btn btn-primary" id="analyzeButton" type="submit" data-i18n="analyze">Analyser le lien</button>
 </div>
 </form>
 
 <div class="result" id="resultBox" role="status" aria-live="polite">
-
 <div class="result-title">
 <span id="resultName">Colle un lien pour commencer.</span>
 <span class="badge" id="platformBadge">Multi Down</span>
 </div>
-
-<p class="result-message" id="resultMessage">
-L’analyse indiquera si le lien est reconnu.
-</p>
+<p class="result-message" id="resultMessage">L’analyse indiquera si le lien est reconnu.</p>
 
 <div class="remote-options" id="remoteOptions">
-
-<h4>Options disponibles pour ce lien</h4>
-
+<h4 data-i18n="availableOptions">Options disponibles pour ce lien</h4>
 <div class="remote-group">
-<label for="remoteVideoFormat">Qualité vidéo</label>
+<label for="remoteVideoFormat" data-i18n="videoQuality">Qualité vidéo</label>
 <select id="remoteVideoFormat" disabled>
 <option value="">Aucune qualité reçue</option>
 </select>
 </div>
-
-<button
-  class="btn btn-primary remote-download"
-  id="remoteVideoButton"
-  type="button"
-  disabled>
-  Télécharger la vidéo
-</button>
-
-<p class="status" id="remoteStatus" role="status" aria-live="polite">
-  Les qualités disponibles apparaîtront après l'analyse.
-</p>
-
-<div class="track-actions">
-<button class="btn btn-primary" id="remoteVideoButton" type="button" disabled>Télécharger la vidéo</button>
-<button class="btn btn-soft" id="remoteAudioButton" type="button" disabled>Exporter l'audio</button>
-</div>
-
-<button class="btn btn-soft" id="remoteSubtitleButton" type="button" disabled style="width:100%;margin-top:9px">
-Exporter les sous-titres
-</button>
-
-<p class="status" id="remoteStatus" role="status" aria-live="polite">
-Les options disponibles apparaîtront après l'analyse.
-</p>
-
+<button class="btn btn-primary remote-download" id="remoteVideoButton" type="button" disabled data-i18n="downloadVideo">Télécharger la vidéo</button>
+<p class="status" id="remoteStatus" role="status" aria-live="polite">Les qualités disponibles apparaîtront après l'analyse.</p>
 </div>
 </div>
 </div>
 
 <div class="tool-card" id="convertir">
-
-<div class="tool-heading">
-<span class="tool-icon">⇩</span>
-<h3>Convertir une vidéo</h3>
-</div>
-
-<p class="tool-description">
-Transforme une vidéo que tu possèdes en MP4 ou extrais son audio au format MP3, M4A ou WAV.
-</p>
-
+<div class="tool-heading"><span class="tool-icon">⇩</span><h3 data-i18n="convertTitle">Convertir une vidéo</h3></div>
+<p class="tool-description" data-i18n="convertDesc">Convertis une vidéo que tu possèdes ou que tu es autorisé à modifier en MP4, ou transforme son audio en MP3, M4A ou WAV.</p>
 <form id="convertForm">
-
 <label class="file-label" for="videoFile">
-Choisir une vidéo
+<span data-i18n="chooseVideo">Choisir une vidéo</span>
 <input id="videoFile" type="file" accept="video/*,.mkv,.mov,.avi,.webm,.m4v" required>
 </label>
-
 <div class="controls">
 <select id="convertFormat" aria-label="Format de sortie">
 <option value="mp4">MP4 — vidéo</option>
@@ -1067,1171 +322,656 @@ Choisir une vidéo
 <option value="m4a">M4A — audio</option>
 <option value="wav">WAV — audio</option>
 </select>
-
-<button class="btn btn-primary" id="convertButton" type="submit">Convertir</button>
+<button class="btn btn-primary" id="convertButton" type="submit" data-i18n="convert">Convertir</button>
 </div>
-
-<p class="status" id="convertStatus" role="status" aria-live="polite">
-Taille maximale : 500 Mo.
-</p>
-
+<p class="status" id="convertStatus">Taille maximale : 500 Mo.</p>
 </form>
-</div>
-
-<section class="track-section" id="mediaTracks">
-
-<div class="tool-heading">
-<span class="tool-icon">♫</span>
-<h3>Pistes audio et sous-titres</h3>
-</div>
-
-<p class="tool-description">
-Importe une vidéo depuis ton appareil pour afficher ses pistes audio et ses sous-titres. Choisis ensuite la piste et le format à exporter.
-</p>
-
-<label class="file-label" for="trackFile">
-Choisir une vidéo contenant des pistes audio ou des sous-titres
-<input id="trackFile" type="file" accept="video/*,.mkv,.mov,.avi,.webm,.m4v">
-</label>
-
-<button class="btn btn-primary" id="inspectTracksButton" type="button" style="width:100%;margin-top:10px">
-Analyser les pistes du fichier
-</button>
-
-<p class="status" id="trackStatus" role="status" aria-live="polite">
-Sélectionne une vidéo puis lance l'analyse.
-</p>
-
-<div class="track-group">
-<label for="audioTrackSelect">Choisir une piste audio</label>
-<select class="track-select" id="audioTrackSelect" disabled>
-<option value="">Aucune piste détectée</option>
-</select>
-
-<label for="audioTrackFormat" style="display:block;margin-top:10px;margin-bottom:7px;font-size:11px;font-weight:800;color:#46564b">
-Format audio de sortie
-</label>
-
-<select class="track-select" id="audioTrackFormat">
-<option value="mp3">MP3</option>
-<option value="m4a">M4A</option>
-<option value="wav">WAV</option>
-</select>
-
-<button class="btn btn-primary" id="extractAudioButton" type="button" disabled>
-Exporter cette piste audio
-</button>
-</div>
-
-<div class="track-group">
-<label for="subtitleTrackSelect">Choisir une piste de sous-titres</label>
-<select class="track-select" id="subtitleTrackSelect" disabled>
-<option value="">Aucun sous-titre détecté</option>
-</select>
-
-<label for="subtitleTrackFormat" style="display:block;margin-top:10px;margin-bottom:7px;font-size:11px;font-weight:800;color:#46564b">
-Format des sous-titres
-</label>
-
-<select class="track-select" id="subtitleTrackFormat">
-<option value="srt">SRT</option>
-<option value="vtt">VTT</option>
-</select>
-
-<button class="btn btn-primary" id="extractSubtitleButton" type="button" disabled>
-Exporter les sous-titres
-</button>
-</div>
-
-</section>
-
-<div class="legal">
-<strong>À noter :</strong> l’analyse d’un lien ne garantit pas que le téléchargement est disponible ou autorisé. Respecte les droits d’auteur et les conditions de chaque plateforme. Utilise uniquement les contenus que tu possèdes ou que tu es autorisé à utiliser.
 </div>
 
 </div>
 </section>
 
 <div class="platform-strip" id="plateformes">
-<div class="platform"><span class="platform-symbol">▶</span>YouTube · Analyse</div>
+<div class="platform"><span class="platform-symbol">▶</span>YouTube</div>
 <div class="platform"><span class="platform-symbol">♪</span>TikTok</div>
 <div class="platform"><span class="platform-symbol">f</span>Facebook</div>
 <div class="platform"><span class="platform-symbol">◎</span>Instagram</div>
 </div>
 
 <section class="content" id="fonctionnalites">
-
 <div class="section-head">
-<div class="section-kicker">Découvrir Multi Down</div>
-<h2>Des outils pratiques pour mieux gérer tes vidéos.</h2>
-<p>
-Multi Down rassemble plusieurs outils destinés à faciliter la gestion de fichiers vidéo et audio. Tu peux analyser certains liens compatibles, convertir tes propres fichiers et extraire les pistes audio et les sous-titres disponibles.
-</p>
+<div class="section-kicker" data-i18n="discover">Découvrir Multi Down</div>
+<h2 data-i18n="featuresTitle">Des outils pratiques pour mieux gérer tes vidéos.</h2>
+<p data-i18n="featuresIntro">Multi Down rassemble des fonctions utiles pour consulter les informations accessibles de certains liens et convertir des fichiers personnels. Chaque outil est présenté simplement afin de faciliter son utilisation.</p>
 </div>
-
 <div class="features">
-
 <article class="feature">
 <div class="feature-icon">↗</div>
-<h3>Analyse de liens vidéo</h3>
-<p>
-Colle un lien dans l'espace d'analyse pour vérifier les informations accessibles. Les résultats dépendent de la plateforme, de la disponibilité du contenu et des possibilités techniques du service. Pour YouTube, l'outil affiche uniquement les informations disponibles.
-</p>
+<h3 data-i18n="feature1Title">Analyse de liens vidéo</h3>
+<p data-i18n="feature1Desc">Colle un lien compatible pour consulter les informations disponibles. Les résultats dépendent de la plateforme, de l'accès au contenu et des possibilités techniques du service.</p>
 </article>
-
 <article class="feature">
 <div class="feature-icon">⇩</div>
-<h3>Conversion de fichiers</h3>
-<p>
-Transforme une vidéo personnelle ou autorisée au format MP4. Tu peux également extraire son contenu audio en MP3, M4A ou WAV pour l'écouter sur différents appareils.
-</p>
+<h3 data-i18n="feature2Title">Conversion de fichiers</h3>
+<p data-i18n="feature2Desc">Convertis tes fichiers vidéo en MP4 ou extrais leur contenu audio en MP3, M4A ou WAV. Le résultat dépend du format et de l'état du fichier d'origine.</p>
 </article>
-
 <article class="feature">
-<div class="feature-icon">♫</div>
-<h3>Extraction des pistes audio</h3>
-<p>
-Certains fichiers vidéo contiennent plusieurs pistes audio, par exemple différentes langues. Multi Down permet de les analyser, de sélectionner une piste disponible et de l'exporter séparément.
-</p>
+<div class="feature-icon">▣</div>
+<h3 data-i18n="feature3Title">Formats courants</h3>
+<p data-i18n="feature3Desc">Le MP4 est pratique pour conserver une vidéo. MP3, M4A et WAV répondent à différents besoins d'écoute, de partage et de traitement audio.</p>
 </article>
-
-<article class="feature">
-<div class="feature-icon">CC</div>
-<h3>Extraction des sous-titres</h3>
-<p>
-Lorsque le fichier contient des pistes de sous-titres compatibles, tu peux les identifier et les exporter dans l'un des formats proposés : SRT ou VTT.
-</p>
-</article>
-
 <article class="feature">
 <div class="feature-icon">✓</div>
-<h3>Une interface accessible</h3>
-<p>
-Les différents outils sont regroupés dans une seule interface. Le site est conçu pour être utilisé depuis un téléphone, une tablette ou un ordinateur.
-</p>
+<h3 data-i18n="feature4Title">Interface accessible</h3>
+<p data-i18n="feature4Desc">Les fonctions sont regroupées dans une interface claire, adaptée aux téléphones, tablettes et ordinateurs. Les étapes et les messages de traitement restent faciles à suivre.</p>
 </article>
-
 <article class="feature">
-<div class="feature-icon">▤</div>
-<h3>Formats vidéo et audio</h3>
-<p>
-Le MP4 est adapté à de nombreux usages vidéo. Les formats MP3, M4A et WAV permettent de conserver séparément une piste audio selon les besoins.
-</p>
+<div class="feature-icon">⌁</div>
+<h3 data-i18n="feature5Title">Traitement de fichiers personnels</h3>
+<p data-i18n="feature5Desc">Sélectionne un fichier depuis ton appareil pour le convertir. Vérifie sa taille, son intégrité et les droits dont tu disposes avant de lancer le traitement.</p>
 </article>
-
+<article class="feature">
+<div class="feature-icon">i</div>
+<h3 data-i18n="feature6Title">Informations transparentes</h3>
+<p data-i18n="feature6Desc">Un lien reconnu ne signifie pas nécessairement qu'un téléchargement est possible. Les restrictions de la source et les droits applicables doivent toujours être pris en compte.</p>
+</article>
 </div>
 </section>
 
 <section class="content" id="fonctionnement">
-
 <div class="section-head">
-<div class="section-kicker">Guide d'utilisation</div>
-<h2>Comment utiliser Multi Down ?</h2>
-<p>
-Chaque outil répond à un besoin différent. Voici les étapes générales pour utiliser les principales fonctions du site.
-</p>
+<div class="section-kicker" data-i18n="guide">Guide d'utilisation</div>
+<h2 data-i18n="guideTitle">Comment utiliser Multi Down ?</h2>
+<p data-i18n="guideIntro">Les étapes ci-dessous expliquent comment utiliser les deux outils principaux du site : l'analyse de liens et la conversion de fichiers.</p>
 </div>
-
 <div class="steps">
-
 <div class="step-list">
-
-<div class="step">
-<div class="step-number">1</div>
-<div>
-<strong>Choisis l'outil adapté</strong>
-<span>
-Pour analyser un lien, utilise le champ prévu à cet effet. Pour convertir une vidéo, sélectionne un fichier présent sur ton appareil.
-</span>
+<div class="step"><div class="step-number">1</div><div><strong data-i18n="step1Title">Choisis ton outil</strong><span data-i18n="step1Desc">Colle un lien vidéo dans l'espace d'analyse ou sélectionne un fichier depuis ton appareil pour le convertir.</span></div></div>
+<div class="step"><div class="step-number">2</div><div><strong data-i18n="step2Title">Vérifie les options</strong><span data-i18n="step2Desc">Pour un lien compatible, consulte les qualités proposées. Pour un fichier, choisis le format de sortie souhaité.</span></div></div>
+<div class="step"><div class="step-number">3</div><div><strong data-i18n="step3Title">Lance le traitement</strong><span data-i18n="step3Desc">Clique sur le bouton correspondant et patiente. La durée dépend notamment de la taille du fichier et de la source.</span></div></div>
+<div class="step"><div class="step-number">4</div><div><strong data-i18n="step4Title">Récupère ton résultat</strong><span data-i18n="step4Desc">Lorsque le traitement aboutit, le fichier est transmis à ton navigateur. Consulte ensuite le dossier de téléchargements de ton appareil.</span></div></div>
 </div>
-</div>
-
-<div class="step">
-<div class="step-number">2</div>
-<div>
-<strong>Configure les options</strong>
-<span>
-Selon l'outil choisi, sélectionne le format de sortie, la piste audio ou la langue des sous-titres. Certaines options dépendent du fichier ou de la source.
-</span>
-</div>
-</div>
-
-<div class="step">
-<div class="step-number">3</div>
-<div>
-<strong>Lance le traitement</strong>
-<span>
-Clique sur le bouton correspondant et patiente pendant le traitement. La durée dépend notamment de la taille du fichier et des ressources disponibles.
-</span>
-</div>
-</div>
-
-<div class="step">
-<div class="step-number">4</div>
-<div>
-<strong>Récupère le résultat</strong>
-<span>
-Lorsque le traitement aboutit, le fichier obtenu est transmis à ton navigateur. Tu peux ensuite le retrouver dans les téléchargements de ton appareil.
-</span>
-</div>
-</div>
-
-</div>
-
 <div class="preview">
-
-<div class="preview-card">
-<div class="preview-title">Les formats disponibles</div>
-<div class="preview-line"></div>
-<div class="preview-line short"></div>
-</div>
-
+<div class="preview-card"><div class="preview-title" data-i18n="formatTitle">Les formats disponibles</div><div class="preview-line"></div><div class="preview-line short"></div></div>
 <div class="format-row">
-<div class="format"><strong>MP4</strong><span>Fichier vidéo</span></div>
-<div class="format"><strong>MP3</strong><span>Fichier audio</span></div>
-<div class="format"><strong>M4A</strong><span>Audio compressé</span></div>
-<div class="format"><strong>WAV</strong><span>Audio non compressé</span></div>
-<div class="format"><strong>SRT</strong><span>Sous-titres</span></div>
-<div class="format"><strong>VTT</strong><span>Sous-titres web</span></div>
+<div class="format"><strong>MP4</strong><span data-i18n="videoFile">Fichier vidéo</span></div>
+<div class="format"><strong>MP3</strong><span data-i18n="audioFile">Fichier audio</span></div>
+<div class="format"><strong>M4A</strong><span data-i18n="compressedAudio">Audio compressé</span></div>
+<div class="format"><strong>WAV</strong><span data-i18n="uncompressedAudio">Audio non compressé</span></div>
 </div>
-
 </div>
 </div>
 </section>
 
 <section class="content" id="conseils">
-
 <div class="section-head">
-<div class="section-kicker">Conseils pratiques</div>
-<h2>Bien choisir ses formats vidéo et audio.</h2>
-<p>
-Le format idéal dépend de l'utilisation prévue. Voici quelques repères pour comprendre les options proposées par Multi Down.
-</p>
+<div class="section-kicker" data-i18n="tips">Conseils pratiques</div>
+<h2 data-i18n="tipsTitle">Bien choisir ses formats vidéo et audio.</h2>
+<p data-i18n="tipsIntro">Comprendre les formats aide à choisir une sortie adaptée à son appareil, à son usage et à la qualité recherchée.</p>
 </div>
-
 <div class="features">
-
-<article class="feature">
-<h3>Quand choisir MP4 ?</h3>
-<p>
-Le MP4 est un format vidéo largement utilisé sur les téléphones, les ordinateurs et les plateformes de partage. Il convient notamment pour conserver une vidéo dans un format courant.
-</p>
-</article>
-
-<article class="feature">
-<h3>MP3, M4A ou WAV : quelle différence ?</h3>
-<p>
-Le MP3 est pratique pour écouter de la musique et des enregistrements. Le M4A est un autre format audio courant. Le WAV est souvent utilisé lorsque l'on souhaite conserver un fichier audio non compressé.
-</p>
-</article>
-
-<article class="feature">
-<h3>Pourquoi extraire une piste audio ?</h3>
-<p>
-Un fichier peut contenir plusieurs langues ou pistes sonores. L'extraction permet de récupérer séparément une piste disponible sans devoir conserver toute la vidéo.
-</p>
-</article>
-
-<article class="feature">
-<h3>À quoi servent les sous-titres ?</h3>
-<p>
-Les sous-titres facilitent la compréhension d'une vidéo et peuvent être utiles pour la traduction, l'accessibilité ou la préparation d'un montage. Leur extraction dépend de leur présence dans le fichier.
-</p>
-</article>
-
-<article class="feature">
-<h3>Préparer un fichier avant traitement</h3>
-<p>
-Vérifie que ton fichier est lisible, qu'il respecte les limites indiquées dans l'outil et que tu disposes des droits nécessaires pour le modifier ou l'utiliser.
-</p>
-</article>
-
-<article class="feature">
-<h3>Vérifier les pistes disponibles</h3>
-<p>
-Une vidéo ne contient pas nécessairement plusieurs pistes audio ou des sous-titres séparés. Lance une analyse du fichier pour vérifier les pistes réellement présentes.
-</p>
-</article>
-
+<article class="feature"><h3 data-i18n="tip1Title">Quand choisir MP4 ?</h3><p data-i18n="tip1Desc">Le MP4 est un format vidéo largement pris en charge par les téléphones, les ordinateurs et de nombreux logiciels. Il convient à la lecture et au partage de vidéos.</p></article>
+<article class="feature"><h3 data-i18n="tip2Title">MP3, M4A ou WAV ?</h3><p data-i18n="tip2Desc">Le MP3 est très répandu et facile à partager. Le M4A offre une autre option audio compressée. Le WAV est souvent choisi pour les travaux qui nécessitent un audio non compressé.</p></article>
+<article class="feature"><h3 data-i18n="tip3Title">Vérifier son fichier avant conversion</h3><p data-i18n="tip3Desc">Assure-toi que la vidéo se lit correctement, que le fichier est complet et que sa taille respecte la limite indiquée. Un fichier endommagé peut empêcher la conversion.</p></article>
+<article class="feature"><h3 data-i18n="tip4Title">Comprendre la qualité vidéo</h3><p data-i18n="tip4Desc">Une résolution plus élevée peut donner une image plus détaillée, mais elle demande généralement davantage d'espace de stockage et de bande passante.</p></article>
+<article class="feature"><h3 data-i18n="tip5Title">Prévoir assez d'espace</h3><p data-i18n="tip5Desc">Vérifie que ton appareil dispose de suffisamment d'espace libre pour recevoir le fichier converti ou téléchargé.</p></article>
+<article class="feature"><h3 data-i18n="tip6Title">Respecter les droits d'utilisation</h3><p data-i18n="tip6Desc">N'utilise que les contenus que tu possèdes, qui sont libres de droits ou pour lesquels tu as obtenu une autorisation valable. Les règles des plateformes s'appliquent également.</p></article>
 </div>
 </section>
 
 <section class="content" id="faq">
-
 <div class="section-head">
-<div class="section-kicker">Aide et réponses</div>
-<h2>Questions fréquentes sur Multi Down.</h2>
-<p>
-Retrouve ici des réponses aux questions les plus courantes concernant l'analyse des liens, les conversions et les fichiers importés.
-</p>
+<div class="section-kicker" data-i18n="help">Aide et réponses</div>
+<h2 data-i18n="faqTitle">Questions fréquentes sur Multi Down.</h2>
+<p data-i18n="faqIntro">Quelques réponses pour mieux comprendre les outils, les formats et les limites du service.</p>
 </div>
-
 <div class="faq">
-
-<details open>
-<summary>Qu'est-ce que Multi Down ?</summary>
-<p>
-Multi Down est un service en ligne qui regroupe plusieurs outils de gestion vidéo et audio. Il propose notamment l'analyse de certains liens, la conversion de fichiers et l'extraction de pistes audio et de sous-titres compatibles.
-</p>
-</details>
-
-<details>
-<summary>Est-ce que tous les liens vidéo fonctionnent ?</summary>
-<p>
-Non. La disponibilité dépend de la plateforme, de l'accès au contenu, des restrictions éventuelles et des possibilités techniques du service. Un lien reconnu ne garantit pas qu'un téléchargement sera disponible.
-</p>
-</details>
-
-<details>
-<summary>Comment analyser un lien vidéo ?</summary>
-<p>
-Copie le lien de la vidéo, colle-le dans le champ d'analyse, puis clique sur « Analyser le lien ». Si la source permet de fournir des informations, elles seront affichées dans la zone de résultat.
-</p>
-</details>
-
-<details>
-<summary>Est-ce que Multi Down permet de télécharger les vidéos YouTube ?</summary>
-<p>
-Non. Pour les liens YouTube, Multi Down propose uniquement l'analyse des informations accessibles, comme le titre, la chaîne ou la miniature lorsque ces données sont disponibles. Le téléchargement des vidéos YouTube n'est pas proposé.
-</p>
-</details>
-
-<details>
-<summary>Puis-je convertir mes propres vidéos ?</summary>
-<p>
-Oui. Sélectionne un fichier vidéo depuis ton appareil, choisis le format souhaité parmi les options disponibles, puis lance la conversion. Utilise uniquement des fichiers que tu as le droit de modifier.
-</p>
-</details>
-
-<details>
-<summary>Quels formats audio sont proposés ?</summary>
-<p>
-Les formats proposés pour l'extraction audio sont MP3, M4A et WAV. Le résultat dépend du fichier source et du bon déroulement du traitement.
-</p>
-</details>
-
-<details>
-<summary>Quelle est la taille maximale des fichiers ?</summary>
-<p>
-L'interface indique une limite de 500 Mo pour les outils concernés. Le traitement peut également dépendre de la durée de la vidéo, de son format et des ressources disponibles sur le serveur.
-</p>
-</details>
-
-<details>
-<summary>Pourquoi certaines pistes audio ne sont-elles pas détectées ?</summary>
-<p>
-Le fichier peut ne contenir qu'une seule piste, utiliser un codec non pris en charge ou présenter une structure que l'analyse ne peut pas identifier. Vérifie également que le fichier est complet et lisible.
-</p>
-</details>
-
-<details>
-<summary>Pourquoi les sous-titres ne sont-ils pas disponibles ?</summary>
-<p>
-L'outil ne peut exporter que les pistes de sous-titres qu'il arrive à détecter dans le fichier ou dans la source compatible. Une vidéo qui affiche des sous-titres à l'écran ne contient pas nécessairement une piste de sous-titres séparée.
-</p>
-</details>
-
-<details>
-<summary>Mes fichiers sont-ils conservés après le traitement ?</summary>
-<p>
-Pour connaître les modalités exactes de traitement, de conservation et de suppression des fichiers, consulte la <a href="/privacy.html">politique de confidentialité</a>. Évite d'envoyer des fichiers contenant des informations sensibles.
-</p>
-</details>
-
-<details>
-<summary>Est-ce que Multi Down est affilié aux plateformes mentionnées ?</summary>
-<p>
-Non. Multi Down est un service indépendant et n'est ni affilié, ni approuvé, ni officiellement associé à YouTube, TikTok, Facebook, Instagram ou Meta.
-</p>
-</details>
-
-<details>
-<summary>Ai-je le droit d'utiliser toutes les vidéos ?</summary>
-<p>
-Non. Tu dois respecter les droits d'auteur, les autorisations des créateurs et les conditions d'utilisation des plateformes. Utilise les outils uniquement pour des contenus que tu possèdes, qui sont libres de droits ou que tu es autorisé à utiliser.
-</p>
-</details>
-
+<details open><summary data-i18n="q1">Qu'est-ce que Multi Down ?</summary><p data-i18n="a1">Multi Down est un service indépendant qui propose des outils d'analyse de certains liens vidéo et de conversion de fichiers vidéo en formats courants.</p></details>
+<details><summary data-i18n="q2">Est-ce que tous les liens vidéo fonctionnent ?</summary><p data-i18n="a2">Non. La disponibilité dépend de la plateforme, de l'accès au contenu, des restrictions éventuelles et des possibilités techniques du service. Un lien reconnu ne garantit pas qu'un téléchargement sera possible.</p></details>
+<details><summary data-i18n="q3">Comment analyser un lien ?</summary><p data-i18n="a3">Copie l'adresse de la vidéo, colle-la dans le champ prévu puis clique sur « Analyser le lien ». Les informations et options disponibles s'afficheront si la source est compatible.</p></details>
+<details><summary data-i18n="q4">Le téléchargement YouTube est-il toujours disponible ?</summary><p data-i18n="a4">La disponibilité dépend des possibilités techniques, des restrictions de la source et des règles applicables. L'outil ne garantit pas le téléchargement de toutes les vidéos. Tu dois disposer des droits nécessaires et respecter les conditions de la plateforme.</p></details>
+<details><summary data-i18n="q5">Puis-je convertir mes propres vidéos ?</summary><p data-i18n="a5">Oui. Sélectionne un fichier vidéo depuis ton appareil, choisis MP4, MP3, M4A ou WAV, puis lance la conversion. Utilise uniquement des fichiers que tu as le droit de modifier.</p></details>
+<details><summary data-i18n="q6">Quels formats sont proposés ?</summary><p data-i18n="a6">La conversion propose MP4 pour la vidéo et MP3, M4A et WAV pour l'audio. La disponibilité du résultat dépend du fichier source et du traitement.</p></details>
+<details><summary data-i18n="q7">Quelle est la taille maximale des fichiers ?</summary><p data-i18n="a7">La limite affichée pour la conversion est de 500 Mo. Le traitement peut également dépendre de la durée de la vidéo, de son format et des ressources disponibles.</p></details>
+<details><summary data-i18n="q8">Pourquoi une conversion peut-elle échouer ?</summary><p data-i18n="a8">Le fichier peut être endommagé, incomplet, trop volumineux ou utiliser un codec non pris en charge. Essaie avec une copie lisible du fichier et vérifie les limites affichées.</p></details>
+<details><summary data-i18n="q9">Mes fichiers sont-ils conservés après le traitement ?</summary><p>Consulte notre <a href="/privacy.html">politique de confidentialité</a> pour connaître les informations réellement collectées et les modalités de traitement des fichiers. N'envoie pas de contenu contenant des données sensibles.</p></details>
+<details><summary data-i18n="q10">Multi Down est-il affilié aux plateformes ?</summary><p data-i18n="a10">Non. Multi Down est un service indépendant et n'est ni affilié, ni approuvé, ni officiellement associé à YouTube, TikTok, Facebook, Instagram ou Meta.</p></details>
+<details><summary data-i18n="q11">Ai-je le droit d'utiliser toutes les vidéos ?</summary><p data-i18n="a11">Non. Tu dois respecter les droits d'auteur, les autorisations des créateurs et les conditions d'utilisation des plateformes. Utilise uniquement des contenus que tu possèdes ou que tu es autorisé à utiliser.</p></details>
+<details><summary data-i18n="q12">Comment contacter l'équipe Multi Down ?</summary><p>Tu peux consulter notre <a href="/contact.html">page de contact</a> pour connaître les moyens de joindre l'équipe du site.</p></details>
 </div>
 </section>
 
 <div class="cta-band">
 <div class="cta-inner">
 <div>
-<h2>Une boîte à outils vidéo claire et pratique.</h2>
-<p>
-Découvre les outils de Multi Down pour analyser certains liens, convertir tes fichiers et gérer les pistes audio ou les sous-titres disponibles. Utilise le service de manière responsable et respecte les droits liés à chaque contenu.
-</p>
+<h2 data-i18n="ctaTitle">Une boîte à outils vidéo claire et pratique.</h2>
+<p data-i18n="ctaDesc">Découvre les outils de Multi Down pour analyser certains liens compatibles et convertir tes fichiers personnels. Utilise le service de manière responsable et respecte les droits liés à chaque contenu.</p>
 </div>
-<a href="#telecharger" class="btn btn-primary">Découvrir les outils</a>
+<a href="#telecharger" class="btn btn-primary" data-i18n="discoverTools">Découvrir les outils</a>
 </div>
 </div>
-
 </main>
 
 <footer>
-
 <div class="footer-grid">
-
 <div>
 <a href="/" class="brand" style="margin-bottom:10px">
-<span class="logo" aria-hidden="true">
-<svg viewBox="0 0 24 24">
-<path d="M8 5.14v13.72c0 .78.85 1.26 1.52.86l10.7-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14Z"/>
-</svg>
-</span>
+<span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72c0 .78.85 1.26 1.52.86l10.7-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14Z"/></svg></span>
 <span class="brand-name">Multi Down</span>
 </a>
-<p>
-Outils vidéo et audio pour fichiers personnels, autorisés ou libres de droits.
-</p>
+<p data-i18n="footerIntro">Des outils en ligne pour consulter certaines informations vidéo et convertir des fichiers personnels.</p>
 </div>
-
 <div>
-<h4>Plateformes</h4>
+<h4 data-i18n="footerTools">Outils et aide</h4>
 <div class="footer-links">
-<a href="#plateformes">YouTube · Analyse</a>
-<a href="#plateformes">TikTok</a>
-<a href="#plateformes">Facebook</a>
-<a href="#plateformes">Instagram</a>
-</div>
-</div>
-
-<div>
-<h4>Informations</h4>
-<div class="footer-links">
-<a href="#fonctionnement">Fonctionnement</a>
-<a href="#conseils">Conseils pratiques</a>
+<a href="#telecharger" data-i18n="navTool">Outil</a>
+<a href="#fonctionnement" data-i18n="navHow">Fonctionnement</a>
+<a href="#conseils" data-i18n="navTips">Conseils pratiques</a>
 <a href="#faq">FAQ</a>
-<a href="/about.html">À propos</a>
-<a href="/contact.html">Contact</a>
-<a href="/privacy.html">Confidentialité</a>
-<a href="/terms.html">Conditions d'utilisation</a>
 </div>
 </div>
-
+<div>
+<h4 data-i18n="footerInfo">Informations légales</h4>
+<div class="footer-links">
+<a href="/about.html" data-i18n="about">À propos</a>
+<a href="/contact.html" data-i18n="contact">Contact</a>
+<a href="/privacy.html" data-i18n="privacy">Confidentialité</a>
+<a href="/terms.html" data-i18n="terms">Conditions d'utilisation</a>
 </div>
-
+</div>
+</div>
 <div class="copyright">
-<p>
-Multi Down est un service indépendant. Il n'est pas affilié à YouTube, TikTok, Facebook, Instagram ou Meta. Les utilisateurs sont responsables du respect des droits d'auteur et des conditions d'utilisation des plateformes.
-</p>
-<p>© 2026 Multi Down. Tous droits réservés.</p>
+<p data-i18n="copyrightNotice">Multi Down est un service indépendant. Il n'est pas affilié à YouTube, TikTok, Facebook, Instagram ou Meta. Les utilisateurs sont responsables du respect des droits d'auteur et des conditions d'utilisation des plateformes.</p>
+<p>© 2026 Multi Down. <span data-i18n="rights">Tous droits réservés.</span></p>
 </div>
-
 </footer>
 
 <script>
 "use strict";
 
-/* Fonctions générales */
+const translations={
+fr:{
+navTool:"Outil",navPlatforms:"Plateformes",navHow:"Fonctionnement",navTips:"Conseils",
+install:"📱 Installer",try:"Essayer",eyebrow:"Un espace simple pour tes fichiers vidéo",
+heroTitle:"Tes vidéos,<br><span>en toute simplicité.</span>",
+heroDesc:"Analyse les informations de certains liens vidéo compatibles et convertis tes fichiers personnels en formats vidéo ou audio courants.",
+start:"Commencer →",howWorks:"Comment ça marche",proof1:"Interface simple",proof2:"Mobile et ordinateur",proof3:"Sans inscription",
+toolbox:"Boîte à outils vidéo",service:"Outils vidéo",analyze:"Analyser le lien",
+availableOptions:"Options disponibles pour ce lien",videoQuality:"Qualité vidéo",downloadVideo:"Télécharger la vidéo",
+convertTitle:"Convertir une vidéo",convertDesc:"Convertis une vidéo que tu possèdes ou que tu es autorisé à modifier en MP4, ou transforme son audio en MP3, M4A ou WAV.",
+chooseVideo:"Choisir une vidéo",convert:"Convertir",discover:"Découvrir Multi Down",
+featuresTitle:"Des outils pratiques pour mieux gérer tes vidéos.",
+featuresIntro:"Multi Down rassemble des fonctions utiles pour consulter les informations accessibles de certains liens et convertir des fichiers personnels. Chaque outil est présenté simplement afin de faciliter son utilisation.",
+feature1Title:"Analyse de liens vidéo",feature1Desc:"Colle un lien compatible pour consulter les informations disponibles. Les résultats dépendent de la plateforme, de l'accès au contenu et des possibilités techniques du service.",
+feature2Title:"Conversion de fichiers",feature2Desc:"Convertis tes fichiers vidéo en MP4 ou extrais leur contenu audio en MP3, M4A ou WAV. Le résultat dépend du format et de l'état du fichier d'origine.",
+feature3Title:"Formats courants",feature3Desc:"Le MP4 est pratique pour conserver une vidéo. MP3, M4A et WAV répondent à différents besoins d'écoute, de partage et de traitement audio.",
+feature4Title:"Interface accessible",feature4Desc:"Les fonctions sont regroupées dans une interface claire, adaptée aux téléphones, tablettes et ordinateurs. Les étapes et les messages de traitement restent faciles à suivre.",
+feature5Title:"Traitement de fichiers personnels",feature5Desc:"Sélectionne un fichier depuis ton appareil pour le convertir. Vérifie sa taille, son intégrité et les droits dont tu disposes avant de lancer le traitement.",
+feature6Title:"Informations transparentes",feature6Desc:"Un lien reconnu ne signifie pas nécessairement qu'un téléchargement est possible. Les restrictions de la source et les droits applicables doivent toujours être pris en compte.",
+guide:"Guide d'utilisation",guideTitle:"Comment utiliser Multi Down ?",guideIntro:"Les étapes ci-dessous expliquent comment utiliser les deux outils principaux du site : l'analyse de liens et la conversion de fichiers.",
+step1Title:"Choisis ton outil",step1Desc:"Colle un lien vidéo dans l'espace d'analyse ou sélectionne un fichier depuis ton appareil pour le convertir.",
+step2Title:"Vérifie les options",step2Desc:"Pour un lien compatible, consulte les qualités proposées. Pour un fichier, choisis le format de sortie souhaité.",
+step3Title:"Lance le traitement",step3Desc:"Clique sur le bouton correspondant et patiente. La durée dépend notamment de la taille du fichier et de la source.",
+step4Title:"Récupère ton résultat",step4Desc:"Lorsque le traitement aboutit, le fichier est transmis à ton navigateur. Consulte ensuite le dossier de téléchargements de ton appareil.",
+formatTitle:"Les formats disponibles",videoFile:"Fichier vidéo",audioFile:"Fichier audio",compressedAudio:"Audio compressé",uncompressedAudio:"Audio non compressé",
+tips:"Conseils pratiques",tipsTitle:"Bien choisir ses formats vidéo et audio.",tipsIntro:"Comprendre les formats aide à choisir une sortie adaptée à son appareil, à son usage et à la qualité recherchée.",
+tip1Title:"Quand choisir MP4 ?",tip1Desc:"Le MP4 est un format vidéo largement pris en charge par les téléphones, les ordinateurs et de nombreux logiciels. Il convient à la lecture et au partage de vidéos.",
+tip2Title:"MP3, M4A ou WAV ?",tip2Desc:"Le MP3 est très répandu et facile à partager. Le M4A offre une autre option audio compressée. Le WAV est souvent choisi pour les travaux qui nécessitent un audio non compressé.",
+tip3Title:"Vérifier son fichier avant conversion",tip3Desc:"Assure-toi que la vidéo se lit correctement, que le fichier est complet et que sa taille respecte la limite indiquée. Un fichier endommagé peut empêcher la conversion.",
+tip4Title:"Comprendre la qualité vidéo",tip4Desc:"Une résolution plus élevée peut donner une image plus détaillée, mais elle demande généralement davantage d'espace de stockage et de bande passante.",
+tip5Title:"Prévoir assez d'espace",tip5Desc:"Vérifie que ton appareil dispose de suffisamment d'espace libre pour recevoir le fichier converti ou téléchargé.",
+tip6Title:"Respecter les droits d'utilisation",tip6Desc:"N'utilise que les contenus que tu possèdes, qui sont libres de droits ou pour lesquels tu as obtenu une autorisation valable. Les règles des plateformes s'appliquent également.",
+help:"Aide et réponses",faqTitle:"Questions fréquentes sur Multi Down.",faqIntro:"Quelques réponses pour mieux comprendre les outils, les formats et les limites du service.",
+q1:"Qu'est-ce que Multi Down ?",a1:"Multi Down est un service indépendant qui propose des outils d'analyse de certains liens vidéo et de conversion de fichiers vidéo en formats courants.",
+q2:"Est-ce que tous les liens vidéo fonctionnent ?",a2:"Non. La disponibilité dépend de la plateforme, de l'accès au contenu, des restrictions éventuelles et des possibilités techniques du service. Un lien reconnu ne garantit pas qu'un téléchargement sera possible.",
+q3:"Comment analyser un lien ?",a3:"Copie l'adresse de la vidéo, colle-la dans le champ prévu puis clique sur « Analyser le lien ». Les informations et options disponibles s'afficheront si la source est compatible.",
+q4:"Le téléchargement YouTube est-il toujours disponible ?",a4:"La disponibilité dépend des possibilités techniques, des restrictions de la source et des règles applicables. L'outil ne garantit pas le téléchargement de toutes les vidéos. Tu dois disposer des droits nécessaires et respecter les conditions de la plateforme.",
+q5:"Puis-je convertir mes propres vidéos ?",a5:"Oui. Sélectionne un fichier vidéo depuis ton appareil, choisis MP4, MP3, M4A ou WAV, puis lance la conversion. Utilise uniquement des fichiers que tu as le droit de modifier.",
+q6:"Quels formats sont proposés ?",a6:"La conversion propose MP4 pour la vidéo et MP3, M4A et WAV pour l'audio. La disponibilité du résultat dépend du fichier source et du traitement.",
+q7:"Quelle est la taille maximale des fichiers ?",a7:"La limite affichée pour la conversion est de 500 Mo. Le traitement peut également dépendre de la durée de la vidéo, de son format et des ressources disponibles.",
+q8:"Pourquoi une conversion peut-elle échouer ?",a8:"Le fichier peut être endommagé, incomplet, trop volumineux ou utiliser un codec non pris en charge. Essaie avec une copie lisible du fichier et vérifie les limites affichées.",
+q9:"Mes fichiers sont-ils conservés après le traitement ?",a9:"Consulte notre politique de confidentialité pour connaître les informations réellement collectées et les modalités de traitement des fichiers.",
+q10:"Multi Down est-il affilié aux plateformes ?",a10:"Non. Multi Down est un service indépendant et n'est ni affilié, ni approuvé, ni officiellement associé à YouTube, TikTok, Facebook, Instagram ou Meta.",
+q11:"Ai-je le droit d'utiliser toutes les vidéos ?",a11:"Non. Tu dois respecter les droits d'auteur, les autorisations des créateurs et les conditions d'utilisation des plateformes. Utilise uniquement des contenus que tu possèdes ou que tu es autorisé à utiliser.",
+q12:"Comment contacter l'équipe Multi Down ?",a12:"Tu peux consulter notre page de contact pour connaître les moyens de joindre l'équipe du site.",
+ctaTitle:"Une boîte à outils vidéo claire et pratique.",ctaDesc:"Découvre les outils de Multi Down pour analyser certains liens compatibles et convertir tes fichiers personnels. Utilise le service de manière responsable et respecte les droits liés à chaque contenu.",
+discoverTools:"Découvrir les outils",footerIntro:"Des outils en ligne pour consulter certaines informations vidéo et convertir des fichiers personnels.",
+footerTools:"Outils et aide",footerInfo:"Informations légales",about:"À propos",contact:"Contact",privacy:"Confidentialité",terms:"Conditions d'utilisation",
+copyrightNotice:"Multi Down est un service indépendant. Il n'est pas affilié à YouTube, TikTok, Facebook, Instagram ou Meta. Les utilisateurs sont responsables du respect des droits d'auteur et des conditions d'utilisation des plateformes.",
+rights:"Tous droits réservés."
+},
+en:{
+navTool:"Tool",navPlatforms:"Platforms",navHow:"How it works",navTips:"Tips",install:"📱 Install",try:"Try it",
+eyebrow:"A simple space for your video files",heroTitle:"Your videos,<br><span>made simple.</span>",
+heroDesc:"Check information available from compatible video links and convert your own files into common video or audio formats.",
+start:"Get started →",howWorks:"How it works",proof1:"Simple interface",proof2:"Mobile and desktop",proof3:"No sign-up",
+toolbox:"Video toolbox",service:"Video tools",analyze:"Analyze link",availableOptions:"Options for this link",videoQuality:"Video quality",downloadVideo:"Download video",
+convertTitle:"Convert a video",convertDesc:"Convert a video you own or are authorized to modify to MP4, or convert its audio to MP3, M4A or WAV.",
+chooseVideo:"Choose a video",convert:"Convert",discover:"Discover Multi Down",
+featuresTitle:"Practical tools to manage your videos.",featuresIntro:"Multi Down brings together useful tools for checking available information from selected links and converting personal files.",
+feature1Title:"Video link analysis",feature1Desc:"Paste a compatible link to check available information. Results depend on the platform, access to the content and technical availability.",
+feature2Title:"File conversion",feature2Desc:"Convert video files to MP4 or extract audio as MP3, M4A or WAV. Results depend on the source file.",
+feature3Title:"Common formats",feature3Desc:"MP4 is useful for video. MP3, M4A and WAV serve different listening, sharing and audio-processing needs.",
+feature4Title:"Accessible interface",feature4Desc:"The tools are arranged in a clear interface for phones, tablets and computers.",
+feature5Title:"Personal file processing",feature5Desc:"Select a file from your device to convert it. Check its size, integrity and your usage rights first.",
+feature6Title:"Clear information",feature6Desc:"Recognizing a link does not necessarily mean downloading is possible. Source restrictions and applicable rights must be considered.",
+guide:"User guide",guideTitle:"How do you use Multi Down?",guideIntro:"These steps explain how to use the site's two main tools: link analysis and file conversion.",
+step1Title:"Choose your tool",step1Desc:"Paste a video link into the analysis area or select a file from your device to convert.",
+step2Title:"Check the options",step2Desc:"For a compatible link, review the available qualities. For a file, choose an output format.",
+step3Title:"Start processing",step3Desc:"Click the relevant button and wait. Processing time depends on file size and source.",
+step4Title:"Get your result",step4Desc:"When processing succeeds, the file is sent to your browser. Check your device's downloads folder.",
+formatTitle:"Available formats",videoFile:"Video file",audioFile:"Audio file",compressedAudio:"Compressed audio",uncompressedAudio:"Uncompressed audio",
+tips:"Practical tips",tipsTitle:"Choosing video and audio formats.",tipsIntro:"Understanding formats helps you choose an output suited to your device and needs.",
+tip1Title:"When should you choose MP4?",tip1Desc:"MP4 is widely supported by phones, computers and software. It is suitable for playing and sharing videos.",
+tip2Title:"MP3, M4A or WAV?",tip2Desc:"MP3 is widely used and easy to share. M4A is another compressed audio option. WAV is often chosen when uncompressed audio is needed.",
+tip3Title:"Check files before conversion",tip3Desc:"Make sure the video plays, the file is complete and its size is within the stated limit.",
+tip4Title:"Understanding video quality",tip4Desc:"Higher resolution can provide more detail but generally requires more storage and bandwidth.",
+tip5Title:"Allow enough storage",tip5Desc:"Make sure your device has enough free space for the converted or downloaded file.",
+tip6Title:"Respect usage rights",tip6Desc:"Only use content you own, that is rights-free or that you are authorized to use. Platform rules also apply.",
+help:"Help and answers",faqTitle:"Frequently asked questions.",faqIntro:"Answers to help you understand the tools, formats and service limitations.",
+q1:"What is Multi Down?",a1:"Multi Down is an independent service offering tools to analyze selected video links and convert video files into common formats.",
+q2:"Do all video links work?",a2:"No. Availability depends on the platform, access restrictions and technical capabilities. A recognized link does not guarantee a download.",
+q3:"How do I analyze a link?",a3:"Copy the video address, paste it into the field and click Analyze link. Available information will appear if the source is compatible.",
+q4:"Is YouTube downloading always available?",a4:"Availability depends on technical capabilities, source restrictions and applicable rules. Downloads are not guaranteed. You must have the necessary rights and follow platform terms.",
+q5:"Can I convert my own videos?",a5:"Yes. Select a video from your device, choose MP4, MP3, M4A or WAV and start conversion. Only use files you are allowed to modify.",
+q6:"Which formats are available?",a6:"Conversion offers MP4 for video and MP3, M4A and WAV for audio.",
+q7:"What is the maximum file size?",a7:"The displayed conversion limit is 500 MB. Processing may also depend on duration, format and available resources.",
+q8:"Why might conversion fail?",a8:"The file may be damaged, incomplete, too large or use an unsupported codec. Check the file and stated limits.",
+q9:"Are my files stored after processing?",a9:"See our privacy policy for information about data collection and file processing.",
+q10:"Is Multi Down affiliated with these platforms?",a10:"No. Multi Down is independent and is not affiliated with YouTube, TikTok, Facebook, Instagram or Meta.",
+q11:"Can I use any video?",a11:"No. Respect copyright, creator permissions and platform terms. Only use content you own or are authorized to use.",
+q12:"How can I contact Multi Down?",a12:"Visit our contact page to find ways to reach the site team.",
+ctaTitle:"A clear and practical video toolbox.",ctaDesc:"Explore Multi Down tools for compatible links and personal file conversion. Use the service responsibly and respect content rights.",
+discoverTools:"Explore the tools",footerIntro:"Online tools to check selected video information and convert personal files.",footerTools:"Tools and help",footerInfo:"Legal information",
+about:"About",contact:"Contact",privacy:"Privacy",terms:"Terms of use",copyrightNotice:"Multi Down is an independent service and is not affiliated with YouTube, TikTok, Facebook, Instagram or Meta. Users are responsible for respecting copyright and platform terms.",rights:"All rights reserved."
+},
+es:{
+navTool:"Herramienta",navPlatforms:"Plataformas",navHow:"Funcionamiento",navTips:"Consejos",install:"📱 Instalar",try:"Probar",
+eyebrow:"Un espacio sencillo para tus archivos de vídeo",heroTitle:"Tus vídeos,<br><span>de forma sencilla.</span>",
+heroDesc:"Consulta información de algunos enlaces compatibles y convierte tus archivos en formatos habituales de vídeo o audio.",
+start:"Comenzar →",howWorks:"Cómo funciona",proof1:"Interfaz sencilla",proof2:"Móvil y ordenador",proof3:"Sin registro",
+toolbox:"Herramientas de vídeo",service:"Herramientas de vídeo",analyze:"Analizar enlace",availableOptions:"Opciones disponibles",videoQuality:"Calidad de vídeo",downloadVideo:"Descargar vídeo",
+convertTitle:"Convertir un vídeo",convertDesc:"Convierte un vídeo propio o autorizado a MP4, o transforma su audio a MP3, M4A o WAV.",
+chooseVideo:"Elegir un vídeo",convert:"Convertir",discover:"Descubre Multi Down",
+featuresTitle:"Herramientas prácticas para gestionar tus vídeos.",featuresIntro:"Multi Down reúne herramientas para consultar información disponible de algunos enlaces y convertir archivos personales.",
+feature1Title:"Análisis de enlaces",feature1Desc:"Pega un enlace compatible para consultar la información disponible. Los resultados dependen de la plataforma y del acceso al contenido.",
+feature2Title:"Conversión de archivos",feature2Desc:"Convierte vídeos a MP4 o extrae audio en MP3, M4A o WAV.",
+feature3Title:"Formatos habituales",feature3Desc:"MP4 sirve para vídeo. MP3, M4A y WAV responden a distintas necesidades de audio.",
+feature4Title:"Interfaz accesible",feature4Desc:"Herramientas organizadas para teléfonos, tabletas y ordenadores.",
+feature5Title:"Archivos personales",feature5Desc:"Selecciona un archivo para convertirlo. Comprueba su tamaño, integridad y tus derechos de uso.",
+feature6Title:"Información transparente",feature6Desc:"Reconocer un enlace no garantiza que se pueda descargar. Ten en cuenta las restricciones y los derechos aplicables.",
+guide:"Guía de uso",guideTitle:"¿Cómo utilizar Multi Down?",guideIntro:"Estos pasos explican cómo utilizar el análisis de enlaces y la conversión de archivos.",
+step1Title:"Elige tu herramienta",step1Desc:"Pega un enlace o selecciona un archivo de tu dispositivo.",
+step2Title:"Comprueba las opciones",step2Desc:"Revisa las calidades disponibles o elige un formato de salida.",
+step3Title:"Inicia el proceso",step3Desc:"Pulsa el botón correspondiente y espera a que termine el proceso.",
+step4Title:"Obtén el resultado",step4Desc:"Cuando termine, el archivo se enviará al navegador.",
+formatTitle:"Formatos disponibles",videoFile:"Archivo de vídeo",audioFile:"Archivo de audio",compressedAudio:"Audio comprimido",uncompressedAudio:"Audio sin comprimir",
+tips:"Consejos prácticos",tipsTitle:"Elegir formatos de vídeo y audio.",tipsIntro:"Conocer los formatos ayuda a elegir una salida adecuada.",
+tip1Title:"¿Cuándo elegir MP4?",tip1Desc:"MP4 es compatible con muchos teléfonos, ordenadores y programas.",
+tip2Title:"¿MP3, M4A o WAV?",tip2Desc:"MP3 es común y fácil de compartir. M4A es otra opción comprimida. WAV conserva audio sin comprimir.",
+tip3Title:"Comprueba el archivo",tip3Desc:"Asegúrate de que el vídeo se reproduce y respeta el límite de tamaño.",
+tip4Title:"Calidad de vídeo",tip4Desc:"Una resolución mayor puede ofrecer más detalle y necesita más espacio.",
+tip5Title:"Espacio suficiente",tip5Desc:"Comprueba que tu dispositivo tenga espacio libre.",
+tip6Title:"Respeta los derechos",tip6Desc:"Utiliza contenido propio, libre de derechos o autorizado.",
+help:"Ayuda y respuestas",faqTitle:"Preguntas frecuentes.",faqIntro:"Respuestas sobre herramientas, formatos y límites.",
+q1:"¿Qué es Multi Down?",a1:"Multi Down es un servicio independiente para analizar algunos enlaces y convertir archivos.",
+q2:"¿Funcionan todos los enlaces?",a2:"No. Depende de la plataforma, el acceso y las limitaciones técnicas.",
+q3:"¿Cómo analizo un enlace?",a3:"Copia la dirección, pégala y pulsa Analizar enlace.",
+q4:"¿Siempre se pueden descargar vídeos de YouTube?",a4:"La disponibilidad depende de las restricciones y posibilidades técnicas. No se garantiza la descarga. Debes tener los derechos necesarios.",
+q5:"¿Puedo convertir mis vídeos?",a5:"Sí. Selecciona un archivo y elige MP4, MP3, M4A o WAV.",
+q6:"¿Qué formatos hay?",a6:"MP4 para vídeo y MP3, M4A y WAV para audio.",
+q7:"¿Cuál es el tamaño máximo?",a7:"El límite indicado para la conversión es de 500 MB.",
+q8:"¿Por qué puede fallar la conversión?",a8:"El archivo puede estar dañado, incompleto o usar un códec no compatible.",
+q9:"¿Se guardan mis archivos?",a9:"Consulta nuestra política de privacidad para conocer el tratamiento de archivos.",
+q10:"¿Está afiliado Multi Down a otras plataformas?",a10:"No. Multi Down es independiente y no está afiliado a esas plataformas.",
+q11:"¿Puedo utilizar cualquier vídeo?",a11:"No. Respeta los derechos de autor y las condiciones de las plataformas.",
+q12:"¿Cómo puedo contactar?",a12:"Consulta nuestra página de contacto.",
+ctaTitle:"Herramientas de vídeo claras y prácticas.",ctaDesc:"Utiliza Multi Down responsablemente y respeta los derechos de cada contenido.",
+discoverTools:"Ver herramientas",footerIntro:"Herramientas en línea para consultar información y convertir archivos.",footerTools:"Herramientas y ayuda",footerInfo:"Información legal",
+about:"Acerca de",contact:"Contacto",privacy:"Privacidad",terms:"Condiciones de uso",copyrightNotice:"Multi Down es independiente y no está afiliado a YouTube, TikTok, Facebook, Instagram ni Meta. Los usuarios son responsables de respetar los derechos de autor.",rights:"Todos los derechos reservados."
+},
+pt:{
+navTool:"Ferramenta",navPlatforms:"Plataformas",navHow:"Funcionamento",navTips:"Dicas",install:"📱 Instalar",try:"Experimentar",
+eyebrow:"Um espaço simples para os teus ficheiros de vídeo",heroTitle:"Os teus vídeos,<br><span>com simplicidade.</span>",
+heroDesc:"Consulta informações de alguns links compatíveis e converte os teus ficheiros para formatos comuns de vídeo ou áudio.",
+start:"Começar →",howWorks:"Como funciona",proof1:"Interface simples",proof2:"Telemóvel e computador",proof3:"Sem registo",
+toolbox:"Ferramentas de vídeo",service:"Ferramentas de vídeo",analyze:"Analisar link",availableOptions:"Opções disponíveis",videoQuality:"Qualidade do vídeo",downloadVideo:"Descarregar vídeo",
+convertTitle:"Converter um vídeo",convertDesc:"Converte um vídeo teu ou autorizado para MP4, ou transforma o áudio em MP3, M4A ou WAV.",
+chooseVideo:"Escolher um vídeo",convert:"Converter",discover:"Descobre o Multi Down",
+featuresTitle:"Ferramentas práticas para gerir os teus vídeos.",featuresIntro:"O Multi Down reúne ferramentas para consultar informações disponíveis de alguns links e converter ficheiros pessoais.",
+feature1Title:"Análise de links",feature1Desc:"Cola um link compatível para consultar as informações disponíveis. Os resultados dependem da plataforma e do acesso ao conteúdo.",
+feature2Title:"Conversão de ficheiros",feature2Desc:"Converte vídeos para MP4 ou extrai áudio em MP3, M4A ou WAV.",
+feature3Title:"Formatos comuns",feature3Desc:"MP4 é útil para vídeo. MP3, M4A e WAV respondem a diferentes necessidades de áudio.",
+feature4Title:"Interface acessível",feature4Desc:"Ferramentas organizadas para telemóveis, tablets e computadores.",
+feature5Title:"Ficheiros pessoais",feature5Desc:"Seleciona um ficheiro para converter. Verifica o tamanho, a integridade e os direitos de utilização.",
+feature6Title:"Informação transparente",feature6Desc:"Reconhecer um link não significa que a transferência seja possível. Considera as restrições e os direitos aplicáveis.",
+guide:"Guia de utilização",guideTitle:"Como utilizar o Multi Down?",guideIntro:"Estes passos explicam como utilizar a análise de links e a conversão de ficheiros.",
+step1Title:"Escolhe a ferramenta",step1Desc:"Cola um link ou seleciona um ficheiro do teu dispositivo.",
+step2Title:"Verifica as opções",step2Desc:"Consulta as qualidades disponíveis ou escolhe um formato de saída.",
+step3Title:"Inicia o processamento",step3Desc:"Clica no botão correspondente e aguarda.",
+step4Title:"Obtém o resultado",step4Desc:"Quando terminar, o ficheiro será enviado para o navegador.",
+formatTitle:"Formatos disponíveis",videoFile:"Ficheiro de vídeo",audioFile:"Ficheiro de áudio",compressedAudio:"Áudio comprimido",uncompressedAudio:"Áudio não comprimido",
+tips:"Dicas práticas",tipsTitle:"Escolher formatos de vídeo e áudio.",tipsIntro:"Conhecer os formatos ajuda a escolher uma saída adequada.",
+tip1Title:"Quando escolher MP4?",tip1Desc:"MP4 é compatível com muitos telemóveis, computadores e programas.",
+tip2Title:"MP3, M4A ou WAV?",tip2Desc:"MP3 é comum e fácil de partilhar. M4A é outra opção comprimida. WAV mantém áudio não comprimido.",
+tip3Title:"Verifica o ficheiro",tip3Desc:"Confirma que o vídeo funciona e respeita o limite de tamanho.",
+tip4Title:"Qualidade de vídeo",tip4Desc:"Uma resolução maior pode oferecer mais detalhe e exigir mais espaço.",
+tip5Title:"Espaço suficiente",tip5Desc:"Confirma que o dispositivo tem espaço livre.",
+tip6Title:"Respeita os direitos",tip6Desc:"Utiliza conteúdos próprios, livres de direitos ou autorizados.",
+help:"Ajuda e respostas",faqTitle:"Perguntas frequentes.",faqIntro:"Respostas sobre ferramentas, formatos e limites.",
+q1:"O que é o Multi Down?",a1:"O Multi Down é um serviço independente para analisar alguns links e converter ficheiros.",
+q2:"Todos os links funcionam?",a2:"Não. Depende da plataforma, do acesso e das limitações técnicas.",
+q3:"Como analisar um link?",a3:"Copia o endereço, cola-o no campo e clica em Analisar link.",
+q4:"A transferência de vídeos do YouTube está sempre disponível?",a4:"A disponibilidade depende das restrições e das possibilidades técnicas. Não é garantida. Deves ter os direitos necessários.",
+q5:"Posso converter os meus vídeos?",a5:"Sim. Seleciona um ficheiro e escolhe MP4, MP3, M4A ou WAV.",
+q6:"Que formatos existem?",a6:"MP4 para vídeo e MP3, M4A e WAV para áudio.",
+q7:"Qual é o tamanho máximo?",a7:"O limite indicado para conversão é de 500 MB.",
+q8:"Porque pode falhar a conversão?",a8:"O ficheiro pode estar danificado, incompleto ou utilizar um codec incompatível.",
+q9:"Os meus ficheiros são guardados?",a9:"Consulta a nossa política de privacidade para saber como os ficheiros são tratados.",
+q10:"O Multi Down é afiliado de outras plataformas?",a10:"Não. O Multi Down é independente e não está afiliado a essas plataformas.",
+q11:"Posso utilizar qualquer vídeo?",a11:"Não. Respeita os direitos de autor e as condições das plataformas.",
+q12:"Como posso contactar?",a12:"Consulta a nossa página de contacto.",
+ctaTitle:"Ferramentas de vídeo claras e práticas.",ctaDesc:"Utiliza o Multi Down de forma responsável e respeita os direitos de cada conteúdo.",
+discoverTools:"Ver ferramentas",footerIntro:"Ferramentas online para consultar informações e converter ficheiros.",footerTools:"Ferramentas e ajuda",footerInfo:"Informações legais",
+about:"Sobre",contact:"Contacto",privacy:"Privacidade",terms:"Termos de utilização",copyrightNotice:"O Multi Down é independente e não está afiliado ao YouTube, TikTok, Facebook, Instagram ou Meta. Os utilizadores são responsáveis pelo respeito dos direitos de autor.",rights:"Todos os direitos reservados."
+},
+ar:{
+navTool:"الأداة",navPlatforms:"المنصات",navHow:"طريقة الاستخدام",navTips:"نصائح",install:"📱 تثبيت",try:"جرّب",
+eyebrow:"مساحة بسيطة لملفات الفيديو",heroTitle:"فيديوهاتك،<br><span>بكل سهولة.</span>",
+heroDesc:"اعرض المعلومات المتاحة لبعض الروابط المتوافقة وحوّل ملفاتك إلى صيغ فيديو أو صوت شائعة.",
+start:"ابدأ الآن ←",howWorks:"كيف يعمل",proof1:"واجهة بسيطة",proof2:"الهاتف والحاسوب",proof3:"بدون تسجيل",
+toolbox:"أدوات الفيديو",service:"أدوات الفيديو",analyze:"تحليل الرابط",availableOptions:"الخيارات المتاحة",videoQuality:"جودة الفيديو",downloadVideo:"تنزيل الفيديو",
+convertTitle:"تحويل فيديو",convertDesc:"حوّل فيديو تملكه أو لديك إذن بتعديله إلى MP4 أو حوّل الصوت إلى MP3 أو M4A أو WAV.",
+chooseVideo:"اختر فيديو",convert:"تحويل",discover:"اكتشف Multi Down",
+featuresTitle:"أدوات عملية لإدارة فيديوهاتك.",featuresIntro:"يجمع Multi Down أدوات للاطلاع على المعلومات المتاحة لبعض الروابط وتحويل الملفات الشخصية.",
+feature1Title:"تحليل روابط الفيديو",feature1Desc:"أدخل رابطاً متوافقاً للاطلاع على المعلومات المتاحة. تعتمد النتائج على المنصة وإمكانية الوصول إلى المحتوى.",
+feature2Title:"تحويل الملفات",feature2Desc:"حوّل ملفات الفيديو إلى MP4 أو استخرج الصوت بصيغ MP3 وM4A وWAV.",
+feature3Title:"صيغ شائعة",feature3Desc:"تُستخدم MP4 للفيديو، بينما تلبي MP3 وM4A وWAV احتياجات صوتية مختلفة.",
+feature4Title:"واجهة سهلة",feature4Desc:"الأدوات مرتبة في واجهة واضحة للهواتف والأجهزة اللوحية والحواسيب.",
+feature5Title:"معالجة الملفات الشخصية",feature5Desc:"اختر ملفاً من جهازك لتحويله. تحقق من حجمه وسلامته وحقوق استخدامه أولاً.",
+feature6Title:"معلومات واضحة",feature6Desc:"التعرّف على الرابط لا يعني بالضرورة إمكانية تنزيله. يجب مراعاة قيود المصدر والحقوق.",
+guide:"دليل الاستخدام",guideTitle:"كيف تستخدم Multi Down؟",guideIntro:"توضح هذه الخطوات كيفية استخدام تحليل الروابط وتحويل الملفات.",
+step1Title:"اختر الأداة",step1Desc:"أدخل رابط فيديو أو اختر ملفاً من جهازك لتحويله.",
+step2Title:"تحقق من الخيارات",step2Desc:"راجع الجودة المتاحة للرابط أو اختر صيغة الملف الناتج.",
+step3Title:"ابدأ المعالجة",step3Desc:"اضغط على الزر المناسب وانتظر انتهاء المعالجة.",
+step4Title:"احصل على النتيجة",step4Desc:"بعد نجاح المعالجة، يُرسل الملف إلى المتصفح.",
+formatTitle:"الصيغ المتاحة",videoFile:"ملف فيديو",audioFile:"ملف صوتي",compressedAudio:"صوت مضغوط",uncompressedAudio:"صوت غير مضغوط",
+tips:"نصائح عملية",tipsTitle:"اختيار صيغ الفيديو والصوت.",tipsIntro:"يساعد فهم الصيغ على اختيار النتيجة المناسبة لجهازك واحتياجاتك.",
+tip1Title:"متى تختار MP4؟",tip1Desc:"تدعم الهواتف والحواسيب والبرامج صيغة MP4 على نطاق واسع.",
+tip2Title:"MP3 أم M4A أم WAV؟",tip2Desc:"صيغة MP3 شائعة وسهلة المشاركة. وM4A خيار مضغوط آخر، بينما WAV مناسب للصوت غير المضغوط.",
+tip3Title:"تحقق من الملف",tip3Desc:"تأكد من إمكانية تشغيل الفيديو وأن الملف كامل ولا يتجاوز الحجم المحدد.",
+tip4Title:"جودة الفيديو",tip4Desc:"قد توفر الدقة الأعلى تفاصيل أكثر لكنها تحتاج إلى مساحة وتدفق بيانات أكبر.",
+tip5Title:"مساحة تخزين كافية",tip5Desc:"تأكد من وجود مساحة كافية على جهازك لاستقبال الملف.",
+tip6Title:"احترام حقوق الاستخدام",tip6Desc:"استخدم المحتوى الذي تملكه أو المصرح لك باستخدامه فقط، والتزم بقواعد المنصات.",
+help:"المساعدة والإجابات",faqTitle:"الأسئلة الشائعة.",faqIntro:"إجابات لفهم الأدوات والصيغ وحدود الخدمة.",
+q1:"ما هو Multi Down؟",a1:"Multi Down خدمة مستقلة توفر أدوات لتحليل بعض الروابط وتحويل ملفات الفيديو إلى صيغ شائعة.",
+q2:"هل تعمل جميع الروابط؟",a2:"لا. يعتمد ذلك على المنصة وإمكانية الوصول والقيود التقنية. ولا يضمن التعرف على الرابط إمكانية تنزيله.",
+q3:"كيف أحلل رابطاً؟",a3:"انسخ عنوان الفيديو والصقه في الحقل ثم اضغط على تحليل الرابط.",
+q4:"هل تنزيل فيديوهات YouTube متاح دائماً؟",a4:"يعتمد التوفر على القيود والإمكانات التقنية. لا يوجد ضمان للتنزيل، ويجب أن تمتلك الحقوق اللازمة.",
+q5:"هل يمكنني تحويل فيديوهاتي؟",a5:"نعم. اختر ملفاً وحدد MP4 أو MP3 أو M4A أو WAV.",
+q6:"ما الصيغ المتاحة؟",a6:"MP4 للفيديو وMP3 وM4A وWAV للصوت.",
+q7:"ما الحد الأقصى لحجم الملف؟",a7:"الحد المعروض للتحويل هو 500 ميغابايت.",
+q8:"لماذا قد يفشل التحويل؟",a8:"قد يكون الملف تالفاً أو غير مكتمل أو يستخدم ترميزاً غير مدعوم.",
+q9:"هل يتم الاحتفاظ بملفاتي؟",a9:"راجع سياسة الخصوصية لمعرفة كيفية التعامل مع الملفات والبيانات.",
+q10:"هل Multi Down تابع للمنصات الأخرى؟",a10:"لا. Multi Down خدمة مستقلة وغير تابعة لتلك المنصات.",
+q11:"هل يمكنني استخدام أي فيديو؟",a11:"لا. يجب احترام حقوق النشر وشروط المنصات واستخدام المحتوى المصرح به فقط.",
+q12:"كيف أتواصل مع Multi Down؟",a12:"راجع صفحة الاتصال لمعرفة طرق التواصل.",
+ctaTitle:"مجموعة أدوات فيديو واضحة وعملية.",ctaDesc:"استخدم أدوات Multi Down بمسؤولية واحترم حقوق كل محتوى.",
+discoverTools:"اكتشف الأدوات",footerIntro:"أدوات عبر الإنترنت للاطلاع على المعلومات وتحويل الملفات الشخصية.",footerTools:"الأدوات والمساعدة",footerInfo:"المعلومات القانونية",
+about:"من نحن",contact:"اتصل بنا",privacy:"الخصوصية",terms:"شروط الاستخدام",copyrightNotice:"Multi Down خدمة مستقلة وغير تابعة لـ YouTube أو TikTok أو Facebook أو Instagram أو Meta. يتحمل المستخدمون مسؤولية احترام حقوق النشر.",rights:"جميع الحقوق محفوظة."
+}
+};
 
-function afficherErreur(message) {
-const resultBox=document.getElementById("resultBox");
+function setLanguage(lang){
+const dict=translations[lang]||translations.fr;
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-i18n]").forEach(function(el){
+const key=el.dataset.i18n;
+if(dict[key])el.innerHTML=dict[key];
+});
+const input=document.getElementById("videoUrl");
+const placeholders={
+fr:"Colle ton lien vidéo ici...",en:"Paste your video link here...",
+es:"Pega aquí el enlace del vídeo...",pt:"Cola aqui o link do vídeo...",
+ar:"ألصق رابط الفيديو هنا..."
+};
+input.placeholder=placeholders[lang]||placeholders.fr;
+localStorage.setItem("multidown-language",lang);
+}
+const languageSelect=document.getElementById("languageSelect");
+languageSelect.addEventListener("change",function(){setLanguage(this.value)});
+try{
+const savedLanguage=localStorage.getItem("multidown-language");
+if(savedLanguage&&translations[savedLanguage]){
+languageSelect.value=savedLanguage;
+setLanguage(savedLanguage);
+}
+}catch(_){}
+
+function afficherErreur(message){
+const box=document.getElementById("resultBox");
 document.getElementById("platformBadge").textContent="Information";
 document.getElementById("resultName").textContent="Analyse indisponible";
 document.getElementById("resultMessage").textContent=message;
-resultBox.classList.add("show");
+box.classList.add("show");
 }
-
-function nettoyerAnciensResultats() {
-[
-"youtubePreview",
-"tiktokPreview",
-"metaPreview",
-"socialDownload",
-"directDownload",
-"guideMessage"
-].forEach(function(id){
-const element=document.getElementById(id);
-if(element)element.remove();
+function nettoyerAnciensResultats(){
+["youtubePreview","tiktokPreview","metaPreview","guideMessage","dynamicDownload"].forEach(function(id){
+const el=document.getElementById(id);if(el)el.remove();
 });
+document.getElementById("remoteOptions").classList.remove("show");
 }
-
-function telechargerBlob(blob,filename) {
+function telechargerBlob(blob,filename){
 if(!blob||!blob.size)throw new Error("Le fichier reçu est vide.");
-
 const objectUrl=URL.createObjectURL(blob);
 const link=document.createElement("a");
-
-link.href=objectUrl;
-link.download=filename;
-
-document.body.appendChild(link);
-link.click();
-link.remove();
-
-setTimeout(function(){
-URL.revokeObjectURL(objectUrl);
-},60000);
+link.href=objectUrl;link.download=filename;
+document.body.appendChild(link);link.click();link.remove();
+setTimeout(function(){URL.revokeObjectURL(objectUrl)},60000);
 }
-
-async function lireErreur(response,defaultMessage) {
+async function lireErreur(response,defaultMessage){
 let message=defaultMessage;
-
-try {
+try{
 const data=await response.json();
-
 if(data&&data.error)message=data.error;
 else if(data&&data.message)message=data.message;
-
-} catch(_) {}
-
+}catch(_){}
 return message;
 }
-
-async function telechargerFichier(url,platform,button,filename) {
-const originalText=button.textContent;
-
-button.disabled=true;
-button.textContent="Téléchargement en cours…";
-
-try {
-const response=await fetch(url,{
-method:"GET",
-credentials:"same-origin"
+function ajouterOption(select,value,label){
+const option=document.createElement("option");
+option.value=String(value);option.textContent=label;select.appendChild(option);
+}
+async function telechargerFichierDistant(){
+const button=document.getElementById("remoteVideoButton");
+const original=button.textContent;
+const url=document.getElementById("videoUrl").value.trim();
+const formatId=document.getElementById("remoteVideoFormat").value;
+const status=document.getElementById("remoteStatus");
+if(!url||!formatId){status.textContent="Choisis une qualité vidéo disponible.";return}
+const params=new URLSearchParams();
+params.set("url",url);
+params.set("type","video");
+params.set("formatId",formatId);
+button.disabled=true;button.textContent="Préparation…";
+status.textContent="Le serveur prépare ton fichier. Patiente…";
+try{
+const response=await fetch("/api/media/remote/download?"+params.toString(),{
+method:"GET",credentials:"same-origin"
 });
-
 const contentType=response.headers.get("content-type")||"";
-
-if(!response.ok||contentType.includes("application/json")) {
+if(!response.ok||contentType.includes("application/json")){
 throw new Error(await lireErreur(response,"Le téléchargement n'a pas pu aboutir."));
 }
-
 const blob=await response.blob();
-
-telechargerBlob(blob,filename||"multidown.mp4");
-
-document.getElementById("resultName").textContent="Téléchargement lancé !";
-document.getElementById("resultMessage").textContent="Le fichier a été transmis au navigateur. Vérifie tes téléchargements.";
-
-} catch(error) {
-afficherErreur(error.message||"Erreur réseau pendant le téléchargement.");
-
-} finally {
-button.disabled=false;
-button.textContent=originalText;
+telechargerBlob(blob,"multidown-video.mp4");
+status.textContent="Fichier transmis au navigateur. Vérifie tes téléchargements.";
+}catch(error){
+status.textContent=error.message||"Erreur pendant le téléchargement.";
+}finally{
+button.disabled=false;button.textContent=original;
 }
 }
-
-function ajouterBoutonTelechargement(url,platform,id) {
-const resultBox=document.getElementById("resultBox");
-
-if(document.getElementById(id))return;
-
-const button=document.createElement("button");
-
-button.type="button";
-button.id=id;
-button.className="btn btn-primary";
-button.textContent="⬇ Télécharger la vidéo";
-button.style.width="100%";
-button.style.marginTop="14px";
-
-button.addEventListener("click",function(){
-telechargerFichier(url,platform,button,"multidown.mp4");
-});
-
-resultBox.appendChild(button);
-}
-
-function ajouterOption(select,value,label) {
-const option=document.createElement("option");
-option.value=String(value);
-option.textContent=label;
-select.appendChild(option);
-}
-
-/* Remplissage des options distantes */
-
-function remplirOptionsDistant(data) {
+async function analyserOptionsDistantes(url){
 const box=document.getElementById("remoteOptions");
-const videoSelect=document.getElementById("remoteVideoFormat");
-const audioSelect=document.getElementById("remoteAudioTrack");
-const subtitleSelect=document.getElementById("remoteSubtitleTrack");
-
-const videoButton=document.getElementById("remoteVideoButton");
-const audioButton=document.getElementById("remoteAudioButton");
-const subtitleButton=document.getElementById("remoteSubtitleButton");
-
+const select=document.getElementById("remoteVideoFormat");
+const button=document.getElementById("remoteVideoButton");
 const status=document.getElementById("remoteStatus");
-
-videoSelect.innerHTML="";
-audioSelect.innerHTML="";
-subtitleSelect.innerHTML="";
-
+box.classList.add("show");
+select.innerHTML="<option value=''>Chargement des qualités…</option>";
+select.disabled=true;button.disabled=true;
+status.textContent="Recherche des qualités vidéo disponibles…";
+try{
+const response=await fetch("/api/media/remote/info",{
+method:"POST",headers:{"Content-Type":"application/json"},
+credentials:"same-origin",body:JSON.stringify({url:url})
+});
+let data;
+try{data=await response.json()}catch(_){throw new Error("Réponse illisible pendant la recherche des options.")}
+if(!response.ok||!data||data.ok!==true){
+throw new Error(data?.error||"Les options vidéo n'ont pas pu être récupérées.");
+}
 const qualities=Array.isArray(data.qualities)?data.qualities:[];
-const audioTracks=Array.isArray(data.audioTracks)?data.audioTracks:[];
-const subtitles=Array.isArray(data.subtitles)?data.subtitles:[];
-
+select.innerHTML="";
 qualities.forEach(function(item){
 if(!item||item.formatId===undefined||item.formatId===null)return;
-
 let label=item.resolution||(item.height?item.height+"p":"Qualité disponible");
-
 if(item.extension)label+=" · "+item.extension.toUpperCase();
 if(item.fps)label+=" · "+item.fps+" fps";
-
 if(item.filesize){
 const size=(Number(item.filesize)/1024/1024).toFixed(1);
 if(Number.isFinite(Number(size)))label+=" · "+size+" Mo";
 }
-
 if(item.hasAudio)label+=" · Audio inclus";
-
-ajouterOption(videoSelect,item.formatId,label);
+ajouterOption(select,item.formatId,label);
 });
-
-audioTracks.forEach(function(item,index){
-if(!item||item.formatId===undefined||item.formatId===null)return;
-
-let label=item.language&&item.language!=="und"
-?item.language
-:"Piste audio "+(index+1);
-
-if(item.title)label+=" — "+item.title;
-if(item.extension)label+=" · "+item.extension.toUpperCase();
-
-ajouterOption(audioSelect,item.formatId,label);
-});
-
-subtitles.forEach(function(item){
-if(!item||!item.language)return;
-
-const source=item.source==="automatic"?"automatic":"manual";
-
-let label=item.language;
-
-if(item.title)label+=" — "+item.title;
-
-label+=source==="automatic"?" (automatique)":" (disponible)";
-
-const option=document.createElement("option");
-option.value=item.language;
-option.textContent=label;
-option.dataset.source=source;
-
-subtitleSelect.appendChild(option);
-});
-
-if(qualities.length===0){
-ajouterOption(videoSelect,"","Aucune qualité vidéo disponible");
+if(!select.options.length){
+ajouterOption(select,"","Aucune qualité vidéo disponible");
+status.textContent="Aucune qualité vidéo n'a été signalée par cette source.";
+select.disabled=true;button.disabled=true;return false;
 }
-
-videoSelect.disabled=qualities.length===0;
-
-if(audioTracks.length===0){
-ajouterOption(audioSelect,"","Aucune piste audio identifiée");
-audioSelect.disabled=true;
-}else{
-audioSelect.disabled=false;
-}
-
-if(subtitles.length===0){
-ajouterOption(subtitleSelect,"","Aucun sous-titre disponible");
-subtitleSelect.disabled=true;
-}else{
-subtitleSelect.disabled=false;
-}
-
-const audioPossible=data.audioAvailable===true||
-audioTracks.length>0||
-qualities.some(function(item){
-return item&&item.hasAudio===true;
-});
-
-videoButton.disabled=qualities.length===0;
-audioButton.disabled=!audioPossible;
-subtitleButton.disabled=subtitles.length===0;
-
-box.classList.add("show");
-
-const parts=[];
-
-parts.push(qualities.length+" qualité(s) vidéo");
-parts.push(audioTracks.length+" piste(s) audio identifiée(s)");
-parts.push(subtitles.length+" piste(s) de sous-titres");
-
-status.textContent=parts.join(" · ")+".";
-
-if(!audioPossible){
-status.textContent+=" Aucune piste audio exploitable n'a été signalée par la source.";
-}
-}
-
-/* Analyse des options distantes */
-
-async function analyserOptionsDistantes(url) {
-const box=document.getElementById("remoteOptions");
-const status=document.getElementById("remoteStatus");
-
-const videoSelect=document.getElementById("remoteVideoFormat");
-const audioSelect=document.getElementById("remoteAudioTrack");
-const subtitleSelect=document.getElementById("remoteSubtitleTrack");
-
-box.classList.add("show");
-
-status.textContent="Recherche des qualités, pistes audio et sous-titres…";
-
-try {
-const response=await fetch("/api/media/remote/info",{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-credentials:"same-origin",
-body:JSON.stringify({url:url})
-});
-
-let data;
-
-try {
-data=await response.json();
-} catch(_) {
-throw new Error("Réponse illisible pendant la recherche des options.");
-}
-
-if(!response.ok||!data||data.ok!==true){
-throw new Error(data?.error||"Les options distantes n'ont pas pu être récupérées.");
-}
-
-remplirOptionsDistant(data);
-
+select.disabled=false;
+button.disabled=false;
+status.textContent=qualities.length+" qualité(s) vidéo disponible(s). Choisis une qualité puis lance le téléchargement.";
 return true;
-
-} catch(error) {
-
-videoSelect.innerHTML='<option value="">Qualités indisponibles</option>';
-audioSelect.innerHTML='<option value="">Pistes audio indisponibles</option>';
-subtitleSelect.innerHTML='<option value="">Sous-titres indisponibles</option>';
-
-videoSelect.disabled=true;
-audioSelect.disabled=true;
-subtitleSelect.disabled=true;
-
-document.getElementById("remoteVideoButton").disabled=true;
-document.getElementById("remoteAudioButton").disabled=true;
-document.getElementById("remoteSubtitleButton").disabled=true;
-
-status.textContent=error.message||"Impossible de récupérer les options de ce lien.";
-
-box.classList.add("show");
-
+}catch(error){
+select.innerHTML="<option value=''>Qualités indisponibles</option>";
+select.disabled=true;button.disabled=true;
+status.textContent=error.message||"Impossible de récupérer les options vidéo.";
 return false;
 }
 }
 
-/* Téléchargement distant pour les plateformes compatibles hors YouTube */
-
-async function telechargerOptionDistant(type,button) {
-const originalText=button.textContent;
-
-const url=document.getElementById("videoUrl").value.trim();
-const videoFormat=document.getElementById("remoteVideoFormat").value;
-const audioTrack=document.getElementById("remoteAudioTrack").value;
-const audioFormat=document.getElementById("remoteAudioFormat").value;
-const subtitleTrack=document.getElementById("remoteSubtitleTrack").value;
-const subtitleFormat=document.getElementById("remoteSubtitleFormat").value;
-
-const subtitleOption=document.getElementById("remoteSubtitleTrack").selectedOptions[0];
-const status=document.getElementById("remoteStatus");
-
-if(!url){
-status.textContent="Colle et analyse d'abord un lien.";
-return;
-}
-
-if(type==="video"&&!videoFormat){
-status.textContent="Aucune qualité vidéo n'est disponible.";
-return;
-}
-
-if(type==="subtitle"&&!subtitleTrack){
-status.textContent="Aucun sous-titre n'a été sélectionné.";
-return;
-}
-
-const params=new URLSearchParams();
-params.set("url",url);
-
-let endpoint="/api/media/remote/download";
-
-if(type==="video"){
-params.set("type","video");
-params.set("formatId",videoFormat);
-}
-
-if(type==="audio"){
-params.set("type","audio");
-params.set("audioFormat",audioFormat);
-
-if(audioTrack)params.set("formatId",audioTrack);
-}
-
-if(type==="subtitle"){
-endpoint="/api/media/remote/subtitles";
-params.set("language",subtitleTrack);
-params.set("format",subtitleFormat);
-
-params.set(
-"source",
-subtitleOption&&subtitleOption.dataset.source==="automatic"
-?"automatic"
-:"manual"
-);
-}
-
-button.disabled=true;
-button.textContent="Préparation…";
-
-status.textContent="Le serveur prépare ton fichier. Patiente…";
-
-try {
-const response=await fetch(endpoint+"?"+params.toString(),{
-method:"GET",
-credentials:"same-origin"
-});
-
-const contentType=response.headers.get("content-type")||"";
-
-if(!response.ok||contentType.includes("application/json")){
-throw new Error(await lireErreur(response,"Le fichier distant n'a pas pu être préparé."));
-}
-
-const blob=await response.blob();
-
-const extensions={
-video:"mp4",
-audio:audioFormat,
-subtitle:subtitleFormat
-};
-
-telechargerBlob(blob,"multidown-"+type+"."+extensions[type]);
-
-status.textContent="Fichier transmis au navigateur. Vérifie tes téléchargements.";
-
-} catch(error) {
-status.textContent=error.message||"Une erreur est survenue pendant le téléchargement.";
-
-} finally {
-button.disabled=false;
-button.textContent=originalText;
-}
-}
-
-/* Application principale */
-
-function initialiserMultiDown() {
-
+async function initialiserMultiDown(){
 const form=document.getElementById("downloadForm");
 const input=document.getElementById("videoUrl");
 const resultBox=document.getElementById("resultBox");
-
-const platformBadge=document.getElementById("platformBadge");
-const resultName=document.getElementById("resultName");
-const resultMessage=document.getElementById("resultMessage");
-
 const analyzeButton=document.getElementById("analyzeButton");
 const pasteButton=document.getElementById("pasteButton");
 
 pasteButton.addEventListener("click",async function(){
-
-try {
-if(!navigator.clipboard||!navigator.clipboard.readText){
-throw new Error("Presse-papiers indisponible.");
-}
-
-const copiedText=await navigator.clipboard.readText();
-
-if(!copiedText.trim())throw new Error("Ton presse-papiers est vide.");
-
-input.value=copiedText.trim();
-input.focus();
-
+try{
+if(!navigator.clipboard||!navigator.clipboard.readText)throw new Error("Presse-papiers indisponible.");
+const copied=await navigator.clipboard.readText();
+if(!copied.trim())throw new Error("Ton presse-papiers est vide.");
+input.value=copied.trim();input.focus();
+document.getElementById("platformBadge").textContent="Lien collé";
+document.getElementById("resultName").textContent="Lien ajouté avec succès";
+document.getElementById("resultMessage").textContent="Tu peux maintenant analyser le lien.";
 resultBox.classList.add("show");
-platformBadge.textContent="Lien collé";
-resultName.textContent="Lien ajouté avec succès";
-resultMessage.textContent="Tu peux maintenant appuyer sur Analyser le lien.";
-
-} catch(_) {
-
+}catch(_){
+document.getElementById("platformBadge").textContent="Information";
+document.getElementById("resultName").textContent="Impossible de coller le lien";
+document.getElementById("resultMessage").textContent="Copie le lien puis colle-le manuellement dans le champ.";
 resultBox.classList.add("show");
-platformBadge.textContent="Information";
-resultName.textContent="Impossible de coller le lien";
-resultMessage.textContent="Copie d'abord le lien vidéo puis colle-le manuellement dans le champ.";
 }
 });
 
 form.addEventListener("submit",async function(event){
-
 event.preventDefault();
-
 const url=input.value.trim();
-
 if(!url)return;
-
 nettoyerAnciensResultats();
-
-document.getElementById("remoteOptions").classList.remove("show");
-
-document.getElementById("remoteVideoFormat").innerHTML="<option value=''>Chargement…</option>";
-document.getElementById("remoteAudioTrack").innerHTML="<option value=''>Chargement…</option>";
-document.getElementById("remoteSubtitleTrack").innerHTML="<option value=''>Chargement…</option>";
-
-document.getElementById("remoteVideoButton").disabled=true;
-document.getElementById("remoteAudioButton").disabled=true;
-document.getElementById("remoteSubtitleButton").disabled=true;
-
-document.getElementById("remoteStatus").textContent="Analyse des options disponibles…";
-
 resultBox.classList.add("show");
-
-platformBadge.textContent="Multi Down";
-resultName.textContent="Analyse en cours…";
-resultMessage.textContent="Le serveur vérifie le lien. Patiente un instant.";
-
-analyzeButton.disabled=true;
-analyzeButton.textContent="Analyse…";
-
-try {
-
+document.getElementById("platformBadge").textContent="Multi Down";
+document.getElementById("resultName").textContent="Analyse en cours…";
+document.getElementById("resultMessage").textContent="Le serveur vérifie le lien. Patiente un instant.";
+analyzeButton.disabled=true;analyzeButton.textContent="Analyse…";
+try{
 const response=await fetch("/api/info",{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-credentials:"same-origin",
-body:JSON.stringify({url:url})
+method:"POST",headers:{"Content-Type":"application/json"},
+credentials:"same-origin",body:JSON.stringify({url:url})
 });
-
 let data;
-
-try {
-data=await response.json();
-} catch(_) {
-throw new Error("Le serveur a renvoyé une réponse illisible.");
-}
-
+try{data=await response.json()}catch(_){throw new Error("Le serveur a renvoyé une réponse illisible.")}
 if(!response.ok||!data||data.ok!==true){
 throw new Error((data&&data.error)||"Analyse impossible pour ce lien.");
 }
-
-platformBadge.textContent=data.platform||"Lien reconnu";
-
-/* Lien direct MP4 */
-
-if(data.platform==="Lien direct MP4"&&data.downloadAvailable===true){
-
-resultName.textContent="Vidéo MP4 vérifiée";
-resultMessage.textContent="Le fichier vidéo est accessible.";
-
-ajouterBoutonTelechargement(
-"/api/download-direct?url="+encodeURIComponent(url),
-data.platform,
-"directDownload"
-);
-
-/* YouTube : informations uniquement, aucun téléchargement */
-
-} else if(data.platform==="YouTube"&&data.video){
-
-resultName.textContent=data.video.title||"Vidéo YouTube";
-
-resultMessage.textContent=
-"Chaîne : "+(data.video.channel||"Non disponible")+
-". Multi Down affiche les informations accessibles, mais ne propose pas le téléchargement des vidéos YouTube.";
-
-if(data.video.thumbnail){
-
-const preview=document.createElement("div");
-preview.id="youtubePreview";
-preview.style.marginTop="12px";
-
-const image=document.createElement("img");
-
-image.src=data.video.thumbnail;
-image.alt="Miniature de la vidéo YouTube";
-image.loading="lazy";
-image.style.width="100%";
-image.style.maxWidth="320px";
-image.style.borderRadius="10px";
-
-preview.appendChild(image);
-resultBox.appendChild(preview);
+document.getElementById("platformBadge").textContent=data.platform||"Lien reconnu";
+const platform=data.platform||"";
+const video=data.video||{};
+if(platform==="Lien direct MP4"){
+document.getElementById("resultName").textContent="Vidéo MP4 détectée";
+document.getElementById("resultMessage").textContent="Le lien direct a été vérifié. Les possibilités de téléchargement dépendent de la source.";
+if(data.downloadAvailable===true&&typeof data.downloadUrl==="string"&&data.downloadUrl.startsWith("/api/download-direct?")){
+const button=document.createElement("button");
+button.type="button";button.id="dynamicDownload";button.className="btn btn-primary";
+button.style.width="100%";button.style.marginTop="12px";button.textContent="⬇ Télécharger la vidéo";
+button.addEventListener("click",async function(){
+button.disabled=true;
+try{
+const r=await fetch(data.downloadUrl,{credentials:"same-origin"});
+const type=r.headers.get("content-type")||"";
+if(!r.ok||type.includes("application/json"))throw new Error(await lireErreur(r,"Téléchargement impossible."));
+telechargerBlob(await r.blob(),"multidown.mp4");
+}catch(e){afficherErreur(e.message)}finally{button.disabled=false}
+});
+resultBox.appendChild(button);
 }
-
-/* TikTok */
-
-} else if(data.platform==="TikTok"&&data.video){
-
-const video=data.video;
-
-resultName.textContent=video.title||"Vidéo TikTok";
-
-resultMessage.textContent=
-"Créateur : "+(video.authorName||"Créateur TikTok")+
-". Aperçu de la publication.";
-
-const preview=document.createElement("div");
-preview.id="tiktokPreview";
-preview.style.marginTop="14px";
-
+}else if(["YouTube","TikTok","Facebook","Instagram"].includes(platform)){
+document.getElementById("resultName").textContent=video.title||("Vidéo "+platform);
+let message="";
+if(platform==="YouTube"){
+message="Chaîne : "+(video.channel||"Non disponible")+". Les informations accessibles ont été récupérées. Les options de téléchargement dépendent de la source et des restrictions applicables.";
+}else{
+message=(video.authorName?"Créateur : "+video.authorName+". ":"")+"Lien reconnu. Consulte les qualités vidéo disponibles ci-dessous.";
+}
+document.getElementById("resultMessage").textContent=message;
 if(video.thumbnail){
-
-const image=document.createElement("img");
-
-image.src=video.thumbnail;
-image.alt="Miniature TikTok";
-image.loading="lazy";
-image.style.width="100%";
-image.style.maxWidth="320px";
-image.style.borderRadius="12px";
-
-preview.appendChild(image);
-}
-
-const originalLink=document.createElement("a");
-
-originalLink.href=url;
-originalLink.target="_blank";
-originalLink.rel="noopener noreferrer";
-originalLink.className="original-link";
-originalLink.textContent="Ouvrir la vidéo sur TikTok ↗";
-
-preview.appendChild(originalLink);
-resultBox.appendChild(preview);
-
-/* Facebook et Instagram */
-
-} else if((data.platform==="Facebook"||data.platform==="Instagram")&&data.video){
-
-const video=data.video;
-
-resultName.textContent=video.title||"Vidéo "+data.platform;
-
-resultMessage.textContent=video.authorName
-?"Créateur : "+video.authorName
-:"Aperçu de la publication :";
-
 const preview=document.createElement("div");
-preview.id="metaPreview";
-preview.style.marginTop="14px";
-
-if(video.thumbnail){
-
+preview.id=platform==="YouTube"?"youtubePreview":platform==="TikTok"?"tiktokPreview":"metaPreview";
+preview.style.marginTop="13px";
 const image=document.createElement("img");
-
-image.src=video.thumbnail;
-image.alt="Miniature "+data.platform;
-image.loading="lazy";
-image.style.width="100%";
-image.style.maxWidth="320px";
-image.style.maxHeight="380px";
-image.style.objectFit="cover";
-image.style.borderRadius="12px";
-
+image.src=video.thumbnail;image.alt="Miniature de la vidéo";image.loading="lazy";
+image.style.width="100%";image.style.maxWidth="320px";image.style.borderRadius="11px";
 preview.appendChild(image);
-}
-
 const link=document.createElement("a");
-
-link.href=url;
-link.target="_blank";
-link.rel="noopener noreferrer";
-link.className="original-link";
-link.textContent="Ouvrir sur "+data.platform+" ↗";
-
+link.href=url;link.target="_blank";link.rel="noopener noreferrer";
+link.className="original-link";link.textContent="Ouvrir la publication sur "+platform+" ↗";
 preview.appendChild(link);
 resultBox.appendChild(preview);
-
-} else {
-
-resultName.textContent=data.message||"Le lien a été analysé.";
-
-resultMessage.textContent=
-"Le lien a été analysé. Les informations et les possibilités disponibles dépendent de la source.";
 }
-
-/* Téléchargement social : TikTok, Instagram et Facebook uniquement */
-
-const socialPlatforms=["TikTok","Instagram","Facebook"];
-
-if(
-socialPlatforms.includes(data.platform)&&
-data.downloadAvailable===true&&
-typeof data.downloadUrl==="string"&&
-data.downloadUrl.startsWith("/api/download-social?")
-){
-
-ajouterBoutonTelechargement(
-data.downloadUrl,
-data.platform,
-"socialDownload"
-);
-}
-
-/* Options distantes : jamais pour YouTube */
-
-if(socialPlatforms.includes(data.platform)){
-
-const remoteBox=document.getElementById("remoteOptions");
-
-resultBox.appendChild(remoteBox);
-remoteBox.classList.add("show");
-
 await analyserOptionsDistantes(url);
-
-} else if(data.platform==="YouTube") {
-
-/* Aucun bouton ni aucune option de téléchargement YouTube */
-document.getElementById("remoteOptions").classList.remove("show");
-
-} else if(data.remoteOptions){
-
-const remoteBox=document.getElementById("remoteOptions");
-
-resultBox.appendChild(remoteBox);
-
-remplirOptionsDistant(data.remoteOptions);
+}else{
+document.getElementById("resultName").textContent=data.message||"Lien analysé";
+document.getElementById("resultMessage").textContent="Les informations et possibilités disponibles dépendent de la source.";
+if(data.remoteOptions)await analyserOptionsDistantes(url);
 }
-
 if(data.downloadGuide){
-
 const guide=document.createElement("p");
-
-guide.id="guideMessage";
-guide.className="result-message";
-guide.style.marginTop="14px";
-guide.textContent=data.downloadGuide;
-
+guide.id="guideMessage";guide.className="result-message";
+guide.style.marginTop="12px";guide.textContent=data.downloadGuide;
 resultBox.appendChild(guide);
 }
-
-} catch(error){
-
-platformBadge.textContent="Information";
-resultName.textContent="L’analyse n’a pas abouti";
-resultMessage.textContent=
-error.message||"Impossible de joindre le serveur. Vérifie ta connexion.";
-
-} finally {
-
-analyzeButton.disabled=false;
-analyzeButton.textContent="Analyser le lien";
+}catch(error){
+afficherErreur(error.message||"Impossible de joindre le serveur. Vérifie ta connexion.");
+}finally{
+analyzeButton.disabled=false;analyzeButton.textContent="Analyser le lien";
 }
 });
 
-/* Boutons de téléchargement distant */
-
-document.getElementById("remoteVideoButton").addEventListener("click",function(){
-telechargerOptionDistant("video",this);
-});
-
-document.getElementById("remoteAudioButton").addEventListener("click",function(){
-telechargerOptionDistant("audio",this);
-});
-
-document.getElementById("remoteSubtitleButton").addEventListener("click",function(){
-telechargerOptionDistant("subtitle",this);
-});
-
-/* Conversion vidéo et audio */
+document.getElementById("remoteVideoButton").addEventListener("click",telechargerFichierDistant);
 
 const convertForm=document.getElementById("convertForm");
 const videoFile=document.getElementById("videoFile");
@@ -2240,430 +980,75 @@ const convertButton=document.getElementById("convertButton");
 const convertStatus=document.getElementById("convertStatus");
 
 convertForm.addEventListener("submit",async function(event){
-
 event.preventDefault();
-
 const file=videoFile.files&&videoFile.files[0];
-
-if(!file){
-convertStatus.textContent="Choisis d’abord une vidéo.";
-return;
-}
-
-if(file.size>500*1024*1024){
-convertStatus.textContent="Ce fichier dépasse la limite de 500 Mo.";
-return;
-}
-
+if(!file){convertStatus.textContent="Choisis d’abord une vidéo.";return}
+if(file.size>500*1024*1024){convertStatus.textContent="Ce fichier dépasse la limite de 500 Mo.";return}
 const format=convertFormat.value;
-
 const formData=new FormData();
 formData.append("video",file);
-
-convertButton.disabled=true;
-convertButton.textContent="Conversion…";
-
+convertButton.disabled=true;convertButton.textContent="Conversion…";
 convertStatus.textContent="Conversion en cours. Garde cette page ouverte…";
-
-try {
-
-const response=await fetch("/api/convert/"+encodeURIComponent(format),{
-method:"POST",
-body:formData
-});
-
-if(!response.ok){
-throw new Error(await lireErreur(response,"La conversion a échoué."));
-}
-
+try{
+const response=await fetch("/api/convert/"+encodeURIComponent(format),{method:"POST",body:formData});
+if(!response.ok)throw new Error(await lireErreur(response,"La conversion a échoué."));
 const blob=await response.blob();
-
-const originalName=file.name
-.replace(/\.[^/.]+$/,"")
-.replace(/[^\w\-]+/g,"_")||"multidown";
-
-telechargerBlob(blob,originalName+"."+format);
-
-convertStatus.textContent=
-"Conversion terminée ! Ton fichier "+format.toUpperCase()+" a été transmis au navigateur.";
-
-} catch(error){
-
+const baseName=file.name.replace(/\.[^/.]+$/,"").replace(/[^\w\-]+/g,"_")||"multidown";
+telechargerBlob(blob,baseName+"."+format);
+convertStatus.textContent="Conversion terminée ! Ton fichier "+format.toUpperCase()+" a été transmis au navigateur.";
+}catch(error){
 convertStatus.textContent=error.message||"Erreur pendant la conversion.";
-
-} finally {
-
-convertButton.disabled=false;
-convertButton.textContent="Convertir";
+}finally{
+convertButton.disabled=false;convertButton.textContent="Convertir";
 }
 });
-
-/* Analyse des pistes audio et sous-titres des fichiers importés */
-
-const trackFile=document.getElementById("trackFile");
-const inspectTracksButton=document.getElementById("inspectTracksButton");
-const trackStatus=document.getElementById("trackStatus");
-
-const audioTrackSelect=document.getElementById("audioTrackSelect");
-const subtitleTrackSelect=document.getElementById("subtitleTrackSelect");
-
-const audioTrackFormat=document.getElementById("audioTrackFormat");
-const subtitleTrackFormat=document.getElementById("subtitleTrackFormat");
-
-const extractAudioButton=document.getElementById("extractAudioButton");
-const extractSubtitleButton=document.getElementById("extractSubtitleButton");
-
-let pistesAudio=[];
-let pistesSousTitres=[];
-let fichierAnalyse=null;
-
-function viderSelect(select,message){
-
-select.innerHTML="";
-
-const option=document.createElement("option");
-
-option.value="";
-option.textContent=message;
-
-select.appendChild(option);
-select.disabled=true;
-}
-
-function remplirSelect(select,tracks,type){
-
-select.innerHTML="";
-
-if(!Array.isArray(tracks)||tracks.length===0){
-viderSelect(select,"Aucune piste détectée");
-return;
-}
-
-tracks.forEach(function(track,index){
-
-const option=document.createElement("option");
-
-option.value=String(track.index!==undefined?track.index:index);
-
-let description=type+" "+(index+1);
-
-if(track.language)description+=" — "+track.language;
-if(track.codec)description+=" — "+track.codec;
-if(track.title)description+=" — "+track.title;
-if(track.channels)description+=" — "+track.channels+" canaux";
-
-option.textContent=description;
-
-select.appendChild(option);
-});
-
-select.disabled=false;
-}
-
-inspectTracksButton.addEventListener("click",async function(){
-
-const file=trackFile.files&&trackFile.files[0];
-
-if(!file){
-trackStatus.textContent="Choisis d’abord une vidéo.";
-return;
-}
-
-if(file.size>500*1024*1024){
-trackStatus.textContent="Ce fichier dépasse la limite de 500 Mo.";
-return;
-}
-
-fichierAnalyse=file;
-
-pistesAudio=[];
-pistesSousTitres=[];
-
-viderSelect(audioTrackSelect,"Analyse en cours…");
-viderSelect(subtitleTrackSelect,"Analyse en cours…");
-
-extractAudioButton.disabled=true;
-extractSubtitleButton.disabled=true;
-
-inspectTracksButton.disabled=true;
-inspectTracksButton.textContent="Analyse…";
-
-trackStatus.textContent="Recherche des pistes audio et des sous-titres…";
-
-try {
-
-const formData=new FormData();
-
-formData.append("video",file);
-
-const response=await fetch("/api/media/tracks",{
-method:"POST",
-body:formData
-});
-
-if(!response.ok){
-throw new Error(await lireErreur(response,"Impossible d'analyser les pistes du fichier."));
-}
-
-const data=await response.json();
-
-pistesAudio=Array.isArray(data.audioTracks)?data.audioTracks:[];
-pistesSousTitres=Array.isArray(data.subtitleTracks)?data.subtitleTracks:[];
-
-remplirSelect(audioTrackSelect,pistesAudio,"Audio");
-remplirSelect(subtitleTrackSelect,pistesSousTitres,"Sous-titres");
-
-extractAudioButton.disabled=pistesAudio.length===0;
-extractSubtitleButton.disabled=pistesSousTitres.length===0;
-
-trackStatus.textContent=
-"Analyse terminée : "+pistesAudio.length+
-" piste(s) audio et "+pistesSousTitres.length+
-" piste(s) de sous-titres détectée(s).";
-
-if(pistesAudio.length===0&&pistesSousTitres.length===0){
-trackStatus.textContent="Aucune piste audio ou de sous-titres exploitable n'a été détectée.";
-}
-
-} catch(error){
-
-viderSelect(audioTrackSelect,"Analyse impossible");
-viderSelect(subtitleTrackSelect,"Analyse impossible");
-
-trackStatus.textContent=error.message||"Erreur pendant l'analyse des pistes.";
-
-} finally {
-
-inspectTracksButton.disabled=false;
-inspectTracksButton.textContent="Analyser les pistes du fichier";
-}
-});
-
-/* Extraction d'une piste audio importée */
-
-extractAudioButton.addEventListener("click",async function(){
-
-if(!fichierAnalyse){
-trackStatus.textContent="Analyse d'abord une vidéo.";
-return;
-}
-
-if(!audioTrackSelect.value){
-trackStatus.textContent="Choisis une piste audio.";
-return;
-}
-
-const index=audioTrackSelect.value;
-const format=audioTrackFormat.value;
-
-const formData=new FormData();
-
-formData.append("video",fichierAnalyse);
-
-extractAudioButton.disabled=true;
-extractAudioButton.textContent="Extraction…";
-
-trackStatus.textContent="Extraction de la piste audio en cours…";
-
-try {
-
-const response=await fetch(
-"/api/media/audio/"+encodeURIComponent(index)+"/"+encodeURIComponent(format),
-{
-method:"POST",
-body:formData
-}
-);
-
-if(!response.ok){
-throw new Error(await lireErreur(response,"L'extraction audio a échoué."));
-}
-
-const blob=await response.blob();
-
-const baseName=fichierAnalyse.name
-.replace(/\.[^/.]+$/,"")
-.replace(/[^\w\-]+/g,"_")||"multidown";
-
-telechargerBlob(blob,baseName+"-audio-"+index+"."+format);
-
-trackStatus.textContent=
-"Piste audio exportée avec succès au format "+format.toUpperCase()+".";
-
-} catch(error){
-
-trackStatus.textContent=error.message||"Erreur pendant l'extraction audio.";
-
-} finally {
-
-extractAudioButton.disabled=false;
-extractAudioButton.textContent="Exporter cette piste audio";
-}
-});
-
-/* Extraction des sous-titres d'un fichier importé */
-
-extractSubtitleButton.addEventListener("click",async function(){
-
-if(!fichierAnalyse){
-trackStatus.textContent="Analyse d'abord une vidéo.";
-return;
-}
-
-if(!subtitleTrackSelect.value){
-trackStatus.textContent="Choisis une piste de sous-titres.";
-return;
-}
-
-const index=subtitleTrackSelect.value;
-const format=subtitleTrackFormat.value;
-
-const formData=new FormData();
-
-formData.append("video",fichierAnalyse);
-
-extractSubtitleButton.disabled=true;
-extractSubtitleButton.textContent="Export…";
-
-trackStatus.textContent="Exportation des sous-titres en cours…";
-
-try {
-
-const response=await fetch(
-"/api/media/subtitles/"+encodeURIComponent(index)+"/"+encodeURIComponent(format),
-{
-method:"POST",
-body:formData
-}
-);
-
-if(!response.ok){
-throw new Error(await lireErreur(response,"L'exportation des sous-titres a échoué."));
-}
-
-const blob=await response.blob();
-
-const baseName=fichierAnalyse.name
-.replace(/\.[^/.]+$/,"")
-.replace(/[^\w\-]+/g,"_")||"multidown";
-
-telechargerBlob(blob,baseName+"-subtitles-"+index+"."+format);
-
-trackStatus.textContent=
-"Sous-titres exportés avec succès au format "+format.toUpperCase()+".";
-
-} catch(error){
-
-trackStatus.textContent=error.message||"Erreur pendant l'exportation des sous-titres.";
-
-} finally {
-
-extractSubtitleButton.disabled=false;
-extractSubtitleButton.textContent="Exporter les sous-titres";
-}
-});
-
-/* Menu mobile */
 
 const menuButton=document.getElementById("menuBtn");
 const mobilePanel=document.getElementById("mobilePanel");
-
 if(menuButton&&mobilePanel){
-
 menuButton.addEventListener("click",function(){
-
-const isOpen=mobilePanel.classList.toggle("open");
-
-menuButton.setAttribute("aria-expanded",String(isOpen));
-
-menuButton.setAttribute(
-"aria-label",
-isOpen?"Fermer le menu":"Ouvrir le menu"
-);
+const open=mobilePanel.classList.toggle("open");
+menuButton.setAttribute("aria-expanded",String(open));
+menuButton.setAttribute("aria-label",open?"Fermer le menu":"Ouvrir le menu");
 });
-
 mobilePanel.querySelectorAll("a").forEach(function(link){
-
 link.addEventListener("click",function(){
-
 mobilePanel.classList.remove("open");
-
 menuButton.setAttribute("aria-expanded","false");
-menuButton.setAttribute("aria-label","Ouvrir le menu");
-
 });
 });
 }
 }
-
-/* Initialisation */
-
 if(document.readyState==="loading"){
-
-document.addEventListener(
-"DOMContentLoaded",
-initialiserMultiDown,
-{once:true}
-);
-
-}else{
-
-initialiserMultiDown();
-
-}
-
-/* Installation PWA */
+document.addEventListener("DOMContentLoaded",initialiserMultiDown,{once:true});
+}else{initialiserMultiDown()}
 
 let deferredInstallPrompt=null;
-
 const installButton=document.getElementById("installButton");
-
 if("serviceWorker" in navigator){
-
 window.addEventListener("load",function(){
-
 navigator.serviceWorker.register("/service-worker.js").catch(function(error){
 console.error("Service Worker :",error);
 });
-
 });
 }
-
 window.addEventListener("beforeinstallprompt",function(event){
-
-event.preventDefault();
-deferredInstallPrompt=event;
-
+event.preventDefault();deferredInstallPrompt=event;
 });
-
 if(installButton){
-
 installButton.addEventListener("click",async function(){
-
 if(!deferredInstallPrompt){
-
-alert(
-"Pour installer Multi Down sur iPhone : ouvre cette page dans Safari, appuie sur Partager, puis sur Ajouter à l’écran d’accueil. Sur Android, consulte le menu de ton navigateur."
-);
-
+alert("Pour installer Multi Down sur iPhone : ouvre cette page dans Safari, appuie sur Partager, puis sur Ajouter à l’écran d’accueil. Sur Android, consulte le menu de ton navigateur.");
 return;
 }
-
 deferredInstallPrompt.prompt();
-
 await deferredInstallPrompt.userChoice;
-
 deferredInstallPrompt=null;
-
 });
 }
-
 window.addEventListener("appinstalled",function(){
-
 if(installButton)installButton.hidden=true;
-
 });
 </script>
-
 </body>
 </html>
