@@ -1,3 +1,4 @@
+
 "use strict";
 
 const express = require("express");
@@ -20,6 +21,7 @@ const PORT = process.env.PORT || 3000;
 const MAX_VIDEO_SIZE = 500 * 1024 * 1024;
 const MAX_SOCIAL_SIZE = 100 * 1024 * 1024;
 const MAX_TRANSCRIPTION_SIZE = 500 * 1024 * 1024;
+const MAX_CONCURRENT_JOBS = 1;
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 
 const TEMP_ROOT = path.join(os.tmpdir(), "multidown");
@@ -28,6 +30,7 @@ fs.mkdirSync(TEMP_ROOT, { recursive: true });
 app.disable("x-powered-by");
 
 app.use(cors());
+
 app.use(helmet({
   crossOriginResourcePolicy: { policy: "cross-origin" },
   contentSecurityPolicy: false
@@ -47,7 +50,6 @@ const upload = multer({
 });
 
 let activeJobs = 0;
-const MAX_CONCURRENT_JOBS = 1;
 
 /* =====================================================
    OUTILS GÉNÉRAUX
@@ -76,6 +78,18 @@ function removeFolder(folder) {
   }
 }
 
+function removeFile(file) {
+  if (!file) return;
+
+  try {
+    if (fs.existsSync(file)) {
+      fs.unlinkSync(file);
+    }
+  } catch (error) {
+    console.error("Nettoyage fichier :", error.message);
+  }
+}
+
 function acquireJob(res) {
   if (activeJobs >= MAX_CONCURRENT_JOBS) {
     res.status(429).json({
@@ -94,6 +108,16 @@ function releaseJob() {
   activeJobs = Math.max(0, activeJobs - 1);
 }
 
+function createJobRelease() {
+  let released = false;
+
+  return function () {
+    if (released) return;
+    released = true;
+    releaseJob();
+  };
+}
+
 function safeFilename(name) {
   return String(name || "multidown")
     .replace(/[<>:"/\\|?*\x00-\x1F]/g, "")
@@ -101,8 +125,13 @@ function safeFilename(name) {
     .slice(0, 120);
 }
 
+function getDownloadName(title, extension) {
+  const clean = safeFilename(title || "multidown");
+  return `${clean}.${extension}`;
+}
+
 function sendError(res, error, status = 500) {
-  console.error(error);
+  console.error("Erreur :", error);
 
   if (res.headersSent) return;
 
@@ -165,14 +194,21 @@ function checkUrl(value) {
   return parsed;
 }
 
+/* =====================================================
+   VALIDATION DES ADRESSES RÉSEAU
+===================================================== */
+
 function isPrivateIPv4(ip) {
   const parts = ip.split(".").map(Number);
 
-  if (parts.length !== 4 || parts.some(n => n < 0 || n > 255)) {
+  if (
+    parts.length !== 4 ||
+    parts.some(n => !Number.isInteger(n) || n < 0 || n > 255)
+  ) {
     return true;
   }
 
-  const [a, b] = parts;
+  const [a, b, c] = parts;
 
   return (
     a === 0 ||
@@ -183,28 +219,40 @@ function isPrivateIPv4(ip) {
     (a === 172 && b >= 16 && b <= 31) ||
     (a === 192 && b === 168) ||
     (a === 100 && b >= 64 && b <= 127) ||
-    (a === 198 && (b === 18 || b === 19))
+    (a === 198 && (b === 18 || b === 19)) ||
+    (a === 192 && b === 0 && c === 0)
   );
 }
 
 function isPrivateIP(ip) {
   const version = net.isIP(ip);
 
-  if (version === 4) return isPrivateIPv4(ip);
+  if (version === 4) {
+    return isPrivateIPv4(ip);
+  }
 
   if (version === 6) {
     const normalized = ip.toLowerCase();
 
-    return (
+    if (
       normalized === "::" ||
       normalized === "::1" ||
       normalized.startsWith("fc") ||
       normalized.startsWith("fd") ||
-      normalized.startsWith("fe80:") ||
-      normalized.startsWith("::ffff:127.") ||
-      normalized.startsWith("::ffff:10.") ||
-      normalized.startsWith("::ffff:192.168.")
-    );
+      normalized.startsWith("fe80:")
+    ) {
+      return true;
+    }
+
+    if (normalized.startsWith("::ffff:")) {
+      const mapped = normalized.slice(7);
+
+      if (net.isIP(mapped) === 4) {
+        return isPrivateIPv4(mapped);
+      }
+    }
+
+    return false;
   }
 
   return true;
@@ -212,7 +260,6 @@ function isPrivateIP(ip) {
 
 async function validatePublicUrl(value) {
   const url = checkUrl(value);
-
   const hostname = url.hostname.toLowerCase();
 
   if (
@@ -239,39 +286,72 @@ async function validatePublicUrl(value) {
   return url;
 }
 
-function getVideoPlatform(url) {
-  const host = new URL(url).hostname.toLowerCase();
+/* =====================================================
+   PLATEFORMES
+===================================================== */
 
-  if (host.includes("youtube.com") || host.includes("youtu.be")) {
-    return "youtube";
+function hostnameMatches(host, domain) {
+  return host === domain || host.endsWith("." + domain);
+}
+
+function getVideoPlatform(value) {
+  const host = new URL(value).hostname.toLowerCase();
+
+  if (
+    hostnameMatches(host, "youtube.com") ||
+    hostnameMatches(host, "youtu.be")
+  ) {
+    return "YouTube";
   }
 
-  if (host.includes("tiktok.com")) {
-    return "tiktok";
+  if (hostnameMatches(host, "tiktok.com")) {
+    return "TikTok";
   }
 
   if (
-    host.includes("facebook.com") ||
-    host.includes("fb.watch")
+    hostnameMatches(host, "facebook.com") ||
+    hostnameMatches(host, "fb.watch")
   ) {
-    return "facebook";
+    return "Facebook";
   }
 
-  if (host.includes("instagram.com")) {
-    return "instagram";
+  if (hostnameMatches(host, "instagram.com")) {
+    return "Instagram";
   }
 
   return "unknown";
 }
 
-function getDownloadName(title, extension) {
-  const clean = safeFilename(title || "multidown");
-  return `${clean}.${extension}`;
+async function validateRemoteVideoUrl(value) {
+  const url = checkUrl(value);
+  const platform = getVideoPlatform(url.href);
+
+  if (platform === "unknown") {
+    throw new Error("Cette plateforme n'est pas prise en charge.");
+  }
+
+  await validatePublicUrl(url.href);
+
+  return url;
 }
 
-function sendFileAndCleanup(res, file, filename, folder) {
+/* =====================================================
+   ENVOI DE FICHIERS ET NETTOYAGE
+===================================================== */
+
+function sendFileAndCleanup(
+  res,
+  file,
+  filename,
+  folder,
+  onFinish
+) {
   res.download(file, filename, error => {
     removeFolder(folder);
+
+    if (typeof onFinish === "function") {
+      onFinish();
+    }
 
     if (error) {
       console.error("Erreur d'envoi du fichier :", error.message);
@@ -279,8 +359,12 @@ function sendFileAndCleanup(res, file, filename, folder) {
   });
 }
 
+function downloadBlobNotUsed() {
+  // Réservé à une éventuelle extension future.
+}
+
 /* =====================================================
-   INFORMATIONS SUR UN LIEN
+   INFORMATIONS VIDÉO
 ===================================================== */
 
 async function getVideoInfo(url) {
@@ -288,7 +372,6 @@ async function getVideoInfo(url) {
     "--dump-single-json",
     "--no-warnings",
     "--no-playlist",
-    "--no-check-certificates",
     url
   ], {
     timeout: 120000
@@ -297,28 +380,90 @@ async function getVideoInfo(url) {
   return JSON.parse(result.stdout);
 }
 
+function getRemoteQualities(info) {
+  const formats = (info.formats || [])
+    .filter(format =>
+      format.vcodec &&
+      format.vcodec !== "none" &&
+      format.height
+    )
+    .sort((a, b) => (b.height || 0) - (a.height || 0));
+
+  const unique = new Map();
+
+  for (const format of formats) {
+    const height = format.height || 0;
+    const label = height ? `${height}p` : "Qualité originale";
+
+    if (!unique.has(label)) {
+      unique.set(label, {
+        formatId: String(format.format_id),
+        resolution: label,
+        height,
+        extension: format.ext || "mp4",
+        fps: format.fps || null,
+        filesize: format.filesize || format.filesize_approx || null,
+        hasAudio: Boolean(
+          format.acodec && format.acodec !== "none"
+        )
+      });
+    }
+  }
+
+  return Array.from(unique.values());
+}
+
+/* =====================================================
+   ROUTE : INFORMATIONS SUR UN LIEN
+===================================================== */
+
 app.post("/api/info", async (req, res) => {
   try {
-    const url = checkUrl(req.body.url).href;
+    const url = checkUrl(req.body?.url).href;
+    const platform = getVideoPlatform(url);
+
+    /*
+      Les liens directs MP4 sont traités séparément.
+    */
+
+    if (
+      platform === "unknown" &&
+      /\.mp4(?:$|[?#])/i.test(url)
+    ) {
+      await validatePublicUrl(url);
+
+      return res.json({
+        ok: true,
+        platform: "Lien direct MP4",
+        video: {
+          title: "Vidéo MP4"
+        },
+        downloadAvailable: true,
+        downloadUrl:
+          "/api/download-direct?url=" + encodeURIComponent(url),
+        formats: []
+      });
+    }
+
+    if (platform === "unknown") {
+      throw new Error("Cette plateforme n'est pas prise en charge.");
+    }
+
+    await validateRemoteVideoUrl(url);
+
     const info = await getVideoInfo(url);
 
     res.json({
       ok: true,
-      title: info.title,
-      thumbnail: info.thumbnail,
-      duration: info.duration,
-      uploader: info.uploader,
-      platform: getVideoPlatform(url),
-      formats: (info.formats || [])
-        .filter(format => format.vcodec && format.vcodec !== "none")
-        .map(format => ({
-          format_id: format.format_id,
-          ext: format.ext,
-          height: format.height,
-          width: format.width,
-          filesize: format.filesize,
-          format_note: format.format_note
-        }))
+      platform,
+      video: {
+        title: info.title || "Vidéo sans titre",
+        thumbnail: info.thumbnail || null,
+        duration: info.duration || null,
+        uploader: info.uploader || null
+      },
+      downloadAvailable: true,
+      formats: getRemoteQualities(info)
     });
 
   } catch (error) {
@@ -327,45 +472,22 @@ app.post("/api/info", async (req, res) => {
 });
 
 /* =====================================================
-   INFORMATIONS SUR LES FORMATS DISTANTS
+   ROUTE : INFORMATIONS SUR LES QUALITÉS DISTANTES
 ===================================================== */
 
 app.post("/api/media/remote/info", async (req, res) => {
   try {
-    const url = checkUrl(req.body.url).href;
-    const info = await getVideoInfo(url);
-
-    const formats = (info.formats || [])
-      .filter(format =>
-        format.vcodec &&
-        format.vcodec !== "none" &&
-        format.height
-      )
-      .sort((a, b) => (b.height || 0) - (a.height || 0));
-
-    const unique = new Map();
-
-    for (const format of formats) {
-      const height = format.height || 0;
-      const label = height ? `${height}p` : "Qualité originale";
-
-      if (!unique.has(label)) {
-        unique.set(label, {
-          format_id: format.format_id,
-          label,
-          height,
-          ext: format.ext || "mp4"
-        });
-      }
-    }
+    const url = await validateRemoteVideoUrl(req.body?.url);
+    const info = await getVideoInfo(url.href);
+    const qualities = getRemoteQualities(info);
 
     res.json({
       ok: true,
-      title: info.title,
-      thumbnail: info.thumbnail,
-      duration: info.duration,
-      platform: getVideoPlatform(url),
-      formats: Array.from(unique.values())
+      title: info.title || "Vidéo sans titre",
+      thumbnail: info.thumbnail || null,
+      duration: info.duration || null,
+      platform: getVideoPlatform(url.href),
+      qualities
     });
 
   } catch (error) {
@@ -377,7 +499,12 @@ app.post("/api/media/remote/info", async (req, res) => {
    TÉLÉCHARGEMENT DE VIDÉOS DISTANTES
 ===================================================== */
 
-async function downloadRemoteFile(url, folder, formatId) {
+async function downloadRemoteFile(
+  url,
+  folder,
+  formatId,
+  info
+) {
   const output = path.join(folder, "%(title).100B.%(ext)s");
 
   const args = [
@@ -389,7 +516,23 @@ async function downloadRemoteFile(url, folder, formatId) {
   ];
 
   if (formatId) {
-    args.push("-f", `${formatId}+bestaudio/${formatId}/best`);
+    if (!/^[\w.-]+$/.test(String(formatId))) {
+      throw new Error("Format vidéo invalide.");
+    }
+
+    const selected = (info.formats || []).find(
+      item => String(item.format_id) === String(formatId)
+    );
+
+    if (!selected) {
+      throw new Error("La qualité sélectionnée n'est plus disponible.");
+    }
+
+    if (selected.acodec && selected.acodec !== "none") {
+      args.push("-f", String(formatId));
+    } else {
+      args.push("-f", `${formatId}+bestaudio/best`);
+    }
   } else {
     args.push(
       "-f",
@@ -424,32 +567,37 @@ async function downloadRemoteFile(url, folder, formatId) {
 app.get("/api/media/remote/download", async (req, res) => {
   if (!acquireJob(res)) return;
 
+  const release = createJobRelease();
   const folder = createTempFolder();
 
   try {
-    const url = checkUrl(req.query.url).href;
+    const url = await validateRemoteVideoUrl(req.query.url);
     const formatId = req.query.formatId || null;
 
-    const info = await getVideoInfo(url);
+    const info = await getVideoInfo(url.href);
 
     const file = await downloadRemoteFile(
-      url,
+      url.href,
       folder,
-      formatId
+      formatId,
+      info
     );
+
+    const extension =
+      path.extname(file).slice(1).toLowerCase() || "mp4";
 
     sendFileAndCleanup(
       res,
       file,
-      getDownloadName(info.title, path.extname(file).slice(1) || "mp4"),
-      folder
+      getDownloadName(info.title, extension),
+      folder,
+      release
     );
 
   } catch (error) {
     removeFolder(folder);
+    release();
     sendError(res, error, 400);
-  } finally {
-    releaseJob();
   }
 });
 
@@ -458,6 +606,9 @@ app.get("/api/media/remote/download", async (req, res) => {
 ===================================================== */
 
 app.get("/api/download-direct", async (req, res) => {
+  if (!acquireJob(res)) return;
+
+  const release = createJobRelease();
   const folder = createTempFolder();
 
   try {
@@ -481,6 +632,14 @@ app.get("/api/download-direct", async (req, res) => {
       throw new Error("Cette adresse ne semble pas pointer vers une vidéo.");
     }
 
+    const contentLength = Number(
+      response.headers.get("content-length") || 0
+    );
+
+    if (contentLength > MAX_VIDEO_SIZE) {
+      throw new Error("Le fichier est trop volumineux.");
+    }
+
     const file = path.join(folder, "video.mp4");
 
     await pipeline(
@@ -492,10 +651,17 @@ app.get("/api/download-direct", async (req, res) => {
       throw new Error("Le fichier est trop volumineux.");
     }
 
-    sendFileAndCleanup(res, file, "video.mp4", folder);
+    sendFileAndCleanup(
+      res,
+      file,
+      "video.mp4",
+      folder,
+      release
+    );
 
   } catch (error) {
     removeFolder(folder);
+    release();
     sendError(res, error, 400);
   }
 });
@@ -507,13 +673,19 @@ app.get("/api/download-direct", async (req, res) => {
 app.get("/api/download-social", async (req, res) => {
   if (!acquireJob(res)) return;
 
+  const release = createJobRelease();
   const folder = createTempFolder();
 
   try {
-    const url = checkUrl(req.query.url).href;
-    const info = await getVideoInfo(url);
+    const url = await validateRemoteVideoUrl(req.query.url);
+    const info = await getVideoInfo(url.href);
 
-    const file = await downloadRemoteFile(url, folder);
+    const file = await downloadRemoteFile(
+      url.href,
+      folder,
+      null,
+      info
+    );
 
     if (fs.statSync(file).size > MAX_SOCIAL_SIZE) {
       throw new Error("Cette vidéo dépasse la limite autorisée.");
@@ -522,15 +694,18 @@ app.get("/api/download-social", async (req, res) => {
     sendFileAndCleanup(
       res,
       file,
-      getDownloadName(info.title, path.extname(file).slice(1) || "mp4"),
-      folder
+      getDownloadName(
+        info.title,
+        path.extname(file).slice(1) || "mp4"
+      ),
+      folder,
+      release
     );
 
   } catch (error) {
     removeFolder(folder);
+    release();
     sendError(res, error, 400);
-  } finally {
-    releaseJob();
   }
 });
 
@@ -595,68 +770,8 @@ async function convertFile(input, output, format) {
   });
 }
 
-app.post(
-  "/api/convert/:format",
-  upload.single("video"),
-  async (req, res) => {
-    const folder = createTempFolder();
-
-    try {
-      if (!req.file) {
-        throw new Error("Aucun fichier reçu.");
-      }
-
-      const format = req.params.format.toLowerCase();
-
-      if (format === "transcription") {
-        const text = await transcribeLocalFile(req.file.path, folder);
-
-        fs.unlinkSync(req.file.path);
-
-        res.json({
-          ok: true,
-          text
-        });
-
-        return;
-      }
-
-      if (!conversionFormats[format]) {
-        throw new Error("Format non pris en charge.");
-      }
-
-      const extension = path.extname(req.file.originalname) || ".mp4";
-      const input = path.join(folder, `source${extension}`);
-      const output = path.join(folder, `resultat.${format}`);
-
-      fs.renameSync(req.file.path, input);
-
-      await convertFile(input, output, format);
-
-      sendFileAndCleanup(
-        res,
-        output,
-        getDownloadName(
-          path.parse(req.file.originalname).name,
-          format
-        ),
-        folder
-      );
-
-    } catch (error) {
-      if (req.file?.path && fs.existsSync(req.file.path)) {
-        fs.unlinkSync(req.file.path);
-      }
-
-      removeFolder(folder);
-      sendError(res, error, 400);
-    }
-  }
-);
-
 /* =====================================================
    TRANSCRIPTION OPENAI
-   Modèle : gpt-transcribe
 ===================================================== */
 
 async function transcribeAudioChunk(file) {
@@ -669,19 +784,27 @@ async function transcribeAudioChunk(file) {
     throw error;
   }
 
-  const audio = fs.readFileSync(file);
+  const stats = fs.statSync(file);
 
+  if (stats.size > 24 * 1024 * 1024) {
+    throw new Error("Le segment audio dépasse la limite autorisée.");
+  }
+
+  const audio = fs.readFileSync(file);
   const form = new FormData();
 
-  form.append("file", new Blob([audio], {
-    type: "audio/mpeg"
-  }), path.basename(file));
+  form.append(
+    "file",
+    new Blob([audio], { type: "audio/mpeg" }),
+    path.basename(file)
+  );
 
   form.append("model", "gpt-transcribe");
   form.append("response_format", "json");
+
   form.append(
     "prompt",
-    "Transcribe exactly what is spoken. Preserve the original spoken language. Do not translate."
+    "Transcribe exactly what is spoken. Preserve the original spoken language. Do not translate. Use natural punctuation."
   );
 
   const response = await fetch(
@@ -696,7 +819,13 @@ async function transcribeAudioChunk(file) {
     }
   );
 
-  const result = await response.json();
+  let result;
+
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error("Réponse invalide du service de transcription.");
+  }
 
   if (!response.ok) {
     throw new Error(
@@ -705,19 +834,16 @@ async function transcribeAudioChunk(file) {
     );
   }
 
-  if (!result.text) {
+  if (typeof result.text !== "string") {
     throw new Error("Aucun texte n'a été retourné.");
   }
 
   return result.text.trim();
 }
 
-/*
-  Prépare un audio mono en MP3 à débit réduit,
-  puis le découpe en segments de 8 minutes.
-  Cela évite d'envoyer un fichier trop volumineux
-  à l'API de transcription.
-*/
+/* =====================================================
+   PRÉPARATION ET DÉCOUPAGE AUDIO
+===================================================== */
 
 async function prepareAudioChunks(input, folder) {
   const audioFile = path.join(folder, "audio.mp3");
@@ -765,14 +891,6 @@ async function transcribeAudioFile(input, folder) {
   const results = [];
 
   for (const chunk of chunks) {
-    const stats = fs.statSync(chunk);
-
-    if (stats.size > 24 * 1024 * 1024) {
-      throw new Error(
-        "Un segment audio dépasse la taille maximale autorisée."
-      );
-    }
-
     const text = await transcribeAudioChunk(chunk);
 
     if (text) {
@@ -796,6 +914,77 @@ async function transcribeLocalFile(input, folder) {
 }
 
 /* =====================================================
+   ROUTE DE CONVERSION ET TRANSCRIPTION LOCALE
+===================================================== */
+
+app.post(
+  "/api/convert/:format",
+  upload.single("video"),
+  async (req, res) => {
+    const folder = createTempFolder();
+
+    try {
+      if (!req.file) {
+        throw new Error("Aucun fichier reçu.");
+      }
+
+      const format = String(req.params.format || "").toLowerCase();
+
+      if (format === "transcription") {
+        const text = await transcribeLocalFile(
+          req.file.path,
+          folder
+        );
+
+        res.json({
+          ok: true,
+          text
+        });
+
+        return;
+      }
+
+      if (!conversionFormats[format]) {
+        throw new Error("Format non pris en charge.");
+      }
+
+      const originalExtension =
+        path.extname(req.file.originalname).toLowerCase();
+
+      const extension = /^\.[a-z0-9]{1,10}$/.test(originalExtension)
+        ? originalExtension
+        : ".mp4";
+
+      const input = path.join(folder, `source${extension}`);
+      const output = path.join(folder, `resultat.${format}`);
+
+      fs.renameSync(req.file.path, input);
+
+      await convertFile(input, output, format);
+
+      sendFileAndCleanup(
+        res,
+        output,
+        getDownloadName(
+          path.parse(req.file.originalname).name,
+          format
+        ),
+        folder
+      );
+
+    } catch (error) {
+      removeFile(req.file?.path);
+      removeFolder(folder);
+
+      sendError(res, error, error.status || 400);
+
+    } finally {
+      removeFile(req.file?.path);
+    }
+  }
+);
+
+/* =====================================================
    TRANSCRIPTION D'UNE VIDÉO DISTANTE
 ===================================================== */
 
@@ -814,9 +1003,12 @@ app.post(
         });
       }
 
-      const url = checkUrl(req.body.url).href;
+      const url = await validateRemoteVideoUrl(req.body?.url);
 
-      const audioOutput = path.join(folder, "audio.%(ext)s");
+      const audioOutput = path.join(
+        folder,
+        "audio.%(ext)s"
+      );
 
       await runCommand("yt-dlp", [
         "--no-warnings",
@@ -826,7 +1018,7 @@ app.post(
         "--audio-format", "mp3",
         "--audio-quality", "5",
         "-o", audioOutput,
-        url
+        url.href
       ], {
         timeout: 600000
       });
@@ -839,7 +1031,10 @@ app.post(
         throw new Error("Impossible d'extraire l'audio de cette vidéo.");
       }
 
-      const text = await transcribeAudioFile(files[0], folder);
+      const text = await transcribeAudioFile(
+        files[0],
+        folder
+      );
 
       res.json({
         ok: true,
@@ -848,6 +1043,7 @@ app.post(
 
     } catch (error) {
       sendError(res, error, error.status || 400);
+
     } finally {
       removeFolder(folder);
       releaseJob();
@@ -857,7 +1053,7 @@ app.post(
 
 /* =====================================================
    PISTES AUDIO
-   Routes conservées côté serveur
+   ROUTES CONSERVÉES CÔTÉ SERVEUR
 ===================================================== */
 
 app.post(
@@ -897,13 +1093,9 @@ app.post(
 
     } catch (error) {
       sendError(res, error, 400);
-    } finally {
-      if (req.file?.path) {
-        try {
-          fs.unlinkSync(req.file.path);
-        } catch {}
-      }
 
+    } finally {
+      removeFile(req.file?.path);
       removeFolder(folder);
     }
   }
@@ -931,7 +1123,7 @@ app.get(
 
 app.post(
   "/api/media/remote/subtitles",
-  async (req, res) => {
+  (req, res) => {
     res.status(410).json({
       ok: false,
       error: "L'export des sous-titres n'est pas disponible dans cette version."
@@ -966,6 +1158,17 @@ app.use((error, req, res, next) => {
 
   if (res.headersSent) {
     return next(error);
+  }
+
+  if (error instanceof multer.MulterError) {
+    const status = error.code === "LIMIT_FILE_SIZE" ? 413 : 400;
+
+    return res.status(status).json({
+      ok: false,
+      error: error.code === "LIMIT_FILE_SIZE"
+        ? "Le fichier dépasse la limite de 500 Mo."
+        : "Erreur lors de l'envoi du fichier."
+    });
   }
 
   res.status(error.status || 500).json({
