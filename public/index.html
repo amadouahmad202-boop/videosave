@@ -231,14 +231,22 @@ h1{font-size:clamp(38px,11vw,53px)}
 </div>
 
 <div class="nav-actions">
-<select class="language-select" id="languageSelect" aria-label="Choisir la langue">
-<option value="fr">Français</option>
-<option value="en">English</option>
-<option value="ar">العربية</option>
-<option value="es">Español</option>
-<option value="pt">Português</option>
-</select>
-<button class="btn btn-soft" id="installButton" type="button" data-i18n="install">📱 Installer</button>
+  <select class="language-select" id="languageSelect" aria-label="Choisir la langue">
+  <option value="fr">Fr 🇫🇷</option>
+  <option value="pt">Pt 🇵🇹</option>
+  <option value="en">En 🇺🇸</option>
+  <option value="es">Es 🇪🇸</option>
+  <option value="ar">Ar 🇸🇦</option>
+  </select>
+<button class="btn btn-soft" id="installButton" type="button" data-i18n="install">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none"
+       stroke="currentColor" stroke-width="2" stroke-linecap="round"
+       stroke-linejoin="round" aria-hidden="true">
+    <rect x="6" y="2" width="12" height="20" rx="2"></rect>
+    <path d="M11 18h2"></path>
+  </svg>
+  <span>Installer</span>
+</button> 
 <a href="#faq" class="btn btn-soft nav-link">FAQ</a>
 <a href="#telecharger" class="btn btn-primary nav-link" data-i18n="try">Essayer</a>
 </div>
@@ -311,8 +319,7 @@ h1{font-size:clamp(38px,11vw,53px)}
 <div class="remote-options" id="remoteOptions">
 <h4 id="qualityCount">0 qualité disponible</h4>
 <div class="remote-group">
-<label for="remoteVideoFormat" data-i18n="videoQuality">Qualité vidéo</label>
-<select id="remoteVideoFormat" disabled>
+<select id="remoteVideoFormat" aria-label="Choisir une qualité vidéo" disabled>
 <option value="">Aucune qualité reçue</option>
 </select>
 </div>
@@ -793,35 +800,33 @@ function ajouterOption(select,value,label){
 const option=document.createElement("option");
 option.value=String(value);option.textContent=label;select.appendChild(option);
 }
-async function telechargerFichierDistant(){
-const button=document.getElementById("remoteVideoButton");
-const original=button.textContent;
-const url=document.getElementById("videoUrl").value.trim();
-const formatId=document.getElementById("remoteVideoFormat").value;
-const status=document.getElementById("remoteStatus");
-if(!url||!formatId){status.textContent="Choisis une qualité vidéo disponible.";return}
-const params=new URLSearchParams();
-params.set("url",url);
-params.set("type","video");
-params.set("formatId",formatId);
-button.disabled=true;button.textContent="Préparation…";
-status.textContent="Le serveur prépare ton fichier. Patiente…";
-try{
-const response=await fetch("/api/media/remote/download?"+params.toString(),{
-method:"GET",credentials:"same-origin"
-});
-const contentType=response.headers.get("content-type")||"";
-if(!response.ok||contentType.includes("application/json")){
-throw new Error(await lireErreur(response,"Le téléchargement n'a pas pu aboutir."));
-}
-const blob=await response.blob();
-telechargerBlob(blob,"multidown-video.mp4");
-status.textContent="Fichier transmis au navigateur. Vérifie tes téléchargements.";
-}catch(error){
-status.textContent=error.message||"Erreur pendant le téléchargement.";
-}finally{
-button.disabled=false;button.textContent=original;
-}
+function telechargerFichierDistant(){
+  const url = document.getElementById("videoUrl").value.trim();
+  const formatId = document.getElementById("remoteVideoFormat").value;
+  const status = document.getElementById("remoteStatus");
+
+  if(!url || !formatId){
+    status.textContent = "Choisis une qualité vidéo disponible.";
+    return;
+  }
+
+  const params = new URLSearchParams({
+    url: url,
+    type: "video",
+    formatId: formatId
+  });
+
+  const downloadUrl = "/api/media/remote/download?" + params.toString();
+
+  const link = document.createElement("a");
+  link.href = downloadUrl;
+  link.style.display = "none";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  status.textContent = "Téléchargement lancé. Vérifie tes téléchargements.";
 }
 async function analyserOptionsDistantes(url){
 const box=document.getElementById("remoteOptions");
