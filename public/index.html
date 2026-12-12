@@ -17,7 +17,6 @@
   --bg:#000;
   --surface:#090909;
   --surface2:#101010;
-  --surface3:#171717;
   --border:#252525;
   --text:#f7f7f7;
   --muted:#999;
@@ -26,7 +25,6 @@
   --blue:#1769e0;
   --blue-hover:#287df5;
   --green:#25b875;
-  --radius:18px;
   --max:1160px;
 }
 
@@ -41,6 +39,7 @@ body {
 }
 body,button,input,select,textarea {font:inherit}
 button {cursor:pointer}
+button:disabled {opacity:.55;cursor:not-allowed}
 a {color:inherit;text-decoration:none}
 .container {width:min(var(--max),calc(100% - 40px));margin:auto}
 
@@ -58,8 +57,8 @@ header {
   font-family:Manrope,sans-serif;font-size:23px;
   font-weight:800;letter-spacing:-1px;white-space:nowrap;
 }
-.logo .logo-multi {color:var(--red)}
-.logo .logo-down {color:#fff}
+.logo-multi {color:var(--red)}
+.logo-down {color:#fff}
 .nav-actions {display:flex;align-items:center;gap:13px}
 .nav-links {display:flex;align-items:center;gap:23px;color:#c7c7c7;font-size:13px}
 .nav-links a:hover {color:white}
@@ -96,8 +95,8 @@ header {
 .hero h1 span {color:var(--red)}
 .hero-description {max-width:650px;margin:auto;color:var(--muted);font-size:16px}
 .hero-actions {display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
+
 .btn {border:0;border-radius:12px;padding:13px 19px;color:white;font-weight:800;transition:.2s}
-.btn:disabled {opacity:.55;cursor:not-allowed}
 .btn-red {background:var(--red)}
 .btn-red:hover {background:var(--red-hover)}
 .btn-blue {background:var(--blue)}
@@ -108,6 +107,7 @@ header {
 .section-heading {text-align:center;margin-bottom:30px}
 .section-heading h2 {font-family:Manrope,sans-serif;font-size:30px;letter-spacing:-1px}
 .section-heading p {color:var(--muted);max-width:600px;margin:8px auto 0;font-size:14px}
+
 .tool-card {
   max-width:800px;margin:auto;background:var(--surface);
   border:1px solid var(--border);border-radius:22px;padding:25px;
@@ -131,6 +131,7 @@ header {
 }
 .analyze-button {width:100%;margin-top:13px;background:var(--red)}
 .analyze-button:hover {background:var(--red-hover)}
+
 .result-box {
   display:none;margin-top:20px;padding:18px;
   border:1px solid #292929;background:#0d0d0d;border-radius:14px;
@@ -142,6 +143,7 @@ header {
 }
 .result-name {font-weight:800;font-size:17px;margin-bottom:5px}
 .result-message {color:var(--muted);font-size:13px}
+
 .remote-options {display:none;margin-top:20px}
 .remote-options.show {display:block}
 .quality-label {display:block;font-size:19px;font-weight:800;margin-bottom:10px}
@@ -165,6 +167,45 @@ header {
 .transcription-actions {display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .transcription-actions button {flex:1;min-width:130px}
 .status {color:var(--muted);font-size:13px;margin-top:12px;min-height:20px}
+
+/* Ecran publicitaire intermédiaire */
+.ad-interstitial {
+  display:none;
+  max-width:800px;
+  margin:25px auto;
+  padding:24px;
+  background:#090909;
+  border:1px solid #292929;
+  border-radius:18px;
+  text-align:center;
+}
+.ad-interstitial.show {display:block}
+.ad-interstitial h3 {font-size:21px;margin-bottom:8px}
+.ad-interstitial p {color:var(--muted);font-size:13px;margin-bottom:18px}
+.ad-slot {
+  min-height:180px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px dashed #444;
+  border-radius:12px;
+  background:#050505;
+  color:#777;
+  margin-bottom:20px;
+  padding:20px;
+}
+.ad-label {font-size:11px;color:#777;letter-spacing:1px;text-transform:uppercase}
+.continue-button {width:100%;max-width:400px;background:var(--red)}
+.continue-button:hover {background:var(--red-hover)}
+.back-download-button {
+  display:none;
+  width:100%;
+  margin-top:20px;
+  background:#202020;
+  border:1px solid #393939;
+}
+.back-download-button.show {display:block}
+.back-download-button:hover {background:#303030}
 
 /* Espace de 44 px avant la conversion */
 .convert-section {
@@ -204,7 +245,7 @@ details {background:#0b0b0b;border:1px solid #292929;border-radius:12px;padding:
 summary {font-weight:700;cursor:pointer}
 details p {color:var(--muted);font-size:14px;margin-top:12px}
 
-/* Emplacements AdSense masqués jusqu'à approbation */
+/* Autres emplacements publicitaires masqués jusqu'à approbation */
 .ad-placement {
   display:none;
   width:100%;
@@ -217,7 +258,6 @@ details p {color:var(--muted);font-size:14px;margin-top:12px}
   border:1px solid #202020;
   border-radius:12px;
 }
-.ad-placement ins {display:block;width:100%}
 
 footer {padding:40px 0 25px;border-top:1px solid #252525;background:#050505}
 .footer-content {display:flex;align-items:flex-start;justify-content:space-between;gap:30px;flex-wrap:wrap}
@@ -247,6 +287,7 @@ footer {padding:40px 0 25px;border-top:1px solid #252525;background:#050505}
   .paste-button {padding:11px}
   .content-grid,.steps {grid-template-columns:1fr}
   .section-heading h2 {font-size:25px}
+  .ad-interstitial {padding:15px}
 }
 </style>
 </head>
@@ -290,185 +331,187 @@ footer {padding:40px 0 25px;border-top:1px solid #252525;background:#050505}
 </header>
 
 <main>
-  <section class="hero">
-    <div class="container">
-      <div class="eyebrow"><span></span><span data-i18n="eyebrow">Un espace simple pour tes fichiers vidéo</span></div>
-      <h1 data-i18n="heroTitle">Tes vidéos,<br><span>en toute simplicité.</span></h1>
-      <p class="hero-description" data-i18n="heroDesc">Analyse certains liens vidéo compatibles et convertis tes propres fichiers en formats vidéo ou audio courants.</p>
-      <div class="hero-actions">
-        <a href="#outil" class="btn btn-red" data-i18n="start">Commencer →</a>
-        <a href="#guide" class="btn btn-secondary" data-i18n="howWorks">Comment ça marche</a>
-      </div>
-    </div>
-  </section>
-
+<section class="hero">
   <div class="container">
-    <div class="ad-placement" id="ad-header" aria-label="Publicité"></div>
+    <div class="eyebrow"><span></span><span data-i18n="eyebrow">Un espace simple pour tes fichiers vidéo</span></div>
+    <h1 data-i18n="heroTitle">Tes vidéos,<br><span>en toute simplicité.</span></h1>
+    <p class="hero-description" data-i18n="heroDesc">Analyse certains liens vidéo compatibles et convertis tes propres fichiers en formats vidéo ou audio courants.</p>
+    <div class="hero-actions">
+      <a href="#outil" class="btn btn-red" data-i18n="start">Commencer →</a>
+      <a href="#guide" class="btn btn-secondary" data-i18n="howWorks">Comment ça marche</a>
+    </div>
   </div>
+</section>
 
-  <!-- Outil de téléchargement placé directement sous le titre principal -->
-  <section class="tool-section" id="outil">
-    <div class="container">
-      <div class="section-heading">
-        <h2 data-i18n="toolbox">Boîte à outils vidéo</h2>
-        <p data-i18n="toolIntro">Analyse un lien compatible ou convertis un fichier personnel.</p>
+<div class="container">
+  <div class="ad-placement" id="ad-header" aria-label="Publicité"></div>
+</div>
+
+<section class="tool-section" id="outil">
+  <div class="container">
+    <div class="section-heading">
+      <h2 data-i18n="toolbox">Boîte à outils vidéo</h2>
+      <p data-i18n="toolIntro">Analyse un lien compatible ou convertis un fichier personnel.</p>
+    </div>
+
+    <div class="tool-card" id="toolCard">
+      <div class="tool-tabs" id="plateformes">
+        <button type="button" class="tool-tab active" data-platform="YouTube">YouTube</button>
+        <button type="button" class="tool-tab" data-platform="TikTok">TikTok</button>
+        <button type="button" class="tool-tab" data-platform="Facebook">Facebook</button>
+        <button type="button" class="tool-tab" data-platform="Instagram">Instagram</button>
       </div>
 
-      <div class="tool-card">
-        <div class="tool-tabs" id="plateformes">
-          <button type="button" class="tool-tab active" data-platform="YouTube">YouTube</button>
-          <button type="button" class="tool-tab" data-platform="TikTok">TikTok</button>
-          <button type="button" class="tool-tab" data-platform="Facebook">Facebook</button>
-          <button type="button" class="tool-tab" data-platform="Instagram">Instagram</button>
+      <form id="downloadForm">
+        <label class="field-label" for="videoUrl" data-i18n="linkLabel">Lien de la vidéo</label>
+        <div class="url-row">
+          <input class="url-input" type="url" id="videoUrl" placeholder="Colle ton lien vidéo ici..." required>
+          <button class="paste-button" type="button" id="pasteButton" data-i18n="paste">Coller</button>
         </div>
+        <button class="btn analyze-button" id="analyzeButton" type="submit" data-i18n="analyze">Analyser le lien</button>
+      </form>
 
-        <form id="downloadForm">
-          <label class="field-label" for="videoUrl" data-i18n="linkLabel">Lien de la vidéo</label>
-          <div class="url-row">
-            <input class="url-input" type="url" id="videoUrl" placeholder="Colle ton lien vidéo ici..." required>
-            <button class="paste-button" type="button" id="pasteButton" data-i18n="paste">Coller</button>
+      <div class="ad-interstitial" id="adInterstitial">
+        <h3 data-i18n="adTitle">Un petit instant avant le résultat</h3>
+        <p data-i18n="adDescription">Voici l'espace réservé à la publicité.</p>
+        <div class="ad-slot">
+          <div>
+            <div class="ad-label" data-i18n="adLabel">Publicité</div>
           </div>
-          <button class="btn analyze-button" id="analyzeButton" type="submit" data-i18n="analyze">Analyser le lien</button>
-        </form>
+        </div>
+        <button class="btn continue-button" id="continueResultButton" type="button" data-i18n="continueResult">Continuer vers le résultat</button>
+      </div>
 
-        <div class="result-box" id="resultBox">
-          <div class="platform-badge" id="platformBadge">Multi Down</div>
-          <div class="result-name" id="resultName"></div>
-          <div class="result-message" id="resultMessage"></div>
+      <div class="result-box" id="resultBox">
+        <div class="platform-badge" id="platformBadge">Multi Down</div>
+        <div class="result-name" id="resultName"></div>
+        <div class="result-message" id="resultMessage"></div>
 
-          <div class="remote-options" id="remoteOptions">
-            <label class="quality-label" for="remoteVideoFormat" data-i18n="videoQuality">Qualité vidéo</label>
-            <select class="quality-select" id="remoteVideoFormat" disabled>
-              <option value="">Choisis une qualité</option>
-            </select>
-            <button class="btn btn-blue remote-download" id="remoteVideoButton" type="button" disabled data-i18n="downloadVideo">Télécharger la vidéo</button>
-            <div class="remote-status" id="remoteStatus"></div>
+        <div class="remote-options" id="remoteOptions">
+          <label class="quality-label" for="remoteVideoFormat" data-i18n="videoQuality">Qualité vidéo</label>
+          <select class="quality-select" id="remoteVideoFormat" disabled>
+            <option value="">Choisis une qualité</option>
+          </select>
+          <button class="btn btn-blue remote-download" id="remoteVideoButton" type="button" disabled data-i18n="downloadVideo">Télécharger la vidéo</button>
+          <div class="remote-status" id="remoteStatus"></div>
 
-            <div class="transcription-area">
-              <h3 data-i18n="transcriptionTitle">Transcription</h3>
-              <p class="transcription-description" data-i18n="transcriptionDescription">Transforme les paroles de la vidéo en texte, dans la langue parlée.</p>
-              <button class="btn transcription-button" type="button" id="remoteTranscribeButton" data-i18n="transcribe">Transcrire la vidéo</button>
-              <div class="status" id="remoteTranscriptionStatus" aria-live="polite"></div>
-              <div class="transcription-result" id="remoteTranscriptionResult">
-                <textarea class="transcription-text" id="remoteTranscriptionText" readonly aria-label="Transcription"></textarea>
-                <div class="transcription-actions">
-                  <button type="button" class="btn btn-secondary" id="remoteCopyButton" data-i18n="copyText">Copier le texte</button>
-                  <button type="button" class="btn btn-blue" id="remoteSaveButton" data-i18n="downloadText">Télécharger .txt</button>
-                </div>
+          <div class="transcription-area">
+            <h3 data-i18n="transcriptionTitle">Transcription</h3>
+            <p class="transcription-description" data-i18n="transcriptionDescription">Transforme les paroles de la vidéo en texte, dans la langue parlée.</p>
+            <button class="btn transcription-button" type="button" id="remoteTranscribeButton" data-i18n="transcribe">Transcrire la vidéo</button>
+            <div class="status" id="remoteTranscriptionStatus" aria-live="polite"></div>
+            <div class="transcription-result" id="remoteTranscriptionResult">
+              <textarea class="transcription-text" id="remoteTranscriptionText" readonly aria-label="Transcription"></textarea>
+              <div class="transcription-actions">
+                <button type="button" class="btn btn-secondary" id="remoteCopyButton" data-i18n="copyText">Copier le texte</button>
+                <button type="button" class="btn btn-blue" id="remoteSaveButton" data-i18n="downloadText">Télécharger .txt</button>
               </div>
             </div>
           </div>
         </div>
+
+        <button class="btn back-download-button" id="anotherVideoButton" type="button" data-i18n="anotherVideo">Télécharger une autre vidéo</button>
       </div>
     </div>
-  </section>
-
-  <div class="container">
-    <div class="ad-placement" id="ad-content" aria-label="Publicité"></div>
   </div>
+</section>
 
-  <section class="convert-section" id="conversion">
-    <div class="container">
-      <div class="convert-card">
-        <h2 data-i18n="convertTitle">Convertir un fichier</h2>
-        <p data-i18n="convertDesc">Convertis un fichier vidéo que tu possèdes ou que tu es autorisé à modifier.</p>
+<div class="container">
+  <div class="ad-placement" id="ad-content" aria-label="Publicité"></div>
+</div>
 
-        <form id="convertForm">
-          <label class="field-label" for="videoFile" data-i18n="chooseVideo">Choisir une vidéo ou un fichier audio</label>
+<section class="convert-section" id="conversion">
+  <div class="container">
+    <div class="convert-card">
+      <h2 data-i18n="convertTitle">Convertir un fichier</h2>
+      <p data-i18n="convertDesc">Convertis un fichier vidéo ou audio que tu possèdes ou que tu es autorisé à modifier.</p>
 
-          <!-- Le sélecteur natif ouvre le sélecteur de médias/fichiers du téléphone.
-               Ne pas ajouter capture : cela pourrait ouvrir la caméra. -->
-          <input
-            class="file-input"
-            type="file"
-            id="videoFile"
-            name="video"
-            accept="video/*,audio/*"
-            required
-          >
+      <form id="convertForm">
+        <label class="field-label" for="videoFile" data-i18n="chooseVideo">Choisir une vidéo ou un fichier audio</label>
+        <input class="file-input" type="file" id="videoFile" name="video" accept="video/*,audio/*" required>
 
-          <label class="field-label" for="convertFormat" data-i18n="outputFormat">Format de sortie</label>
-          <select class="convert-select" id="convertFormat">
-            <option value="mp4">MP4</option>
-            <option value="m4a">M4A</option>
-            <option value="mp3">MP3</option>
-            <option value="wav">WAV</option>
-            <option value="transcription" data-i18n="transcriptionOption">Transcription</option>
-          </select>
+        <label class="field-label" for="convertFormat" data-i18n="outputFormat">Format de sortie</label>
+        <select class="convert-select" id="convertFormat">
+          <option value="mp4">MP4</option>
+          <option value="m4a">M4A</option>
+          <option value="mp3">MP3</option>
+          <option value="wav">WAV</option>
+          <option value="transcription" data-i18n="transcriptionOption">Transcription</option>
+        </select>
 
-          <button class="btn convert-button" id="convertButton" type="submit" data-i18n="convert">Convertir</button>
-          <div class="convert-status" id="convertStatus" aria-live="polite"><span data-i18n="fileLimit">Taille maximale : 500 Mo.</span></div>
+        <button class="btn convert-button" id="convertButton" type="submit" data-i18n="convert">Convertir</button>
+        <div class="convert-status" id="convertStatus" aria-live="polite"><span data-i18n="fileLimit">Taille maximale : 500 Mo.</span></div>
 
-          <div class="transcription-result" id="localTranscriptionResult">
-            <textarea class="transcription-text" id="localTranscriptionText" readonly aria-label="Transcription"></textarea>
-            <div class="transcription-actions">
-              <button type="button" class="btn btn-secondary" id="localCopyButton" data-i18n="copyText">Copier le texte</button>
-              <button type="button" class="btn btn-blue" id="localSaveButton" data-i18n="downloadText">Télécharger .txt</button>
-            </div>
+        <div class="transcription-result" id="localTranscriptionResult">
+          <textarea class="transcription-text" id="localTranscriptionText" readonly aria-label="Transcription"></textarea>
+          <div class="transcription-actions">
+            <button type="button" class="btn btn-secondary" id="localCopyButton" data-i18n="copyText">Copier le texte</button>
+            <button type="button" class="btn btn-blue" id="localSaveButton" data-i18n="downloadText">Télécharger .txt</button>
           </div>
-        </form>
-      </div>
+        </div>
+      </form>
     </div>
-  </section>
-
-  <section class="content-section">
-    <div class="container">
-      <div class="section-heading">
-        <h2 data-i18n="featuresTitle">Des outils pratiques pour tes vidéos.</h2>
-        <p data-i18n="featuresIntro">Des fonctions utiles réunies dans une interface claire.</p>
-      </div>
-      <div class="content-grid">
-        <article class="info-card"><h3 data-i18n="feature1Title">Analyse de liens vidéo</h3><p data-i18n="feature1Desc">Colle un lien compatible pour consulter les informations disponibles.</p></article>
-        <article class="info-card"><h3 data-i18n="feature2Title">Conversion de fichiers</h3><p data-i18n="feature2Desc">Convertis des fichiers vidéo en MP4 ou extrais leur audio.</p></article>
-        <article class="info-card"><h3 data-i18n="feature3Title">Formats courants</h3><p data-i18n="feature3Desc">MP4, MP3, M4A et WAV pour différents usages.</p></article>
-        <article class="info-card"><h3 data-i18n="feature4Title">Transcription audio</h3><p data-i18n="feature4Desc">Obtiens le texte prononcé dans la langue originale.</p></article>
-        <article class="info-card"><h3 data-i18n="feature5Title">Interface accessible</h3><p data-i18n="feature5Desc">Une interface adaptée aux téléphones et aux ordinateurs.</p></article>
-        <article class="info-card"><h3 data-i18n="feature6Title">Informations claires</h3><p data-i18n="feature6Desc">La disponibilité des fonctions dépend des sources et des fichiers.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="content-section" id="guide">
-    <div class="container">
-      <div class="section-heading">
-        <h2 data-i18n="guideTitle">Comment utiliser Multi Down ?</h2>
-        <p data-i18n="guideIntro">Quelques étapes simples pour utiliser les outils.</p>
-      </div>
-      <div class="steps">
-        <article class="step"><div class="step-number">01</div><h3 data-i18n="step1Title">Choisis ton outil</h3><p data-i18n="step1Desc">Colle un lien ou sélectionne un fichier personnel.</p></article>
-        <article class="step"><div class="step-number">02</div><h3 data-i18n="step2Title">Vérifie les options</h3><p data-i18n="step2Desc">Consulte les qualités ou choisis un format.</p></article>
-        <article class="step"><div class="step-number">03</div><h3 data-i18n="step3Title">Lance le traitement</h3><p data-i18n="step3Desc">Clique sur le bouton correspondant et patiente.</p></article>
-        <article class="step"><div class="step-number">04</div><h3 data-i18n="step4Title">Récupère ton résultat</h3><p data-i18n="step4Desc">Télécharge ton fichier ou copie ta transcription.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="content-section" id="faq">
-    <div class="container">
-      <div class="section-heading">
-        <h2 data-i18n="faqTitle">Questions fréquentes.</h2>
-        <p data-i18n="faqIntro">Quelques réponses sur les outils et leurs limites.</p>
-      </div>
-      <div class="faq-list">
-        <details><summary data-i18n="q1">Qu'est-ce que Multi Down ?</summary><p data-i18n="a1">Multi Down est un service indépendant proposant des outils vidéo et audio.</p></details>
-        <details><summary data-i18n="q2">Tous les liens fonctionnent-ils ?</summary><p data-i18n="a2">Non. La disponibilité dépend de la plateforme et des restrictions techniques.</p></details>
-        <details><summary data-i18n="q3">Comment analyser un lien ?</summary><p data-i18n="a3">Colle le lien dans le champ prévu puis clique sur Analyser le lien.</p></details>
-        <details><summary data-i18n="q4">Le téléchargement YouTube est-il toujours disponible ?</summary><p data-i18n="a4">La disponibilité dépend des possibilités techniques, des restrictions de la source et des règles applicables.</p></details>
-        <details><summary data-i18n="q5">Puis-je convertir mes propres vidéos ?</summary><p data-i18n="a5">Oui. Sélectionne un fichier et choisis MP4, MP3, M4A ou WAV.</p></details>
-        <details><summary data-i18n="q6">Quels formats sont proposés ?</summary><p data-i18n="a6">MP4 pour la vidéo, MP3, M4A et WAV pour l'audio, ainsi que la transcription.</p></details>
-        <details><summary data-i18n="q7">Quelle est la taille maximale des fichiers ?</summary><p data-i18n="a7">La limite affichée pour la conversion est de 500 Mo.</p></details>
-        <details><summary data-i18n="q8">Pourquoi une conversion peut-elle échouer ?</summary><p data-i18n="a8">Le fichier peut être endommagé, incomplet ou utiliser un codec non pris en charge.</p></details>
-        <details><summary data-i18n="q9">Mes fichiers sont-ils conservés après le traitement ?</summary><p data-i18n="a9">Consulte notre politique de confidentialité pour connaître les modalités de traitement.</p></details>
-        <details><summary data-i18n="q10">Multi Down est-il affilié aux plateformes ?</summary><p data-i18n="a10">Non. Multi Down est un service indépendant.</p></details>
-        <details><summary data-i18n="q11">Ai-je le droit d'utiliser toutes les vidéos ?</summary><p data-i18n="a11">Non. Respecte les droits d'auteur et les conditions des plateformes.</p></details>
-        <details><summary data-i18n="q12">Comment contacter l'équipe Multi Down ?</summary><p data-i18n="a12">Consulte notre page de contact pour joindre l'équipe.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <div class="container">
-    <div class="ad-placement" id="ad-footer" aria-label="Publicité"></div>
   </div>
+</section>
+
+<section class="content-section">
+  <div class="container">
+    <div class="section-heading">
+      <h2 data-i18n="featuresTitle">Des outils pratiques pour tes vidéos.</h2>
+      <p data-i18n="featuresIntro">Des fonctions utiles réunies dans une interface claire.</p>
+    </div>
+    <div class="content-grid">
+      <article class="info-card"><h3 data-i18n="feature1Title">Analyse de liens vidéo</h3><p data-i18n="feature1Desc">Colle un lien compatible pour consulter les informations disponibles.</p></article>
+      <article class="info-card"><h3 data-i18n="feature2Title">Conversion de fichiers</h3><p data-i18n="feature2Desc">Convertis des fichiers vidéo en MP4 ou extrais leur audio.</p></article>
+      <article class="info-card"><h3 data-i18n="feature3Title">Formats courants</h3><p data-i18n="feature3Desc">MP4, MP3, M4A et WAV pour différents usages.</p></article>
+      <article class="info-card"><h3 data-i18n="feature4Title">Transcription audio</h3><p data-i18n="feature4Desc">Obtiens le texte prononcé dans la langue originale.</p></article>
+      <article class="info-card"><h3 data-i18n="feature5Title">Interface accessible</h3><p data-i18n="feature5Desc">Une interface adaptée aux téléphones et aux ordinateurs.</p></article>
+      <article class="info-card"><h3 data-i18n="feature6Title">Informations claires</h3><p data-i18n="feature6Desc">La disponibilité des fonctions dépend des sources et des fichiers.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="content-section" id="guide">
+  <div class="container">
+    <div class="section-heading">
+      <h2 data-i18n="guideTitle">Comment utiliser Multi Down ?</h2>
+      <p data-i18n="guideIntro">Quelques étapes simples pour utiliser les outils.</p>
+    </div>
+    <div class="steps">
+      <article class="step"><div class="step-number">01</div><h3 data-i18n="step1Title">Choisis ton outil</h3><p data-i18n="step1Desc">Colle un lien ou sélectionne un fichier personnel.</p></article>
+      <article class="step"><div class="step-number">02</div><h3 data-i18n="step2Title">Vérifie les options</h3><p data-i18n="step2Desc">Consulte les qualités ou choisis un format.</p></article>
+      <article class="step"><div class="step-number">03</div><h3 data-i18n="step3Title">Lance le traitement</h3><p data-i18n="step3Desc">Clique sur le bouton correspondant et patiente.</p></article>
+      <article class="step"><div class="step-number">04</div><h3 data-i18n="step4Title">Récupère ton résultat</h3><p data-i18n="step4Desc">Télécharge ton fichier ou copie ta transcription.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="content-section" id="faq">
+  <div class="container">
+    <div class="section-heading">
+      <h2 data-i18n="faqTitle">Questions fréquentes.</h2>
+      <p data-i18n="faqIntro">Quelques réponses sur les outils et leurs limites.</p>
+    </div>
+    <div class="faq-list">
+      <details><summary data-i18n="q1">Qu'est-ce que Multi Down ?</summary><p data-i18n="a1">Multi Down est un service indépendant proposant des outils vidéo et audio.</p></details>
+      <details><summary data-i18n="q2">Tous les liens fonctionnent-ils ?</summary><p data-i18n="a2">Non. La disponibilité dépend de la plateforme et des restrictions techniques.</p></details>
+      <details><summary data-i18n="q3">Comment analyser un lien ?</summary><p data-i18n="a3">Colle le lien dans le champ prévu puis clique sur Analyser le lien.</p></details>
+      <details><summary data-i18n="q4">Le téléchargement YouTube est-il toujours disponible ?</summary><p data-i18n="a4">La disponibilité dépend des possibilités techniques, des restrictions de la source et des règles applicables.</p></details>
+      <details><summary data-i18n="q5">Puis-je convertir mes propres vidéos ?</summary><p data-i18n="a5">Oui. Sélectionne un fichier et choisis MP4, MP3, M4A ou WAV.</p></details>
+      <details><summary data-i18n="q6">Quels formats sont proposés ?</summary><p data-i18n="a6">MP4 pour la vidéo, MP3, M4A et WAV pour l'audio, ainsi que la transcription.</p></details>
+      <details><summary data-i18n="q7">Quelle est la taille maximale des fichiers ?</summary><p data-i18n="a7">La limite affichée pour la conversion est de 500 Mo.</p></details>
+      <details><summary data-i18n="q8">Pourquoi une conversion peut-elle échouer ?</summary><p data-i18n="a8">Le fichier peut être endommagé, incomplet ou utiliser un codec non pris en charge.</p></details>
+      <details><summary data-i18n="q9">Mes fichiers sont-ils conservés après le traitement ?</summary><p data-i18n="a9">Consulte notre politique de confidentialité pour connaître les modalités de traitement.</p></details>
+      <details><summary data-i18n="q10">Multi Down est-il affilié aux plateformes ?</summary><p data-i18n="a10">Non. Multi Down est un service indépendant.</p></details>
+      <details><summary data-i18n="q11">Ai-je le droit d'utiliser toutes les vidéos ?</summary><p data-i18n="a11">Non. Respecte les droits d'auteur et les conditions des plateformes.</p></details>
+      <details><summary data-i18n="q12">Comment contacter l'équipe Multi Down ?</summary><p data-i18n="a12">Consulte notre page de contact pour joindre l'équipe.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="ad-placement" id="ad-footer" aria-label="Publicité"></div>
+</div>
 </main>
 
 <footer>
@@ -533,6 +576,8 @@ q9:"Mes fichiers sont-ils conservés après le traitement ?",a9:"Consulte notre 
 q10:"Multi Down est-il affilié aux plateformes ?",a10:"Non. Multi Down est un service indépendant.",
 q11:"Ai-je le droit d'utiliser toutes les vidéos ?",a11:"Non. Respecte les droits d'auteur et les conditions des plateformes.",
 q12:"Comment contacter l'équipe Multi Down ?",a12:"Consulte notre page de contact pour joindre l'équipe.",
+adTitle:"Un petit instant avant le résultat",adDescription:"Voici l'espace réservé à la publicité.",adLabel:"Publicité",
+continueResult:"Continuer vers le résultat",anotherVideo:"Télécharger une autre vidéo",
 footerIntro:"Des outils en ligne pour consulter certaines informations vidéo et convertir des fichiers personnels.",
 about:"À propos",contact:"Contact",privacy:"Confidentialité",terms:"Conditions d'utilisation",
 copyrightNotice:"Multi Down est un service indépendant. Il n'est pas affilié à YouTube, TikTok, Facebook, Instagram ou Meta. Les utilisateurs sont responsables du respect des droits d'auteur et des conditions d'utilisation des plateformes.",
@@ -577,6 +622,8 @@ q9:"Are my files stored after processing?",a9:"See our privacy policy for inform
 q10:"Is Multi Down affiliated with these platforms?",a10:"No. Multi Down is an independent service.",
 q11:"Can I use any video?",a11:"No. Respect copyright and platform terms.",
 q12:"How can I contact Multi Down?",a12:"Visit our contact page to reach the team.",
+adTitle:"One moment before your result",adDescription:"This space is reserved for advertising.",adLabel:"Advertisement",
+continueResult:"Continue to result",anotherVideo:"Download another video",
 footerIntro:"Online tools to check selected video information and convert personal files.",
 about:"About",contact:"Contact",privacy:"Privacy",terms:"Terms of use",
 copyrightNotice:"Multi Down is an independent service. It is not affiliated with YouTube, TikTok, Facebook, Instagram or Meta. Users are responsible for respecting copyright and platform terms.",
@@ -621,6 +668,8 @@ q9:"¿Se guardan mis archivos?",a9:"Consulta nuestra política de privacidad.",
 q10:"¿Está afiliado Multi Down a otras plataformas?",a10:"No. Multi Down es un servicio independiente.",
 q11:"¿Puedo utilizar cualquier vídeo?",a11:"No. Respeta los derechos de autor y las condiciones de las plataformas.",
 q12:"¿Cómo puedo contactar?",a12:"Consulta nuestra página de contacto.",
+adTitle:"Un momento antes del resultado",adDescription:"Este espacio está reservado para publicidad.",adLabel:"Publicidad",
+continueResult:"Continuar al resultado",anotherVideo:"Descargar otro vídeo",
 footerIntro:"Herramientas en línea para consultar información y convertir archivos personales.",
 about:"Acerca de",contact:"Contacto",privacy:"Privacidad",terms:"Condiciones de uso",
 copyrightNotice:"Multi Down es un servicio independiente y no está afiliado a YouTube, TikTok, Facebook, Instagram ni Meta. Los usuarios son responsables de respetar los derechos de autor.",
@@ -665,6 +714,8 @@ q9:"Os meus ficheiros são guardados?",a9:"Consulta a nossa política de privaci
 q10:"O Multi Down é afiliado de outras plataformas?",a10:"Não. O Multi Down é um serviço independente.",
 q11:"Posso utilizar qualquer vídeo?",a11:"Não. Respeita os direitos de autor e as condições das plataformas.",
 q12:"Como posso contactar?",a12:"Consulta a nossa página de contacto.",
+adTitle:"Um momento antes do resultado",adDescription:"Este espaço está reservado para publicidade.",adLabel:"Publicidade",
+continueResult:"Continuar para o resultado",anotherVideo:"Descarregar outro vídeo",
 footerIntro:"Ferramentas online para consultar informações e converter ficheiros pessoais.",
 about:"Sobre",contact:"Contacto",privacy:"Privacidade",terms:"Termos de utilização",
 copyrightNotice:"O Multi Down é independente e não está afiliado ao YouTube, TikTok, Facebook, Instagram ou Meta. Os utilizadores são responsáveis pelo respeito dos direitos de autor.",
@@ -709,6 +760,8 @@ q9:"هل يتم الاحتفاظ بملفاتي؟",a9:"راجع سياسة ال�
 q10:"هل Multi Down تابع للمنصات الأخرى؟",a10:"لا. Multi Down خدمة مستقلة.",
 q11:"هل يمكنني استخدام أي فيديو؟",a11:"لا. يجب احترام حقوق النشر وشروط المنصات.",
 q12:"كيف أتواصل مع Multi Down؟",a12:"راجع صفحة الاتصال للتواصل مع الفريق.",
+adTitle:"لحظة واحدة قبل ظهور النتيجة",adDescription:"هذه المساحة مخصصة للإعلانات.",adLabel:"إعلان",
+continueResult:"المتابعة إلى النتيجة",anotherVideo:"تنزيل فيديو آخر",
 footerIntro:"أدوات عبر الإنترنت للاطلاع على المعلومات وتحويل الملفات الشخصية.",
 about:"من نحن",contact:"اتصل بنا",privacy:"الخصوصية",terms:"شروط الاستخدام",
 copyrightNotice:"Multi Down خدمة مستقلة وغير تابعة لـ YouTube أو TikTok أو Facebook أو Instagram أو Meta. يتحمل المستخدمون مسؤولية احترام حقوق النشر.",
@@ -718,6 +771,7 @@ rights:"جميع الحقوق محفوظة."
 
 let currentLanguage="fr";
 let activePlatform="YouTube";
+let pendingAnalysis=null;
 
 function setLanguage(lang) {
   const dict=translations[lang]||translations.fr;
@@ -840,13 +894,15 @@ function cleanResults(){
   document.getElementById("remoteTranscriptionResult").classList.remove("show");
   document.getElementById("remoteTranscriptionStatus").textContent="";
   document.getElementById("remoteTranscriptionText").value="";
-
   box.querySelectorAll(".dynamic-download-button").forEach(button=>button.remove());
 
   const select=document.getElementById("remoteVideoFormat");
   select.innerHTML="";
+  select.disabled=true;
   document.getElementById("remoteVideoButton").disabled=true;
   document.getElementById("remoteTranscribeButton").disabled=false;
+  document.getElementById("remoteStatus").textContent="";
+  document.getElementById("anotherVideoButton").classList.remove("show");
 }
 
 function downloadBlob(blob,filename){
@@ -854,18 +910,13 @@ function downloadBlob(blob,filename){
 
   const objectUrl=URL.createObjectURL(blob);
   const link=document.createElement("a");
-
   link.href=objectUrl;
   link.download=filename;
   link.style.display="none";
   link.setAttribute("aria-hidden","true");
-
   document.body.appendChild(link);
   link.click();
   link.remove();
-
-  // Le lien temporaire reste disponible le temps que le navigateur
-  // commence effectivement le téléchargement.
   setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
 }
 
@@ -883,6 +934,14 @@ function addOption(select,value,label){
   option.value=String(value);
   option.textContent=label;
   select.appendChild(option);
+}
+
+function showAdInterstitial(){
+  document.getElementById("downloadForm").style.display="none";
+  document.getElementById("plateformes").style.display="none";
+  document.getElementById("resultBox").classList.remove("show");
+  document.getElementById("adInterstitial").classList.add("show");
+  document.getElementById("adInterstitial").scrollIntoView({behavior:"smooth",block:"center"});
 }
 
 async function analyzeRemoteOptions(url){
@@ -925,7 +984,6 @@ async function analyzeRemoteOptions(url){
         const size=Number(item.filesize)/1024/1024;
         if(Number.isFinite(size))label+=" · "+size.toFixed(1)+" Mo";
       }
-
       addOption(select,item.formatId,label);
     });
 
@@ -939,13 +997,62 @@ async function analyzeRemoteOptions(url){
     button.disabled=false;
     status.textContent=qualities.length+" qualité(s) disponible(s).";
     return true;
-
   }catch(error){
     select.innerHTML="";
     addOption(select,"",msg("qualityError"));
     status.textContent=error.message||msg("qualityError");
     return false;
   }
+}
+
+async function displayPendingResult(){
+  if(!pendingAnalysis)return;
+
+  document.getElementById("adInterstitial").classList.remove("show");
+
+  const resultBox=document.getElementById("resultBox");
+  resultBox.classList.add("show");
+
+  const {url,data,platform,video}=pendingAnalysis;
+
+  document.getElementById("platformBadge").textContent=platform;
+  document.getElementById("resultName").textContent=video.title||("Vidéo "+platform);
+  document.getElementById("resultMessage").textContent=
+    currentLanguage==="en"?"Link recognized. Available options depend on the source.":
+    currentLanguage==="es"?"Enlace reconocido. Las opciones dependen de la fuente.":
+    currentLanguage==="pt"?"Link reconhecido. As opções dependem da fonte.":
+    currentLanguage==="ar"?"تم التعرف على الرابط. تعتمد الخيارات على توفر المصدر.":
+    "Lien reconnu. Les options dépendent de la disponibilité de la source.";
+
+  if(["YouTube","TikTok","Facebook","Instagram"].includes(platform)){
+    await analyzeRemoteOptions(url);
+  }else if(platform==="Lien direct MP4"&&data.downloadAvailable===true){
+    const downloadButton=document.createElement("button");
+    downloadButton.type="button";
+    downloadButton.className="btn btn-blue dynamic-download-button";
+    downloadButton.style.width="100%";
+    downloadButton.style.marginTop="15px";
+    downloadButton.textContent=translations[currentLanguage].downloadVideo;
+
+    downloadButton.addEventListener("click",async()=>{
+      downloadButton.disabled=true;
+      downloadButton.textContent=msg("downloadPreparing");
+      try{
+        const response=await fetch(data.downloadUrl,{credentials:"same-origin"});
+        if(!response.ok)throw new Error(await readError(response,msg("downloadFailed")));
+        downloadBlob(await response.blob(),"multidown.mp4");
+        downloadButton.textContent=msg("downloadSuccess");
+      }catch(error){
+        document.getElementById("resultMessage").textContent=error.message||msg("downloadFailed");
+        downloadButton.disabled=false;
+        downloadButton.textContent=translations[currentLanguage].downloadVideo;
+      }
+    });
+    resultBox.appendChild(downloadButton);
+  }
+
+  document.getElementById("anotherVideoButton").classList.add("show");
+  resultBox.scrollIntoView({behavior:"smooth",block:"center"});
 }
 
 async function downloadRemoteVideo(){
@@ -960,7 +1067,6 @@ async function downloadRemoteVideo(){
   }
 
   const params=new URLSearchParams({url,type:"video",formatId});
-
   button.disabled=true;
   button.textContent=msg("downloadPreparing");
   status.textContent=msg("downloadPreparing");
@@ -972,19 +1078,12 @@ async function downloadRemoteVideo(){
     });
 
     const contentType=response.headers.get("content-type")||"";
-
     if(!response.ok||contentType.includes("application/json")){
       throw new Error(await readError(response,msg("downloadFailed")));
     }
 
-    const blob=await response.blob();
-
-    // Déclenche le téléchargement dès réception du fichier,
-    // sans demander à l'utilisateur de recliquer sur un deuxième bouton.
-    downloadBlob(blob,"multidown-video.mp4");
-
+    downloadBlob(await response.blob(),"multidown-video.mp4");
     status.textContent=msg("downloadSuccess");
-
   }catch(error){
     status.textContent=error.message||msg("downloadFailed");
   }finally{
@@ -1016,7 +1115,6 @@ async function transcribeRemoteVideo(){
     });
 
     const data=await response.json();
-
     if(!response.ok||!data||data.ok!==true||typeof data.text!=="string"){
       throw new Error(data?.error||msg("transcriptionFailed"));
     }
@@ -1024,7 +1122,6 @@ async function transcribeRemoteVideo(){
     textArea.value=data.text;
     result.classList.add("show");
     status.textContent=msg("transcriptionSuccess");
-
   }catch(error){
     status.textContent=error.message||msg("transcriptionFailed");
   }finally{
@@ -1043,7 +1140,6 @@ async function copyText(textArea,statusElement){
   }catch(_){
     textArea.focus();
     textArea.select();
-
     try{
       const success=document.execCommand("copy");
       statusElement.textContent=success?msg("copySuccess"):msg("copyFailed");
@@ -1066,15 +1162,12 @@ function setupTranscriptionControls(){
   document.getElementById("remoteCopyButton").addEventListener("click",()=>{
     copyText(remoteText,document.getElementById("remoteTranscriptionStatus"));
   });
-
   document.getElementById("remoteSaveButton").addEventListener("click",()=>{
     saveText(remoteText,"multidown-transcription.txt");
   });
-
   document.getElementById("localCopyButton").addEventListener("click",()=>{
     copyText(localText,document.getElementById("convertStatus"));
   });
-
   document.getElementById("localSaveButton").addEventListener("click",()=>{
     saveText(localText,"multidown-transcription.txt");
   });
@@ -1090,29 +1183,40 @@ function setupPlatformTabs(){
   });
 }
 
+function resetDownloadPage(){
+  pendingAnalysis=null;
+  cleanResults();
+
+  document.getElementById("adInterstitial").classList.remove("show");
+  document.getElementById("resultBox").classList.remove("show");
+  document.getElementById("downloadForm").style.display="block";
+  document.getElementById("plateformes").style.display="grid";
+  document.getElementById("videoUrl").value="";
+
+  document.getElementById("analyzeButton").disabled=false;
+  document.getElementById("analyzeButton").textContent=translations[currentLanguage].analyze;
+
+  document.getElementById("toolCard").scrollIntoView({behavior:"smooth",block:"center"});
+  document.getElementById("videoUrl").focus({preventScroll:true});
+}
+
 function setupDownloadForm(){
   const form=document.getElementById("downloadForm");
   const input=document.getElementById("videoUrl");
   const analyzeButton=document.getElementById("analyzeButton");
-  const resultBox=document.getElementById("resultBox");
 
   document.getElementById("pasteButton").addEventListener("click",async()=>{
     try{
       if(!navigator.clipboard||!navigator.clipboard.readText){
         throw new Error("Clipboard unavailable");
       }
-
       const copied=await navigator.clipboard.readText();
-
       if(!copied.trim()){
-        resultBox.classList.add("show");
-        document.getElementById("resultName").textContent=msg("emptyClipboard");
+        showError(msg("emptyClipboard"));
         return;
       }
-
       input.value=copied.trim();
       input.focus();
-
     }catch(_){
       showError(msg("pasteFailed"));
     }
@@ -1120,17 +1224,10 @@ function setupDownloadForm(){
 
   form.addEventListener("submit",async event=>{
     event.preventDefault();
-
     const url=input.value.trim();
     if(!url)return;
 
     cleanResults();
-    resultBox.classList.add("show");
-
-    document.getElementById("platformBadge").textContent="Multi Down";
-    document.getElementById("resultName").textContent=msg("analyzing");
-    document.getElementById("resultMessage").textContent=msg("checking");
-
     analyzeButton.disabled=true;
     analyzeButton.textContent=msg("analyzing");
 
@@ -1143,7 +1240,6 @@ function setupDownloadForm(){
       });
 
       const data=await response.json();
-
       if(!response.ok||!data||data.ok!==true){
         throw new Error(data?.error||msg("analysisFailed"));
       }
@@ -1151,51 +1247,12 @@ function setupDownloadForm(){
       const platform=data.platform||activePlatform;
       const video=data.video||{};
 
-      document.getElementById("platformBadge").textContent=platform;
-      document.getElementById("resultName").textContent=video.title||("Vidéo "+platform);
-      document.getElementById("resultMessage").textContent=
-        "Lien reconnu. Les options dépendent de la disponibilité de la source.";
-
-      if(["YouTube","TikTok","Facebook","Instagram"].includes(platform)){
-        await analyzeRemoteOptions(url);
-
-      }else if(platform==="Lien direct MP4"&&data.downloadAvailable===true){
-        const downloadButton=document.createElement("button");
-
-        downloadButton.type="button";
-        downloadButton.className="btn btn-blue dynamic-download-button";
-        downloadButton.style.width="100%";
-        downloadButton.style.marginTop="15px";
-        downloadButton.textContent=translations[currentLanguage].downloadVideo;
-
-        downloadButton.addEventListener("click",async()=>{
-          downloadButton.disabled=true;
-          downloadButton.textContent=msg("downloadPreparing");
-
-          try{
-            const r=await fetch(data.downloadUrl,{credentials:"same-origin"});
-
-            if(!r.ok){
-              throw new Error(await readError(r,msg("downloadFailed")));
-            }
-
-            const blob=await r.blob();
-            downloadBlob(blob,"multidown.mp4");
-
-            downloadButton.textContent=msg("downloadSuccess");
-
-          }catch(error){
-            showError(error.message||msg("downloadFailed"));
-            downloadButton.disabled=false;
-            downloadButton.textContent=translations[currentLanguage].downloadVideo;
-          }
-        });
-
-        resultBox.appendChild(downloadButton);
-      }
+      pendingAnalysis={url,data,platform,video};
+      showAdInterstitial();
 
     }catch(error){
       showError(error.message||msg("analysisFailed"));
+      document.getElementById("anotherVideoButton").classList.add("show");
     }finally{
       analyzeButton.disabled=false;
       analyzeButton.textContent=translations[currentLanguage].analyze;
@@ -1212,7 +1269,6 @@ function setupConversion(){
 
   form.addEventListener("submit",async event=>{
     event.preventDefault();
-
     const file=fileInput.files&&fileInput.files[0];
 
     if(!file){
@@ -1220,9 +1276,7 @@ function setupConversion(){
       return;
     }
 
-    const maxSize=500*1024*1024;
-
-    if(file.size>maxSize){
+    if(file.size>500*1024*1024){
       status.textContent=msg("fileTooLarge");
       return;
     }
@@ -1243,37 +1297,25 @@ function setupConversion(){
         ?"/api/convert/transcription"
         :"/api/convert/"+encodeURIComponent(format);
 
-      const response=await fetch(endpoint,{
-        method:"POST",
-        body:formData
-      });
-
-      if(!response.ok){
-        throw new Error(await readError(response,msg("conversionFailed")));
-      }
+      const response=await fetch(endpoint,{method:"POST",body:formData});
+      if(!response.ok)throw new Error(await readError(response,msg("conversionFailed")));
 
       if(format==="transcription"){
         const data=await response.json();
-
         if(!data||data.ok!==true||typeof data.text!=="string"){
           throw new Error(data?.error||msg("conversionFailed"));
         }
-
         document.getElementById("localTranscriptionText").value=data.text;
         document.getElementById("localTranscriptionResult").classList.add("show");
         status.textContent=msg("transcriptionSuccess");
-
       }else{
         const blob=await response.blob();
-
         const baseName=file.name
           .replace(/\.[^/.]+$/,"")
           .replace(/[^\w-]+/g,"_")||"multidown";
-
         downloadBlob(blob,baseName+"."+format);
         status.textContent=msg("conversionSuccess");
       }
-
     }catch(error){
       status.textContent=error.message||msg("conversionFailed");
     }finally{
@@ -1305,6 +1347,9 @@ function setupMenu(){
 document.getElementById("remoteVideoButton").addEventListener("click",downloadRemoteVideo);
 document.getElementById("remoteTranscribeButton").addEventListener("click",transcribeRemoteVideo);
 
+document.getElementById("continueResultButton").addEventListener("click",displayPendingResult);
+document.getElementById("anotherVideoButton").addEventListener("click",resetDownloadPage);
+
 setupPlatformTabs();
 setupDownloadForm();
 setupConversion();
@@ -1334,7 +1379,6 @@ installButton.addEventListener("click",async()=>{
     alert("Pour installer Multi Down sur iPhone : ouvre cette page dans Safari, appuie sur Partager, puis sur Ajouter à l’écran d’accueil. Sur Android, consulte le menu de ton navigateur.");
     return;
   }
-
   deferredInstallPrompt.prompt();
   await deferredInstallPrompt.userChoice;
   deferredInstallPrompt=null;
