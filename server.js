@@ -36,31 +36,19 @@ const TEMP_PREFIX = "multidown-";
 console.log("Démarrage de Multi Down...");
 
 execFile(YT_DLP, ["--version"], (error, stdout) => {
-  console.log(
-    "YT-DLP:",
-    error ? error.message : stdout.trim()
-  );
+  console.log("YT-DLP:", error ? error.message : stdout.trim());
 });
 
 execFile("deno", ["--version"], (error, stdout) => {
-  console.log(
-    "DENO:",
-    error ? error.message : stdout.split("\n")[0]
-  );
+  console.log("DENO:", error ? error.message : stdout.split("\n")[0]);
 });
 
 execFile("ffmpeg", ["-version"], (error, stdout) => {
-  console.log(
-    "FFMPEG:",
-    error ? error.message : stdout.split("\n")[0]
-  );
+  console.log("FFMPEG:", error ? error.message : stdout.split("\n")[0]);
 });
 
 execFile("ffprobe", ["-version"], (error, stdout) => {
-  console.log(
-    "FFPROBE:",
-    error ? error.message : stdout.split("\n")[0]
-  );
+  console.log("FFPROBE:", error ? error.message : stdout.split("\n")[0]);
 });
 
 // ======================================================
@@ -101,7 +89,6 @@ function executeJob(res, operation) {
     .then(() => operation(release))
     .catch(error => {
       console.error("[JOB ERROR]", error.message);
-
       release();
 
       if (!res.headersSent && !res.destroyed) {
@@ -170,7 +157,6 @@ app.use(
 );
 
 app.use(cors());
-
 app.use(express.json({ limit: "1mb" }));
 
 app.use((req, res, next) => {
@@ -274,7 +260,6 @@ function runFFmpeg(args, timeout = 180000) {
             "[FFMPEG ERROR]",
             String(stderr || error.message).slice(-2500)
           );
-
           return reject(error);
         }
 
@@ -300,7 +285,6 @@ function runFFprobe(args, timeout = 30000) {
             "[FFPROBE ERROR]",
             String(stderr || error.message).slice(-2000)
           );
-
           return reject(error);
         }
 
@@ -893,13 +877,8 @@ function downloadRemoteFile({
     });
   }
 
-  // YouTube : analyse uniquement, aucun téléchargement.
-  if (validated.platform === "YouTube") {
-    return res.status(403).json({
-      ok: false,
-      error: "Le téléchargement YouTube n'est pas proposé par Multi Down. Tu peux consulter les informations de la vidéo."
-    });
-  }
+  // YouTube est maintenant autorisé ici.
+  // Il utilise le même traitement vidéo que les autres plateformes.
 
   const folder = createTempFolder("remote");
 
@@ -1647,13 +1626,15 @@ app.post("/api/media/remote/info", async (req, res) => {
     const { metadata, platform } =
       await getRemoteMetadata(url.trim());
 
-    // YouTube : informations uniquement.
+    // YouTube : récupérer maintenant les qualités vidéo disponibles.
     if (platform === "YouTube") {
       const videoId = getYouTubeVideoId(url.trim());
 
       const info = videoId
         ? await getYouTubeInfo(videoId)
         : { available: false };
+
+      const options = buildRemoteOptions(metadata);
 
       return res.json({
         ok: true,
@@ -1662,13 +1643,19 @@ app.post("/api/media/remote/info", async (req, res) => {
         thumbnail: info.thumbnail || metadata.thumbnail || null,
         duration: info.duration || metadata.duration || null,
         uploader: info.channel || metadata.uploader || metadata.channel || null,
-        qualities: [],
+        qualities: options.qualities,
+
+        // Conservés pour compatibilité avec les anciennes versions.
+        // Ils ne sont pas nécessaires à l'interface de téléchargement vidéo.
         audioTracks: [],
         subtitles: [],
-        videoAvailable: false,
+
+        videoAvailable: options.videoAvailable,
         audioAvailable: false,
-        downloadAvailable: false,
-        message: "Informations YouTube disponibles. Le téléchargement n'est pas proposé."
+        downloadAvailable: options.videoAvailable,
+        message: options.videoAvailable
+          ? "Analyse YouTube terminée. Choisis une qualité vidéo."
+          : "Aucune qualité vidéo disponible pour ce lien."
       });
     }
 
@@ -1682,11 +1669,14 @@ app.post("/api/media/remote/info", async (req, res) => {
       duration: metadata.duration || null,
       uploader: metadata.uploader || metadata.channel || null,
       qualities: options.qualities,
-      audioTracks: options.audioTracks,
-      subtitles: options.subtitles,
+
+      // Les pistes audio et les sous-titres ne sont plus affichés dans l'interface.
+      audioTracks: [],
+      subtitles: [],
+
       videoAvailable: options.videoAvailable,
-      audioAvailable: options.audioAvailable,
-      downloadAvailable: true,
+      audioAvailable: false,
+      downloadAvailable: options.videoAvailable,
       message: "Analyse terminée."
     });
   } catch (error) {
@@ -1816,30 +1806,42 @@ app.post("/api/info", async (req, res) => {
   }
 
   if (platform === "YouTube") {
-    const videoId = getYouTubeVideoId(cleanUrl);
+    try {
+      const { metadata } = await getRemoteMetadata(cleanUrl);
+      const options = buildRemoteOptions(metadata);
+      const videoId = getYouTubeVideoId(cleanUrl);
 
-    if (!videoId) {
-      return res.status(400).json({
+      const info = videoId
+        ? await getYouTubeInfo(videoId)
+        : { available: false };
+
+      return res.json({
+        ok: true,
+        platform: "YouTube",
+        status: "detected",
+        videoId,
+        video: {
+          available: true,
+          title: info.title || metadata.title || "Vidéo YouTube",
+          thumbnail: info.thumbnail || metadata.thumbnail || null,
+          duration: info.duration || metadata.duration || null,
+          channel: info.channel || metadata.uploader || null
+        },
+        qualities: options.qualities,
+        downloadAvailable: options.videoAvailable,
+        embedUrl: videoId
+          ? `https://www.youtube.com/embed/${videoId}`
+          : null,
+        message: options.videoAvailable
+          ? "Vidéo YouTube reconnue. Choisis une qualité pour télécharger."
+          : "Aucune qualité vidéo disponible pour ce lien."
+      });
+    } catch (error) {
+      return res.status(422).json({
         ok: false,
-        error: "Lien YouTube invalide."
+        error: error.message || "Analyse YouTube impossible."
       });
     }
-
-    const info = await getYouTubeInfo(videoId);
-
-    return res.json({
-      ok: true,
-      platform: "YouTube",
-      status: "detected",
-      videoId,
-      video: info.available ? info : null,
-      downloadAvailable: false,
-      embedUrl:
-        `https://www.youtube.com/embed/${videoId}`,
-      message: info.available
-        ? "Informations YouTube récupérées. Le téléchargement n'est pas proposé."
-        : info.message
-    });
   }
 
   if (platform === "TikTok") {
