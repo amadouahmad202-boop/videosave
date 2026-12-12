@@ -7,7 +7,7 @@
 <title>Multi Down – Outils vidéo et audio</title>
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
-<meta name="theme-color" content="#f7faf8">
+<meta name="theme-color" content="#080b0e">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -42,22 +42,27 @@ f.parentNode.insertBefore(j,f);
 
 <style>
 :root{
---bg:#f7faf8;
---surface:#fff;
---ink:#14251b;
---muted:#66756b;
---line:#e3ebe5;
+--bg:#080b0e;
+--surface:#11171d;
+--ink:#f3f6f8;
+--muted:#a0abb5;
+--line:#28333d;
 --green:#0eaa59;
---green-dark:#078747;
---green-soft:#eaf8ef;
+--green-dark:#19c978;
+--green-soft:#122b20;
 --yellow:#ffda55;
---shadow:0 22px 60px rgba(24,55,35,.09);
+--red:#e53945;
+--blue:#1677ed;
+--shadow:0 22px 60px rgba(0,0,0,.35);
 --radius:22px
 }
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;color:var(--ink);background:var(--bg);font-family:"DM Sans",Arial,sans-serif}
+body{
+margin:0;color:var(--ink);background:var(--bg);
+font-family:"DM Sans",Arial,sans-serif
+}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit}
 button{cursor:pointer}
@@ -65,7 +70,7 @@ button{cursor:pointer}
 
 header{
 position:sticky;top:0;z-index:20;
-background:rgba(255,255,255,.95);
+background:rgba(8,11,14,.96);
 backdrop-filter:blur(16px);
 border-bottom:1px solid var(--line)
 }
@@ -74,14 +79,13 @@ border-bottom:1px solid var(--line)
 width:min(1160px,calc(100% - 40px));
 min-height:74px;margin:auto;
 display:flex;align-items:center;
-justify-content:space-between;gap:16px
+justify-content:space-between;gap:12px
 }
 
 .brand{
 display:inline-flex;align-items:center;gap:10px;
 font:800 21px Manrope,sans-serif;white-space:nowrap
 }
-
 .brand-name span{color:var(--green)}
 .logo{
 width:40px;height:40px;display:grid;place-items:center;
@@ -89,8 +93,9 @@ border-radius:13px;color:white;
 background:linear-gradient(145deg,#25d878,#07964b)
 }
 .logo svg{width:21px;height:21px;fill:currentColor}
-.links,.nav-actions{display:flex;align-items:center;gap:20px}
-.links a{color:#526158;font-size:12px;font-weight:700}
+
+.links,.nav-actions{display:flex;align-items:center;gap:16px}
+.links a{color:#b5c0c9;font-size:12px;font-weight:700}
 .links a:hover,footer a:hover{color:var(--green-dark)}
 .nav-actions{gap:8px}
 
@@ -102,50 +107,56 @@ font-size:13px;font-weight:800;transition:.18s
 }
 .btn:hover{transform:translateY(-1px)}
 .btn:disabled{opacity:.55;cursor:wait;transform:none}
+
 .btn-primary{
 color:white;
 background:linear-gradient(135deg,#19c96a,#07964b);
 box-shadow:0 7px 18px rgba(8,160,79,.18)
 }
-.btn-soft{color:#34453a;background:white;border:1px solid var(--line)}
+.btn-soft{
+color:#f1f5f7;background:#192129;
+border:1px solid #34414d
+}
 
 .install-button{
-display:inline-flex;
-flex-direction:row;
-align-items:center;
-justify-content:center;
-gap:8px;
-direction:ltr;
-white-space:nowrap
+display:inline-flex;flex-direction:row;
+align-items:center;justify-content:center;
+gap:8px;direction:ltr;white-space:nowrap
 }
-.install-icon{
-width:17px;height:17px;
-flex:none;
-display:block
-}
+.install-icon{width:17px;height:17px;flex:none;display:block}
 .install-button span{display:inline-block}
 
 .language-select{
 height:40px;padding:0 9px;
 border:1px solid var(--line);
-border-radius:10px;background:white;
-color:var(--ink);font-size:12px;font-weight:700
+border-radius:10px;background:#192129;
+color:white;font-size:12px;font-weight:700
 }
+.language-select option{background:#11171d;color:white}
 
+/* Bouton menu visible sur ordinateur et mobile */
 .menu-btn{
-display:none;width:42px;height:42px;
-border:1px solid var(--line);
-border-radius:11px;background:white
+display:grid;place-items:center;
+width:42px;height:42px;flex:none;
+border:1px solid #34414d;
+border-radius:11px;background:#192129;
+color:white
 }
+.menu-btn svg{display:block}
 .mobile-panel{
-display:none;padding:8px 20px 17px;
-background:white;border-top:1px solid var(--line)
+display:none;
+position:absolute;top:100%;right:20px;
+width:min(280px,calc(100% - 40px));
+padding:12px 17px;
+background:#11171d;border:1px solid var(--line);
+border-radius:14px;box-shadow:var(--shadow)
 }
 .mobile-panel.open{display:grid}
 .mobile-panel a{
-padding:11px 0;border-bottom:1px solid var(--line);
-font-weight:700
+padding:12px 0;border-bottom:1px solid var(--line);
+color:#e8edf1;font-weight:700
 }
+.mobile-panel a:last-child{border-bottom:0}
 
 main{overflow:hidden}
 .hero{
@@ -158,41 +169,39 @@ gap:45px;align-items:center
 .eyebrow{
 display:inline-flex;align-items:center;gap:8px;
 padding:8px 12px;border-radius:30px;
-color:#187341;background:var(--green-soft);
-border:1px solid #d5efde;font-size:11px;
+color:#5be49b;background:#102b1e;
+border:1px solid #24583a;font-size:11px;
 font-weight:800;margin-bottom:18px
 }
 .eyebrow-dot{
 width:7px;height:7px;border-radius:50%;
-background:var(--green)
+background:#22d879
 }
 
 h1,h2,h3,h4{
 font-family:Manrope,sans-serif;
-letter-spacing:-.7px;
-font-weight:800
+letter-spacing:-.7px;font-weight:800
 }
 h1{margin:0;font-size:clamp(40px,5.5vw,66px);line-height:1.06}
-h1 span{color:var(--green)}
+h1 span{color:#25d878}
 .hero-description{
 color:var(--muted);font-size:15px;
 line-height:1.8;margin:20px 0 24px
 }
 .hero-actions,.proof{display:flex;flex-wrap:wrap;gap:10px}
 .proof{
-margin-top:22px;color:#5d6c62;
+margin-top:22px;color:#b0bbc4;
 font-size:11px;font-weight:700
 }
 .proof span{display:flex;align-items:center;gap:6px}
 .proof i{
 width:18px;height:18px;display:grid;
 place-items:center;border-radius:50%;
-background:var(--green-soft);color:var(--green-dark);
-font-style:normal
+background:#123323;color:#35df87;font-style:normal
 }
 
 .app-card{
-min-width:0;padding:21px;background:white;
+min-width:0;padding:21px;background:#11171d;
 border:1px solid var(--line);
 border-radius:25px;box-shadow:var(--shadow)
 }
@@ -205,15 +214,15 @@ margin-bottom:16px;gap:8px
 .service-status{
 display:inline-flex;align-items:center;gap:7px;
 padding:7px 10px;border-radius:30px;
-color:#16804a;background:var(--green-soft);
+color:#5be49b;background:#123323;
 font-size:10px;font-weight:800
 }
 .service-status i{
 width:7px;height:7px;border-radius:50%;
-background:#16b765
+background:#16d879
 }
 .tool-panel{
-padding:15px;background:#f8fbf9;
+padding:15px;background:#0d1217;
 border:1px solid var(--line);border-radius:18px
 }
 .tabs{
@@ -221,9 +230,9 @@ display:grid;grid-template-columns:repeat(4,1fr);
 gap:7px;margin-bottom:13px
 }
 .tab{
-padding:10px 4px;border:1px solid var(--line);
-border-radius:10px;background:white;
-text-align:center;color:#526158;
+padding:10px 4px;border:1px solid #303b46;
+border-radius:10px;background:#18212a;
+text-align:center;color:#d4dce2;
 font-size:10px;font-weight:800
 }
 .input-wrap{
@@ -232,21 +241,27 @@ gap:8px
 }
 .input-wrap input{
 width:100%;min-width:0;height:48px;
-padding:0 13px;border:1px solid #d8e4db;
-border-radius:11px;outline:0;background:white;
-color:var(--ink);font-size:13px
+padding:0 13px;border:1px solid #34414d;
+border-radius:11px;outline:0;background:#18212a;
+color:white;font-size:13px
 }
+.input-wrap input::placeholder{color:#8b98a3}
 .paste-btn{width:45px;height:48px;padding:0;font-size:17px}
+
+/* Bouton Analyser en rouge */
 #analyzeButton{
 grid-column:1/-1;width:100%;
-min-height:46px;background:var(--yellow);color:#3d3100
+min-height:46px;
+background:linear-gradient(135deg,#f04450,#c91f31);
+color:white;
+box-shadow:0 7px 18px rgba(220,35,55,.2)
 }
-#analyzeButton:hover{background:#ffcf25}
+#analyzeButton:hover{background:#c91f31}
 
 .result{
 display:none;margin-top:13px;padding:14px;
-border:1px solid #cfe8d6;border-radius:13px;
-background:#f2faf4;overflow-wrap:anywhere
+border:1px solid #294a37;border-radius:13px;
+background:#102018;overflow-wrap:anywhere
 }
 .result.show{display:block}
 .result-title{
@@ -256,7 +271,7 @@ margin-bottom:7px;font-weight:800;font-size:13px
 }
 .badge{
 padding:5px 9px;border-radius:30px;
-background:#e3f5e8;color:#16804a;font-size:10px
+background:#193b29;color:#70e6a5;font-size:10px
 }
 .result-message{
 margin:0;color:var(--muted);
@@ -264,20 +279,35 @@ font-size:12px;line-height:1.65
 }
 .remote-options{
 display:none;margin-top:13px;padding:13px;
-border:1px solid #d6eadc;border-radius:14px;background:white
+border:1px solid #34414d;border-radius:14px;
+background:#151d25
 }
 .remote-options.show{display:block}
-.remote-options h4{font-size:14px;margin:0 0 10px}
+
+/* Qualité vidéo plus grande et plus visible */
 .remote-group label{
-display:block;margin-bottom:7px;
-font-size:11px;font-weight:800;color:#46564b
+display:block;margin-bottom:9px;
+font-size:17px;font-weight:900;
+color:#fff;font-family:Manrope,sans-serif
 }
 .remote-group select,.controls select{
-width:100%;min-height:43px;padding:10px;
-border:1px solid #d8e4db;border-radius:10px;
-background:white;font-size:12px
+width:100%;min-height:45px;padding:10px;
+border:1px solid #34414d;border-radius:10px;
+background:#1b252f;color:white;font-size:13px
 }
-.remote-download{width:100%;margin-top:12px}
+.remote-group select option,.controls select option{
+background:#11171d;color:white
+}
+
+/* Bouton Télécharger la vidéo en bleu */
+.remote-download{
+width:100%;margin-top:12px;
+background:linear-gradient(135deg,#2689ff,#075dcc);
+color:white;
+box-shadow:0 7px 18px rgba(22,119,237,.2)
+}
+.remote-download:hover{background:#075dcc}
+
 .status{
 min-height:18px;margin:9px 0 0;
 color:var(--muted);font-size:11px;line-height:1.55
@@ -285,7 +315,8 @@ color:var(--muted);font-size:11px;line-height:1.55
 
 .tool-card{
 margin-top:13px;padding:16px;
-border:1px solid var(--line);border-radius:16px;background:white
+border:1px solid var(--line);border-radius:16px;
+background:#11171d
 }
 .tool-heading{
 display:flex;align-items:center;gap:10px;margin-bottom:7px
@@ -293,8 +324,7 @@ display:flex;align-items:center;gap:10px;margin-bottom:7px
 .tool-icon{
 width:35px;height:35px;display:grid;
 place-items:center;border-radius:10px;
-background:var(--green-soft);color:var(--green-dark);
-font-size:18px
+background:#123323;color:#35df87;font-size:18px
 }
 .tool-heading h3{margin:0;font-size:16px}
 .tool-description{
@@ -303,8 +333,8 @@ font-size:11px;line-height:1.7
 }
 .file-label{
 display:block;padding:12px;
-border:1px dashed #c8d9cd;border-radius:11px;
-background:#f8fbf9;color:#425248;
+border:1px dashed #455563;border-radius:11px;
+background:#18212a;color:#e1e8ed;
 font-size:12px;font-weight:700;cursor:pointer
 }
 .file-label input{
@@ -323,13 +353,13 @@ display:grid;grid-template-columns:repeat(4,1fr);gap:10px
 .platform{
 display:flex;align-items:center;gap:10px;
 padding:14px;border:1px solid var(--line);
-border-radius:13px;background:white;
-color:#34453a;font-size:12px;font-weight:800
+border-radius:13px;background:#11171d;
+color:#e1e8ed;font-size:12px;font-weight:800
 }
 .platform-symbol{
 width:29px;height:29px;display:grid;
 place-items:center;border-radius:9px;
-background:#f0f5f1;font-size:15px
+background:#202b35;color:white;font-size:15px
 }
 
 .content{
@@ -338,13 +368,13 @@ margin:auto;padding:58px 0
 }
 .section-head{max-width:740px;margin-bottom:25px}
 .section-kicker{
-margin-bottom:10px;color:var(--green-dark);
+margin-bottom:10px;color:#35d982;
 font-size:10px;font-weight:900;
 letter-spacing:.14em;text-transform:uppercase
 }
 h2{
 margin:0;font-size:clamp(30px,4.3vw,46px);
-line-height:1.15
+line-height:1.15;color:#f5f7f9
 }
 .section-head p{
 margin:13px 0 0;color:var(--muted);
@@ -355,13 +385,13 @@ display:grid;grid-template-columns:repeat(3,1fr);gap:13px
 }
 .feature{
 padding:21px;border:1px solid var(--line);
-border-radius:17px;background:white
+border-radius:17px;background:#11171d
 }
 .feature-icon{
 width:40px;height:40px;display:grid;
 place-items:center;margin-bottom:13px;
-border-radius:12px;background:var(--green-soft);
-color:var(--green-dark);font-size:19px
+border-radius:12px;background:#123323;
+color:#35df87;font-size:19px
 }
 .feature h3{margin:0 0 8px;font-size:16px}
 .feature p{
@@ -376,12 +406,12 @@ gap:23px;align-items:center
 .step{
 display:flex;gap:12px;padding:15px;
 border:1px solid var(--line);
-border-radius:14px;background:white
+border-radius:14px;background:#11171d
 }
 .step-number{
 width:31px;height:31px;display:grid;
 place-items:center;flex:none;
-border-radius:9px;background:var(--green);
+border-radius:9px;background:#0eaa59;
 color:white;font-weight:900
 }
 .step strong{display:block;margin:1px 0 5px;font-size:13px}
@@ -389,24 +419,24 @@ color:white;font-weight:900
 .preview{
 display:grid;gap:11px;padding:20px;
 border:1px solid var(--line);
-border-radius:20px;background:#f0f7f2
+border-radius:20px;background:#101a14
 }
 .preview-card{
 padding:17px;border:1px solid var(--line);
-border-radius:14px;background:white
+border-radius:14px;background:#11171d
 }
 .preview-title{margin-bottom:12px;font:800 16px Manrope,sans-serif}
 .preview-line{
 height:8px;margin:9px 0;
-border-radius:20px;background:#e8efea
+border-radius:20px;background:#29343d
 }
 .preview-line.short{width:62%}
 .format-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .format{
-padding:12px;border:1px solid #d8ebde;
-border-radius:12px;background:white
+padding:12px;border:1px solid #344b3c;
+border-radius:12px;background:#111a15
 }
-.format strong{color:var(--green-dark);font-size:13px}
+.format strong{color:#35df87;font-size:13px}
 .format span{
 display:block;margin-top:4px;
 color:var(--muted);font-size:10px
@@ -414,14 +444,14 @@ color:var(--muted);font-size:10px
 .faq{display:grid;gap:9px}
 details{
 padding:15px 17px;border:1px solid var(--line);
-border-radius:13px;background:white
+border-radius:13px;background:#11171d
 }
 summary{cursor:pointer;font:800 13px Manrope,sans-serif}
 details p{
 margin:10px 0 0;color:var(--muted);
 font-size:12px;line-height:1.8
 }
-details a{color:var(--green-dark);text-decoration:underline}
+details a{color:#35df87;text-decoration:underline}
 .cta-band{
 width:min(1160px,calc(100% - 40px));
 margin:10px auto 60px
@@ -429,35 +459,34 @@ margin:10px auto 60px
 .cta-inner{
 display:flex;align-items:center;
 justify-content:space-between;gap:22px;
-padding:30px;border:1px solid #d6eadc;
+padding:30px;border:1px solid #294a37;
 border-radius:21px;
-background:linear-gradient(120deg,#eaf8ef,#f7fcf8)
+background:linear-gradient(120deg,#12291d,#101b15)
 }
 .cta-inner h2{font-size:clamp(24px,3.3vw,35px)}
 .cta-inner p{
 max-width:650px;margin:10px 0 0;
-color:#5f6f64;font-size:13px;line-height:1.8
+color:#b2c0b7;font-size:13px;line-height:1.8
 }
 footer{
 padding:38px 20px 20px;
-border-top:1px solid var(--line);background:white
+border-top:1px solid var(--line);background:#0d1217
 }
 .footer-grid{
 width:min(1160px,100%);margin:auto;
 display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:26px
 }
 footer h4{margin:0 0 10px;font-size:13px}
-footer p,footer a{color:#68766d;font-size:11px;line-height:1.8}
+footer p,footer a{color:#a0abb5;font-size:11px;line-height:1.8}
 .footer-links{display:grid;gap:4px}
 .copyright{
 width:min(1160px,100%);margin:23px auto 0;
 padding-top:15px;border-top:1px solid var(--line);
-color:#89958d;font-size:10px;line-height:1.8
+color:#77838d;font-size:10px;line-height:1.8
 }
 
 @media(max-width:900px){
 .links{display:none}
-.menu-btn{display:block}
 .nav-actions .nav-link{display:none}
 .hero{grid-template-columns:1fr;gap:25px;padding-top:32px}
 .app-card{grid-row:1;max-width:760px;width:100%;margin:auto}
@@ -473,6 +502,8 @@ color:#89958d;font-size:10px;line-height:1.8
 #installButton{min-height:38px;padding:7px 9px;font-size:10px}
 .install-icon{width:15px;height:15px}
 .language-select{max-width:83px;font-size:10px}
+.menu-btn{width:38px;height:38px}
+.mobile-panel{right:15px}
 .hero{padding:22px 0 30px;gap:24px}
 h1{font-size:clamp(38px,11vw,53px)}
 .hero-description{font-size:14px}
@@ -540,7 +571,9 @@ h1{font-size:clamp(38px,11vw,53px)}
 </div>
 
 <button class="menu-btn" id="menuBtn" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
-<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+<path d="M4 7h16M4 12h16M4 17h16"/>
+</svg>
 </button>
 </nav>
 
@@ -600,14 +633,13 @@ h1{font-size:clamp(38px,11vw,53px)}
 <p class="result-message" id="resultMessage">L’analyse indiquera si le lien est reconnu.</p>
 
 <div class="remote-options" id="remoteOptions">
-<h4 data-i18n="availableOptions">Options disponibles pour ce lien</h4>
 <div class="remote-group">
 <label for="remoteVideoFormat" data-i18n="videoQuality">Qualité vidéo</label>
 <select id="remoteVideoFormat" disabled>
 <option value="">Aucune qualité reçue</option>
 </select>
 </div>
-<button class="btn btn-primary remote-download" id="remoteVideoButton" type="button" disabled data-i18n="downloadVideo">Télécharger la vidéo</button>
+<button class="btn remote-download" id="remoteVideoButton" type="button" disabled data-i18n="downloadVideo">Télécharger la vidéo</button>
 <p class="status" id="remoteStatus" role="status" aria-live="polite">Les qualités disponibles apparaîtront après l'analyse.</p>
 </div>
 </div>
@@ -652,36 +684,12 @@ h1{font-size:clamp(38px,11vw,53px)}
 </div>
 
 <div class="features">
-<article class="feature">
-<div class="feature-icon">↗</div>
-<h3 data-i18n="feature1Title">Analyse de liens vidéo</h3>
-<p data-i18n="feature1Desc">Colle un lien compatible pour consulter les informations disponibles. Les résultats dépendent de la plateforme, de l'accès au contenu et des possibilités techniques du service.</p>
-</article>
-<article class="feature">
-<div class="feature-icon">⇩</div>
-<h3 data-i18n="feature2Title">Conversion de fichiers</h3>
-<p data-i18n="feature2Desc">Convertis tes fichiers vidéo en MP4 ou extrais leur contenu audio en MP3, M4A ou WAV. Le résultat dépend du format et de l'état du fichier d'origine.</p>
-</article>
-<article class="feature">
-<div class="feature-icon">▣</div>
-<h3 data-i18n="feature3Title">Formats courants</h3>
-<p data-i18n="feature3Desc">Le MP4 est pratique pour conserver une vidéo. MP3, M4A et WAV répondent à différents besoins d'écoute, de partage et de traitement audio.</p>
-</article>
-<article class="feature">
-<div class="feature-icon">✓</div>
-<h3 data-i18n="feature4Title">Interface accessible</h3>
-<p data-i18n="feature4Desc">Les fonctions sont regroupées dans une interface claire, adaptée aux téléphones, tablettes et ordinateurs. Les étapes et les messages de traitement restent faciles à suivre.</p>
-</article>
-<article class="feature">
-<div class="feature-icon">⌁</div>
-<h3 data-i18n="feature5Title">Traitement de fichiers personnels</h3>
-<p data-i18n="feature5Desc">Sélectionne un fichier depuis ton appareil pour le convertir. Vérifie sa taille, son intégrité et les droits dont tu disposes avant de lancer le traitement.</p>
-</article>
-<article class="feature">
-<div class="feature-icon">i</div>
-<h3 data-i18n="feature6Title">Informations transparentes</h3>
-<p data-i18n="feature6Desc">Un lien reconnu ne signifie pas nécessairement qu'un téléchargement est possible. Les restrictions de la source et les droits applicables doivent toujours être pris en compte.</p>
-</article>
+<article class="feature"><div class="feature-icon">↗</div><h3 data-i18n="feature1Title">Analyse de liens vidéo</h3><p data-i18n="feature1Desc">Colle un lien compatible pour consulter les informations disponibles. Les résultats dépendent de la plateforme, de l'accès au contenu et des possibilités techniques du service.</p></article>
+<article class="feature"><div class="feature-icon">⇩</div><h3 data-i18n="feature2Title">Conversion de fichiers</h3><p data-i18n="feature2Desc">Convertis tes fichiers vidéo en MP4 ou extrais leur contenu audio en MP3, M4A ou WAV. Le résultat dépend du format et de l'état du fichier d'origine.</p></article>
+<article class="feature"><div class="feature-icon">▣</div><h3 data-i18n="feature3Title">Formats courants</h3><p data-i18n="feature3Desc">Le MP4 est pratique pour conserver une vidéo. MP3, M4A et WAV répondent à différents besoins d'écoute, de partage et de traitement audio.</p></article>
+<article class="feature"><div class="feature-icon">✓</div><h3 data-i18n="feature4Title">Interface accessible</h3><p data-i18n="feature4Desc">Les fonctions sont regroupées dans une interface claire, adaptée aux téléphones, tablettes et ordinateurs. Les étapes et les messages de traitement restent faciles à suivre.</p></article>
+<article class="feature"><div class="feature-icon">⌁</div><h3 data-i18n="feature5Title">Traitement de fichiers personnels</h3><p data-i18n="feature5Desc">Sélectionne un fichier depuis ton appareil pour le convertir. Vérifie sa taille, son intégrité et les droits dont tu disposes avant de lancer le traitement.</p></article>
+<article class="feature"><div class="feature-icon">i</div><h3 data-i18n="feature6Title">Informations transparentes</h3><p data-i18n="feature6Desc">Un lien reconnu ne signifie pas nécessairement qu'un téléchargement est possible. Les restrictions de la source et les droits applicables doivent toujours être pris en compte.</p></article>
 </div>
 </section>
 
@@ -811,7 +819,7 @@ heroTitle:"Tes vidéos,<br><span>en toute simplicité.</span>",
 heroDesc:"Analyse les informations de certains liens vidéo compatibles et convertis tes fichiers personnels en formats vidéo ou audio courants.",
 start:"Commencer →",howWorks:"Comment ça marche",proof1:"Interface simple",proof2:"Mobile et ordinateur",proof3:"Sans inscription",
 toolbox:"Boîte à outils vidéo",service:"Outils vidéo",analyze:"Analyser le lien",
-availableOptions:"Options disponibles pour ce lien",videoQuality:"Qualité vidéo",downloadVideo:"Télécharger la vidéo",
+videoQuality:"Qualité vidéo",downloadVideo:"Télécharger la vidéo",
 convertTitle:"Convertir une vidéo",convertDesc:"Convertis une vidéo que tu possèdes ou que tu es autorisé à modifier en MP4, ou transforme son audio en MP3, M4A ou WAV.",
 chooseVideo:"Choisir une vidéo",convert:"Convertir",discover:"Découvrir Multi Down",
 featuresTitle:"Des outils pratiques pour mieux gérer tes vidéos.",
@@ -860,7 +868,7 @@ navTool:"Tool",navPlatforms:"Platforms",navHow:"How it works",navTips:"Tips",ins
 eyebrow:"A simple space for your video files",heroTitle:"Your videos,<br><span>made simple.</span>",
 heroDesc:"Check information available from compatible video links and convert your own files into common video or audio formats.",
 start:"Get started →",howWorks:"How it works",proof1:"Simple interface",proof2:"Mobile and desktop",proof3:"No sign-up",
-toolbox:"Video toolbox",service:"Video tools",analyze:"Analyze link",availableOptions:"Options for this link",videoQuality:"Video quality",downloadVideo:"Download video",
+toolbox:"Video toolbox",service:"Video tools",analyze:"Analyze link",videoQuality:"Video quality",downloadVideo:"Download video",
 convertTitle:"Convert a video",convertDesc:"Convert a video you own or are authorized to modify to MP4, or convert its audio to MP3, M4A or WAV.",
 chooseVideo:"Choose a video",convert:"Convert",discover:"Discover Multi Down",
 featuresTitle:"Practical tools to manage your videos.",featuresIntro:"Multi Down brings together useful tools for checking available information from selected links and converting personal files.",
@@ -906,7 +914,7 @@ navTool:"Herramienta",navPlatforms:"Plataformas",navHow:"Funcionamiento",navTips
 eyebrow:"Un espacio sencillo para tus archivos de vídeo",heroTitle:"Tus vídeos,<br><span>de forma sencilla.</span>",
 heroDesc:"Consulta información de algunos enlaces compatibles y convierte tus archivos en formatos habituales de vídeo o audio.",
 start:"Comenzar →",howWorks:"Cómo funciona",proof1:"Interfaz sencilla",proof2:"Móvil y ordenador",proof3:"Sin registro",
-toolbox:"Herramientas de vídeo",service:"Herramientas de vídeo",analyze:"Analizar enlace",availableOptions:"Opciones disponibles",videoQuality:"Calidad de vídeo",downloadVideo:"Descargar vídeo",
+toolbox:"Herramientas de vídeo",service:"Herramientas de vídeo",analyze:"Analizar enlace",videoQuality:"Calidad de vídeo",downloadVideo:"Descargar vídeo",
 convertTitle:"Convertir un vídeo",convertDesc:"Convierte un vídeo propio o autorizado a MP4, o transforma su audio a MP3, M4A o WAV.",
 chooseVideo:"Elegir un vídeo",convert:"Convertir",discover:"Descubre Multi Down",
 featuresTitle:"Herramientas prácticas para gestionar tus vídeos.",featuresIntro:"Multi Down reúne herramientas para consultar información disponible de algunos enlaces y convertir archivos personales.",
@@ -952,7 +960,7 @@ navTool:"Ferramenta",navPlatforms:"Plataformas",navHow:"Funcionamento",navTips:"
 eyebrow:"Um espaço simples para os teus ficheiros de vídeo",heroTitle:"Os teus vídeos,<br><span>com simplicidade.</span>",
 heroDesc:"Consulta informações de alguns links compatíveis e converte os teus ficheiros para formatos comuns de vídeo ou áudio.",
 start:"Começar →",howWorks:"Como funciona",proof1:"Interface simples",proof2:"Telemóvel e computador",proof3:"Sem registo",
-toolbox:"Ferramentas de vídeo",service:"Ferramentas de vídeo",analyze:"Analisar link",availableOptions:"Opções disponíveis",videoQuality:"Qualidade do vídeo",downloadVideo:"Descarregar vídeo",
+toolbox:"Ferramentas de vídeo",service:"Ferramentas de vídeo",analyze:"Analisar link",videoQuality:"Qualidade do vídeo",downloadVideo:"Descarregar vídeo",
 convertTitle:"Converter um vídeo",convertDesc:"Converte um vídeo teu ou autorizado para MP4, ou transforma o áudio em MP3, M4A ou WAV.",
 chooseVideo:"Escolher um vídeo",convert:"Converter",discover:"Descobre o Multi Down",
 featuresTitle:"Ferramentas práticas para gerir os teus vídeos.",featuresIntro:"O Multi Down reúne ferramentas para consultar informações disponíveis de alguns links e converter ficheiros pessoais.",
@@ -998,7 +1006,7 @@ navTool:"الأداة",navPlatforms:"المنصات",navHow:"طريقة الاس
 eyebrow:"مساحة بسيطة لملفات الفيديو",heroTitle:"فيديوهاتك،<br><span>بكل سهولة.</span>",
 heroDesc:"اعرض المعلومات المتاحة لبعض الروابط المتوافقة وحوّل ملفاتك إلى صيغ فيديو أو صوت شائعة.",
 start:"ابدأ الآن ←",howWorks:"كيف يعمل",proof1:"واجهة بسيطة",proof2:"الهاتف والحاسوب",proof3:"بدون تسجيل",
-toolbox:"أدوات الفيديو",service:"أدوات الفيديو",analyze:"تحليل الرابط",availableOptions:"الخيارات المتاحة",videoQuality:"جودة الفيديو",downloadVideo:"تنزيل الفيديو",
+toolbox:"أدوات الفيديو",service:"أدوات الفيديو",analyze:"تحليل الرابط",videoQuality:"جودة الفيديو",downloadVideo:"تنزيل الفيديو",
 convertTitle:"تحويل فيديو",convertDesc:"حوّل فيديو تملكه أو لديك إذن بتعديله إلى MP4 أو حوّل الصوت إلى MP3 أو M4A أو WAV.",
 chooseVideo:"اختر فيديو",convert:"تحويل",discover:"اكتشف Multi Down",
 featuresTitle:"أدوات عملية لإدارة فيديوهاتك.",featuresIntro:"يجمع Multi Down أدوات للاطلاع على المعلومات المتاحة لبعض الروابط وتحويل الملفات الشخصية.",
@@ -1069,7 +1077,6 @@ es:"Pega aquí el enlace del vídeo...",
 pt:"Cola aqui o link do vídeo...",
 ar:"ألصق رابط الفيديو هنا..."
 };
-
 if(input)input.placeholder=placeholders[currentLanguage]||placeholders.fr;
 
 const convertStatus=document.getElementById("convertStatus");
@@ -1105,19 +1112,14 @@ setLanguage(savedLanguage);
 function message(key){
 const messages={
 fr:{
-analysisError:"Analyse indisponible",
-information:"Information",
-pasteSuccess:"Lien ajouté avec succès",
-pasteReady:"Tu peux maintenant analyser le lien.",
-pasteError:"Impossible de coller le lien",
-pasteManual:"Copie le lien puis colle-le manuellement dans le champ.",
-analyzing:"Analyse en cours…",
-checking:"Le serveur vérifie le lien. Patiente un instant.",
+analysisError:"Analyse indisponible",information:"Information",
+pasteSuccess:"Lien ajouté avec succès",pasteReady:"Tu peux maintenant analyser le lien.",
+pasteError:"Impossible de coller le lien",pasteManual:"Copie le lien puis colle-le manuellement dans le champ.",
+analyzing:"Analyse en cours…",checking:"Le serveur vérifie le lien. Patiente un instant.",
 analysisFailed:"Analyse impossible pour ce lien.",
 directVideo:"Vidéo MP4 détectée",
 directInfo:"Le lien direct a été vérifié. Les possibilités de téléchargement dépendent de la source.",
-download:"Télécharger la vidéo",
-preparing:"Préparation…",
+download:"Télécharger la vidéo",preparing:"Préparation…",
 serverPreparing:"Le serveur prépare ton fichier. Patiente…",
 downloadSuccess:"Fichier transmis au navigateur. Vérifie tes téléchargements.",
 downloadFailed:"Le téléchargement n'a pas pu aboutir.",
@@ -1471,7 +1473,7 @@ if(data.downloadAvailable===true&&typeof data.downloadUrl==="string"&&data.downl
 const button=document.createElement("button");
 button.type="button";
 button.id="dynamicDownload";
-button.className="btn btn-primary";
+button.className="btn remote-download";
 button.style.width="100%";
 button.style.marginTop="12px";
 button.textContent="⬇ "+message("download");
@@ -1508,7 +1510,7 @@ platform==="YouTube"
 ?"Informations YouTube récupérées. Choisis une qualité vidéo si elle est disponible."
 :"Lien reconnu. Choisis une qualité vidéo si elle est disponible.";
 
-/* Après l'analyse, seules la qualité vidéo et l'action de téléchargement sont affichées. */
+/* Afficher uniquement la qualité vidéo et le bouton de téléchargement. */
 await analyserOptionsDistantes(url);
 
 }else{
@@ -1544,7 +1546,6 @@ convertStatus.textContent=message("convertChoose");
 return;
 }
 
-/* Limite réelle : 500 Mo */
 if(file.size>500*1024*1024){
 convertStatus.textContent=message("fileTooLarge");
 return;
@@ -1570,7 +1571,6 @@ throw new Error(await lireErreur(response,message("conversionFailed")));
 
 const blob=await response.blob();
 
-/* Correction de l'extraction du nom de fichier */
 const baseName=file.name
 .replace(/\.[^/.]+$/,"")
 .replace(/[^\w-]+/g,"_")||"multidown";
