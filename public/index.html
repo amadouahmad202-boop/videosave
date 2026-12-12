@@ -220,6 +220,37 @@ h1{font-size:clamp(38px,11vw,53px)}
 .cta-inner .btn{width:100%;margin-top:16px}
 .footer-grid{grid-template-columns:1fr;gap:18px}
 }
+ 
+/* MODE SOMBRE */
+body.dark-mode {
+  background: #121212;
+  color: #ffffff;
+}
+
+body.dark-mode header,
+body.dark-mode .container,
+body.dark-mode .card,
+body.dark-mode .nav-actions {
+  background-color: #1e1e1e;
+  color: #ffffff;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  background: #292929;
+  color: #ffffff;
+  border-color: #444444;
+}
+
+body.dark-mode button {
+  color: #ffffff;
+}
+
+body.dark-mode a {
+  color: #90caf9;
+}
+ 
 </style>
 </head>
 
@@ -247,18 +278,20 @@ h1{font-size:clamp(38px,11vw,53px)}
 
 <div class="nav-actions">
   <select class="language-select" id="languageSelect" aria-label="Choisir la langue">
-    <option value="fr"> 🇫🇷</option>
-    <option value="pt"> 🇵🇹</option>
-    <option value="en"> 🇺🇸</option>
-    <option value="es"> 🇪🇸</option>
-    <option value="ar"> 🇸🇦</option>
+    <option value="fr">Fr 🇫🇷</option>
+    <option value="pt">Pt 🇵🇹</option>
+    <option value="en">En 🇺🇸</option>
+    <option value="es">Es 🇪🇸</option>
+    <option value="ar">Ar 🇸🇦</option>
   </select>
-<a href="#faq" class="btn btn-soft nav-link">FAQ</a>
-<a href="#telecharger" class="btn btn-primary nav-link" data-i18n="try">Essayer</a>
+
+  <button class="theme-toggle" id="themeToggle" type="button">
+    🌙
+  </button>
+
+  <a href="#faq" class="btn btn-soft nav-link">FAQ</a>
+  <a href="#telecharger" class="btn btn-primary nav-link" data-i18n="try">Essayer</a>
 </div>
-<button class="theme-toggle" id="themeToggle" type="button">
-  🌙 Sombre
-</button>
   
 <button class="menu-btn" id="menuBtn" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
 <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -1112,42 +1145,7 @@ if (themeToggle) {
 
     localStorage.setItem("theme", isDark ? "dark" : "light");
   });
-
-  // Restaurer le thème choisi
-  if (localStorage.getItem("theme") === "dark") {
-    document.body.classList.add("dark-mode");
-    themeToggle.textContent = "☀️ Clair";
-  }
-}
-/* MODE SOMBRE */
-body.dark-mode {
-  background: #121212;
-  color: #ffffff;
-}
-
-body.dark-mode header,
-body.dark-mode .container,
-body.dark-mode .card,
-body.dark-mode .nav-actions {
-  background-color: #1e1e1e;
-  color: #ffffff;
-}
-
-body.dark-mode input,
-body.dark-mode select,
-body.dark-mode textarea {
-  background: #292929;
-  color: #ffffff;
-  border-color: #444444;
-}
-
-body.dark-mode button {
-  color: #ffffff;
-}
-
-body.dark-mode a {
-  color: #90caf9;
-} 
-</script>
+  
+</scrip>
 </body>
 </html>
