@@ -8,7 +8,7 @@
 <title>Multi Down – Outils vidéo et audio</title>
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
-<meta name="theme-color" content="#f7faf8">
+<meta name="theme-color" content="#ffffff">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -43,130 +43,140 @@ f.parentNode.insertBefore(j,f);
 
 <style>
 :root{
---bg:#f7faf8;--surface:#fff;--ink:#14251b;--muted:#66756b;
---line:#e3ebe5;--green:#0eaa59;--green-dark:#078747;
---green-soft:#eaf8ef;--yellow:#ffda55;
---shadow:0 22px 60px rgba(24,55,35,.09);--radius:22px
+--bg:#ffffff;
+--surface:#ffffff;
+--ink:#111111;
+--muted:#666666;
+--line:#e8e8e8;
+--green:#111111;
+--green-dark:#000000;
+--green-soft:#f3f3f3;
+--yellow:#e8e8e8;
+--shadow:0 20px 55px rgba(0,0,0,.07);
+--radius:22px
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;color:var(--ink);background:var(--bg);font-family:"DM Sans",Arial,sans-serif}
+body{margin:0;color:var(--ink);background:var(--bg);font-family:"DM Sans",Arial,sans-serif;font-size:16px}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .container{width:min(1160px,calc(100% - 40px));margin:auto}
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 .nav{width:min(1160px,calc(100% - 40px));min-height:74px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:inline-flex;align-items:center;gap:10px;font:800 21px Manrope,sans-serif;white-space:nowrap}
-.brand-name span{color:var(--green)}
-.logo{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;color:white;background:linear-gradient(145deg,#25d878,#07964b)}
+.brand{display:inline-flex;align-items:center;gap:10px;font:800 22px Manrope,sans-serif;white-space:nowrap}
+.brand-name span{color:#000}
+.logo{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;color:white;background:#111}
 .logo svg{width:21px;height:21px;fill:currentColor}
 .links,.nav-actions{display:flex;align-items:center;gap:20px}
-.links a{color:#526158;font-size:12px;font-weight:700}
-.links a:hover,footer a:hover{color:var(--green-dark)}
+.links a{color:#444;font-size:13px;font-weight:800}
+.links a:hover,footer a:hover{color:#000}
 .nav-actions{gap:8px}
-.btn{min-height:44px;padding:11px 17px;border:0;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:800;transition:.18s}
+.btn{min-height:46px;padding:12px 18px;border:0;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:800;transition:.18s}
 .btn:hover{transform:translateY(-1px)}
 .btn:disabled{opacity:.55;cursor:wait;transform:none}
-.btn-primary{color:white;background:linear-gradient(135deg,#19c96a,#07964b);box-shadow:0 7px 18px rgba(8,160,79,.18)}
-.btn-soft{color:#34453a;background:white;border:1px solid var(--line)}
-.language-select{height:40px;padding:0 9px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font-size:12px;font-weight:700}
+.btn-primary{color:white;background:#111;box-shadow:0 7px 18px rgba(0,0,0,.12)}
+.btn-primary:hover{background:#333}
+.btn-soft{color:#111;background:white;border:1px solid #dedede}
+.language-select{height:42px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font-size:13px;font-weight:800}
 .menu-btn{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:11px;background:white}
 .mobile-panel{display:none;padding:8px 20px 17px;background:white;border-top:1px solid var(--line)}
 .mobile-panel.open{display:grid}
-.mobile-panel a{padding:11px 0;border-bottom:1px solid var(--line);font-weight:700}
+.mobile-panel a{padding:12px 0;border-bottom:1px solid var(--line);font-weight:800}
 main{overflow:hidden}
 .hero{width:min(1160px,calc(100% - 40px));margin:auto;padding:55px 0 45px;display:grid;grid-template-columns:1fr 1.08fr;gap:45px;align-items:center}
 .hero-copy{max-width:500px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:30px;color:#187341;background:var(--green-soft);border:1px solid #d5efde;font-size:11px;font-weight:800;margin-bottom:18px}
-.eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:30px;color:#111;background:#f3f3f3;border:1px solid #e5e5e5;font-size:12px;font-weight:800;margin-bottom:18px}
+.eyebrow-dot{width:7px;height:7px;border-radius:50%;background:#111}
 h1,h2,h3,h4{font-family:Manrope,sans-serif;letter-spacing:-.7px}
-h1{margin:0;font-size:clamp(40px,5.5vw,66px);line-height:1.06}
-h1 span{color:var(--green)}
-.hero-description{color:var(--muted);font-size:15px;line-height:1.8;margin:20px 0 24px}
+h1{margin:0;font-size:clamp(40px,5.5vw,66px);line-height:1.06;font-weight:800}
+h1 span{color:#555}
+.hero-description{color:var(--muted);font-size:16px;line-height:1.8;margin:20px 0 24px;font-weight:500}
 .hero-actions,.proof{display:flex;flex-wrap:wrap;gap:10px}
-.proof{margin-top:22px;color:#5d6c62;font-size:11px;font-weight:700}
+.proof{margin-top:22px;color:#444;font-size:12px;font-weight:800}
 .proof span{display:flex;align-items:center;gap:6px}
-.proof i{width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:var(--green-soft);color:var(--green-dark);font-style:normal}
-.app-card{min-width:0;padding:21px;background:white;border:1px solid var(--line);border-radius:25px;box-shadow:var(--shadow)}
+.proof i{width:19px;height:19px;display:grid;place-items:center;border-radius:50%;background:#111;color:white;font-style:normal}
+.app-card{min-width:0;padding:22px;background:white;border:1px solid var(--line);border-radius:25px;box-shadow:var(--shadow)}
 .app-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:8px}
-.app-top strong{font:800 15px Manrope,sans-serif}
-.service-status{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:30px;color:#16804a;background:var(--green-soft);font-size:10px;font-weight:800}
-.service-status i{width:7px;height:7px;border-radius:50%;background:#16b765}
-.tool-panel{padding:15px;background:#f8fbf9;border:1px solid var(--line);border-radius:18px}
+.app-top strong{font:800 17px Manrope,sans-serif}
+.service-status{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border-radius:30px;color:#111;background:#f1f1f1;font-size:11px;font-weight:800}
+.service-status i{width:7px;height:7px;border-radius:50%;background:#111}
+.tool-panel{padding:16px;background:#fafafa;border:1px solid var(--line);border-radius:18px}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:13px}
-.tab{padding:10px 4px;border:1px solid var(--line);border-radius:10px;background:white;text-align:center;color:#526158;font-size:10px;font-weight:800}
-.input-wrap{display:grid;grid-template-columns:minmax(0,1fr) 45px;gap:8px}
-.input-wrap input{width:100%;min-width:0;height:48px;padding:0 13px;border:1px solid #d8e4db;border-radius:11px;outline:0;background:white;color:var(--ink);font-size:13px}
-.paste-btn{width:45px;height:48px;padding:0;font-size:17px}
-#analyzeButton{grid-column:1/-1;width:100%;min-height:46px;background:var(--yellow);color:#3d3100}
-#analyzeButton:hover{background:#ffcf25}
-.result{display:none;margin-top:13px;padding:14px;border:1px solid #cfe8d6;border-radius:13px;background:#f2faf4;overflow-wrap:anywhere}
+.tab{padding:11px 4px;border:1px solid var(--line);border-radius:10px;background:white;text-align:center;color:#333;font-size:12px;font-weight:800}
+.input-wrap{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px}
+.input-wrap input{width:100%;min-width:0;height:50px;padding:0 14px;border:1px solid #ddd;border-radius:11px;outline:0;background:white;color:var(--ink);font-size:14px;font-weight:600}
+.input-wrap input:focus{border-color:#111;box-shadow:0 0 0 3px rgba(0,0,0,.07)}
+.paste-btn{width:48px;height:50px;padding:0;font-size:17px}
+.paste-btn svg{width:21px;height:21px;display:block}
+#analyzeButton{grid-column:1/-1;width:100%;min-height:48px;background:#111;color:white}
+#analyzeButton:hover{background:#333}
+.result{display:none;margin-top:13px;padding:15px;border:1px solid #ddd;border-radius:13px;background:#fafafa;overflow-wrap:anywhere}
 .result.show{display:block}
-.result-title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:7px;font-weight:800;font-size:13px}
-.badge{padding:5px 9px;border-radius:30px;background:#e3f5e8;color:#16804a;font-size:10px}
-.result-message{margin:0;color:var(--muted);font-size:12px;line-height:1.65}
+.result-title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:7px;font-weight:800;font-size:15px}
+.badge{padding:6px 10px;border-radius:30px;background:#eee;color:#111;font-size:11px;font-weight:800}
+.result-message{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 .result img{display:block;height:auto;max-width:100%}
-.original-link{display:inline-block;margin-top:12px;color:var(--green-dark);font-size:12px;font-weight:800;text-decoration:underline}
-.remote-options{display:none;margin-top:13px;padding:13px;border:1px solid #d6eadc;border-radius:14px;background:white}
+.original-link{display:inline-block;margin-top:12px;color:#111;font-size:13px;font-weight:800;text-decoration:underline}
+.remote-options{display:none;margin-top:13px;padding:14px;border:1px solid #ddd;border-radius:14px;background:white}
 .remote-options.show{display:block}
-.remote-options h4{font-size:14px;margin:0 0 10px}
-.remote-group label{display:block;margin-bottom:7px;font-size:11px;font-weight:800;color:#46564b}
-.remote-group select,.controls select{width:100%;min-height:43px;padding:10px;border:1px solid #d8e4db;border-radius:10px;background:white;font-size:12px}
+.remote-options h4{font-size:17px;font-weight:800;margin:0 0 12px}
+.remote-group label{display:block;margin-bottom:8px;font-size:13px;font-weight:800;color:#222}
+.remote-group select,.controls select{width:100%;min-height:46px;padding:10px;border:1px solid #ddd;border-radius:10px;background:white;font-size:14px;font-weight:700}
 .remote-download{width:100%;margin-top:12px}
-.status{min-height:18px;margin:9px 0 0;color:var(--muted);font-size:11px;line-height:1.55}
-.tool-card{margin-top:13px;padding:16px;border:1px solid var(--line);border-radius:16px;background:white}
+.status{min-height:18px;margin:10px 0 0;color:#555;font-size:13px;line-height:1.55;font-weight:600}
+.tool-card{margin-top:13px;padding:17px;border:1px solid var(--line);border-radius:16px;background:white}
 .tool-heading{display:flex;align-items:center;gap:10px;margin-bottom:7px}
-.tool-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:var(--green-soft);color:var(--green-dark);font-size:18px}
-.tool-heading h3{margin:0;font-size:16px}
-.tool-description{margin:0 0 12px;color:var(--muted);font-size:11px;line-height:1.7}
-.file-label{display:block;padding:12px;border:1px dashed #c8d9cd;border-radius:11px;background:#f8fbf9;color:#425248;font-size:12px;font-weight:700;cursor:pointer}
-.file-label input{display:block;width:100%;margin-top:8px;color:var(--muted);font-size:11px}
+.tool-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#eee;color:#111;font-size:20px}
+.tool-heading h3{margin:0;font-size:18px;font-weight:800}
+.tool-description{margin:0 0 13px;color:var(--muted);font-size:13px;line-height:1.7;font-weight:500}
+.file-label{display:block;padding:13px;border:1px dashed #bbb;border-radius:11px;background:#fafafa;color:#222;font-size:13px;font-weight:800;cursor:pointer}
+.file-label input{display:block;width:100%;margin-top:8px;color:var(--muted);font-size:12px}
 .controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-top:10px}
-.legal{margin-top:14px;padding:11px 13px;border-radius:12px;background:#f5f8f5;border:1px solid var(--line);color:#647168;font-size:10px;line-height:1.65}
+.legal{margin-top:14px;padding:12px 14px;border-radius:12px;background:#f7f7f7;border:1px solid var(--line);color:#555;font-size:12px;line-height:1.65}
 .platform-strip{width:min(1160px,calc(100% - 40px));margin:0 auto 25px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.platform{display:flex;align-items:center;gap:10px;padding:14px;border:1px solid var(--line);border-radius:13px;background:white;color:#34453a;font-size:12px;font-weight:800}
-.platform-symbol{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:#f0f5f1;font-size:15px}
+.platform{display:flex;align-items:center;gap:10px;padding:15px;border:1px solid var(--line);border-radius:13px;background:white;color:#222;font-size:14px;font-weight:800}
+.platform-symbol{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#f1f1f1;font-size:16px}
 .content{width:min(1160px,calc(100% - 40px));margin:auto;padding:58px 0}
 .section-head{max-width:740px;margin-bottom:25px}
-.section-kicker{margin-bottom:10px;color:var(--green-dark);font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
-h2{margin:0;font-size:clamp(30px,4.3vw,46px);line-height:1.15}
-.section-head p{margin:13px 0 0;color:var(--muted);font-size:14px;line-height:1.8}
+.section-kicker{margin-bottom:10px;color:#555;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+h2{margin:0;font-size:clamp(30px,4.3vw,46px);line-height:1.15;font-weight:800}
+.section-head p{margin:13px 0 0;color:var(--muted);font-size:15px;line-height:1.8;font-weight:500}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.feature{padding:21px;border:1px solid var(--line);border-radius:17px;background:white}
-.feature-icon{width:40px;height:40px;display:grid;place-items:center;margin-bottom:13px;border-radius:12px;background:var(--green-soft);color:var(--green-dark);font-size:19px}
-.feature h3{margin:0 0 8px;font-size:16px}
-.feature p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.feature{padding:22px;border:1px solid var(--line);border-radius:17px;background:white}
+.feature-icon{width:42px;height:42px;display:grid;place-items:center;margin-bottom:13px;border-radius:12px;background:#eee;color:#111;font-size:20px}
+.feature h3{margin:0 0 8px;font-size:18px;font-weight:800}
+.feature p{margin:0;color:var(--muted);font-size:13px;line-height:1.8;font-weight:500}
 .steps{display:grid;grid-template-columns:1fr 1fr;gap:23px;align-items:center}
 .step-list{display:grid;gap:10px}
-.step{display:flex;gap:12px;padding:15px;border:1px solid var(--line);border-radius:14px;background:white}
-.step-number{width:31px;height:31px;display:grid;place-items:center;flex:none;border-radius:9px;background:var(--green);color:white;font-weight:900}
-.step strong{display:block;margin:1px 0 5px;font-size:13px}
-.step span{color:var(--muted);font-size:11px;line-height:1.7}
-.preview{display:grid;gap:11px;padding:20px;border:1px solid var(--line);border-radius:20px;background:#f0f7f2}
+.step{display:flex;gap:12px;padding:16px;border:1px solid var(--line);border-radius:14px;background:white}
+.step-number{width:32px;height:32px;display:grid;place-items:center;flex:none;border-radius:9px;background:#111;color:white;font-weight:900}
+.step strong{display:block;margin:1px 0 5px;font-size:15px;font-weight:800}
+.step span{color:var(--muted);font-size:13px;line-height:1.7}
+.preview{display:grid;gap:11px;padding:20px;border:1px solid var(--line);border-radius:20px;background:#f5f5f5}
 .preview-card{padding:17px;border:1px solid var(--line);border-radius:14px;background:white}
-.preview-title{margin-bottom:12px;font:800 16px Manrope,sans-serif}
-.preview-line{height:8px;margin:9px 0;border-radius:20px;background:#e8efea}
+.preview-title{margin-bottom:12px;font:800 17px Manrope,sans-serif}
+.preview-line{height:8px;margin:9px 0;border-radius:20px;background:#e8e8e8}
 .preview-line.short{width:62%}
 .format-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.format{padding:12px;border:1px solid #d8ebde;border-radius:12px;background:white}
-.format strong{color:var(--green-dark);font-size:13px}
-.format span{display:block;margin-top:4px;color:var(--muted);font-size:10px}
+.format{padding:13px;border:1px solid #e2e2e2;border-radius:12px;background:white}
+.format strong{color:#111;font-size:14px}
+.format span{display:block;margin-top:4px;color:var(--muted);font-size:11px}
 .faq{display:grid;gap:9px}
-details{padding:15px 17px;border:1px solid var(--line);border-radius:13px;background:white}
-summary{cursor:pointer;font:800 13px Manrope,sans-serif}
-details p{margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.8}
-details a{color:var(--green-dark);text-decoration:underline}
+details{padding:16px 18px;border:1px solid var(--line);border-radius:13px;background:white}
+summary{cursor:pointer;font:800 15px Manrope,sans-serif}
+details p{margin:10px 0 0;color:var(--muted);font-size:13px;line-height:1.8}
+details a{color:#111;text-decoration:underline}
 .cta-band{width:min(1160px,calc(100% - 40px));margin:10px auto 60px}
-.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:30px;border:1px solid #d6eadc;border-radius:21px;background:linear-gradient(120deg,#eaf8ef,#f7fcf8)}
+.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:30px;border:1px solid #ddd;border-radius:21px;background:#f5f5f5}
 .cta-inner h2{font-size:clamp(24px,3.3vw,35px)}
-.cta-inner p{max-width:650px;margin:10px 0 0;color:#5f6f64;font-size:13px;line-height:1.8}
+.cta-inner p{max-width:650px;margin:10px 0 0;color:#555;font-size:14px;line-height:1.8}
 footer{padding:38px 20px 20px;border-top:1px solid var(--line);background:white}
 .footer-grid{width:min(1160px,100%);margin:auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:26px}
-footer h4{margin:0 0 10px;font-size:13px}
-footer p,footer a{color:#68766d;font-size:11px;line-height:1.8}
+footer h4{margin:0 0 10px;font-size:15px}
+footer p,footer a{color:#555;font-size:13px;line-height:1.8}
 .footer-links{display:grid;gap:4px}
-.copyright{width:min(1160px,100%);margin:23px auto 0;padding-top:15px;border-top:1px solid var(--line);color:#89958d;font-size:10px;line-height:1.8}
+.copyright{width:min(1160px,100%);margin:23px auto 0;padding-top:15px;border-top:1px solid var(--line);color:#777;font-size:12px;line-height:1.8}
 @media(max-width:900px){
 .links{display:none}.menu-btn{display:block}.nav-actions .nav-link{display:none}
 .hero{grid-template-columns:1fr;gap:25px;padding-top:32px}
@@ -176,19 +186,19 @@ footer p,footer a{color:#68766d;font-size:11px;line-height:1.8}
 }
 @media(max-width:600px){
 .container,.nav,.hero,.platform-strip,.content,.cta-band{width:calc(100% - 30px)}
-.nav{min-height:66px}.brand{font-size:19px}
-#installButton{min-height:38px;padding:7px 9px;font-size:10px}
-.language-select{max-width:83px;font-size:10px}
+.nav{min-height:66px}.brand{font-size:20px}
+#installButton{min-height:38px;padding:7px 9px;font-size:11px}
+.language-select{max-width:83px;font-size:11px}
 .hero{padding:22px 0 30px;gap:24px}
 h1{font-size:clamp(38px,11vw,53px)}
-.hero-description{font-size:14px}
+.hero-description{font-size:15px}
 .app-card{padding:12px;border-radius:20px}.tool-panel{padding:10px}
 .tabs{grid-template-columns:repeat(2,1fr)}
 .input-wrap{grid-template-columns:minmax(0,1fr) 43px;gap:7px}
 .input-wrap input,.paste-btn{height:46px}.paste-btn{width:43px}
 .controls{grid-template-columns:1fr}
 .platform-strip{grid-template-columns:1fr 1fr;gap:8px}
-.platform{padding:10px 8px;font-size:10px;gap:7px}
+.platform{padding:10px 8px;font-size:11px;gap:7px}
 .platform-symbol{width:25px;height:25px}
 .content{padding:45px 0}.features{grid-template-columns:1fr}
 .cta-band{margin-bottom:42px}.cta-inner{display:block;padding:23px 18px}
@@ -281,7 +291,12 @@ h1{font-size:clamp(38px,11vw,53px)}
 <form id="downloadForm">
 <div class="input-wrap">
 <input id="videoUrl" type="url" inputmode="url" placeholder="Colle ton lien vidéo ici..." aria-label="Lien de la vidéo" required>
-<button class="btn btn-soft paste-btn" id="pasteButton" type="button" aria-label="Coller un lien" title="Coller un lien">🔗</button>
+<button class="btn btn-soft paste-btn" id="pasteButton" type="button" aria-label="Coller un lien" title="Coller un lien">
+<svg id="pasteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="8" y="8" width="12" height="13" rx="2"></rect>
+<path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path>
+</svg>
+</button>
 <button class="btn btn-primary" id="analyzeButton" type="submit" data-i18n="analyze">Analyser le lien</button>
 </div>
 </form>
@@ -294,7 +309,7 @@ h1{font-size:clamp(38px,11vw,53px)}
 <p class="result-message" id="resultMessage">L’analyse indiquera si le lien est reconnu.</p>
 
 <div class="remote-options" id="remoteOptions">
-<h4 data-i18n="availableOptions">Options disponibles pour ce lien</h4>
+<h4 id="qualityCount">0 qualité disponible</h4>
 <div class="remote-group">
 <label for="remoteVideoFormat" data-i18n="videoQuality">Qualité vidéo</label>
 <select id="remoteVideoFormat" disabled>
@@ -345,36 +360,12 @@ h1{font-size:clamp(38px,11vw,53px)}
 <p data-i18n="featuresIntro">Multi Down rassemble des fonctions utiles pour consulter les informations accessibles de certains liens et convertir des fichiers personnels. Chaque outil est présenté simplement afin de faciliter son utilisation.</p>
 </div>
 <div class="features">
-<article class="feature">
-<div class="feature-icon">↗</div>
-<h3 data-i18n="feature1Title">Analyse de liens vidéo</h3>
-<p data-i18n="feature1Desc">Colle un lien compatible pour consulter les informations disponibles. Les résultats dépendent de la plateforme, de l'accès au contenu et des possibilités techniques du service.</p>
-</article>
-<article class="feature">
-<div class="feature-icon">⇩</div>
-<h3 data-i18n="feature2Title">Conversion de fichiers</h3>
-<p data-i18n="feature2Desc">Convertis tes fichiers vidéo en MP4 ou extrais leur contenu audio en MP3, M4A ou WAV. Le résultat dépend du format et de l'état du fichier d'origine.</p>
-</article>
-<article class="feature">
-<div class="feature-icon">▣</div>
-<h3 data-i18n="feature3Title">Formats courants</h3>
-<p data-i18n="feature3Desc">Le MP4 est pratique pour conserver une vidéo. MP3, M4A et WAV répondent à différents besoins d'écoute, de partage et de traitement audio.</p>
-</article>
-<article class="feature">
-<div class="feature-icon">✓</div>
-<h3 data-i18n="feature4Title">Interface accessible</h3>
-<p data-i18n="feature4Desc">Les fonctions sont regroupées dans une interface claire, adaptée aux téléphones, tablettes et ordinateurs. Les étapes et les messages de traitement restent faciles à suivre.</p>
-</article>
-<article class="feature">
-<div class="feature-icon">⌁</div>
-<h3 data-i18n="feature5Title">Traitement de fichiers personnels</h3>
-<p data-i18n="feature5Desc">Sélectionne un fichier depuis ton appareil pour le convertir. Vérifie sa taille, son intégrité et les droits dont tu disposes avant de lancer le traitement.</p>
-</article>
-<article class="feature">
-<div class="feature-icon">i</div>
-<h3 data-i18n="feature6Title">Informations transparentes</h3>
-<p data-i18n="feature6Desc">Un lien reconnu ne signifie pas nécessairement qu'un téléchargement est possible. Les restrictions de la source et les droits applicables doivent toujours être pris en compte.</p>
-</article>
+<article class="feature"><div class="feature-icon">↗</div><h3 data-i18n="feature1Title">Analyse de liens vidéo</h3><p data-i18n="feature1Desc">Colle un lien compatible pour consulter les informations disponibles. Les résultats dépendent de la plateforme, de l'accès au contenu et des possibilités techniques du service.</p></article>
+<article class="feature"><div class="feature-icon">⇩</div><h3 data-i18n="feature2Title">Conversion de fichiers</h3><p data-i18n="feature2Desc">Convertis tes fichiers vidéo en MP4 ou extrais leur contenu audio en MP3, M4A ou WAV. Le résultat dépend du format et de l'état du fichier d'origine.</p></article>
+<article class="feature"><div class="feature-icon">▣</div><h3 data-i18n="feature3Title">Formats courants</h3><p data-i18n="feature3Desc">Le MP4 est pratique pour conserver une vidéo. MP3, M4A et WAV répondent à différents besoins d'écoute, de partage et de traitement audio.</p></article>
+<article class="feature"><div class="feature-icon">✓</div><h3 data-i18n="feature4Title">Interface accessible</h3><p data-i18n="feature4Desc">Les fonctions sont regroupées dans une interface claire, adaptée aux téléphones, tablettes et ordinateurs. Les étapes et les messages de traitement restent faciles à suivre.</p></article>
+<article class="feature"><div class="feature-icon">⌁</div><h3 data-i18n="feature5Title">Traitement de fichiers personnels</h3><p data-i18n="feature5Desc">Sélectionne un fichier depuis ton appareil pour le convertir. Vérifie sa taille, son intégrité et les droits dont tu disposes avant de lancer le traitement.</p></article>
+<article class="feature"><div class="feature-icon">i</div><h3 data-i18n="feature6Title">Informations transparentes</h3><p data-i18n="feature6Desc">Un lien reconnu ne signifie pas nécessairement qu'un téléchargement est possible. Les restrictions de la source et les droits applicables doivent toujours être pris en compte.</p></article>
 </div>
 </section>
 
@@ -497,7 +488,7 @@ heroTitle:"Tes vidéos,<br><span>en toute simplicité.</span>",
 heroDesc:"Analyse les informations de certains liens vidéo compatibles et convertis tes fichiers personnels en formats vidéo ou audio courants.",
 start:"Commencer →",howWorks:"Comment ça marche",proof1:"Interface simple",proof2:"Mobile et ordinateur",proof3:"Sans inscription",
 toolbox:"Boîte à outils vidéo",service:"Outils vidéo",analyze:"Analyser le lien",
-availableOptions:"Options disponibles pour ce lien",videoQuality:"Qualité vidéo",downloadVideo:"Télécharger la vidéo",
+videoQuality:"Qualité vidéo",downloadVideo:"Télécharger la vidéo",
 convertTitle:"Convertir une vidéo",convertDesc:"Convertis une vidéo que tu possèdes ou que tu es autorisé à modifier en MP4, ou transforme son audio en MP3, M4A ou WAV.",
 chooseVideo:"Choisir une vidéo",convert:"Convertir",discover:"Découvrir Multi Down",
 featuresTitle:"Des outils pratiques pour mieux gérer tes vidéos.",
@@ -545,7 +536,7 @@ navTool:"Tool",navPlatforms:"Platforms",navHow:"How it works",navTips:"Tips",ins
 eyebrow:"A simple space for your video files",heroTitle:"Your videos,<br><span>made simple.</span>",
 heroDesc:"Check information available from compatible video links and convert your own files into common video or audio formats.",
 start:"Get started →",howWorks:"How it works",proof1:"Simple interface",proof2:"Mobile and desktop",proof3:"No sign-up",
-toolbox:"Video toolbox",service:"Video tools",analyze:"Analyze link",availableOptions:"Options for this link",videoQuality:"Video quality",downloadVideo:"Download video",
+toolbox:"Video toolbox",service:"Video tools",analyze:"Analyze link",videoQuality:"Video quality",downloadVideo:"Download video",
 convertTitle:"Convert a video",convertDesc:"Convert a video you own or are authorized to modify to MP4, or convert its audio to MP3, M4A or WAV.",
 chooseVideo:"Choose a video",convert:"Convert",discover:"Discover Multi Down",
 featuresTitle:"Practical tools to manage your videos.",featuresIntro:"Multi Down brings together useful tools for checking available information from selected links and converting personal files.",
@@ -590,7 +581,7 @@ navTool:"Herramienta",navPlatforms:"Plataformas",navHow:"Funcionamiento",navTips
 eyebrow:"Un espacio sencillo para tus archivos de vídeo",heroTitle:"Tus vídeos,<br><span>de forma sencilla.</span>",
 heroDesc:"Consulta información de algunos enlaces compatibles y convierte tus archivos en formatos habituales de vídeo o audio.",
 start:"Comenzar →",howWorks:"Cómo funciona",proof1:"Interfaz sencilla",proof2:"Móvil y ordenador",proof3:"Sin registro",
-toolbox:"Herramientas de vídeo",service:"Herramientas de vídeo",analyze:"Analizar enlace",availableOptions:"Opciones disponibles",videoQuality:"Calidad de vídeo",downloadVideo:"Descargar vídeo",
+toolbox:"Herramientas de vídeo",service:"Herramientas de vídeo",analyze:"Analizar enlace",videoQuality:"Calidad de vídeo",downloadVideo:"Descargar vídeo",
 convertTitle:"Convertir un vídeo",convertDesc:"Convierte un vídeo propio o autorizado a MP4, o transforma su audio a MP3, M4A o WAV.",
 chooseVideo:"Elegir un vídeo",convert:"Convertir",discover:"Descubre Multi Down",
 featuresTitle:"Herramientas prácticas para gestionar tus vídeos.",featuresIntro:"Multi Down reúne herramientas para consultar información disponible de algunos enlaces y convertir archivos personales.",
@@ -635,7 +626,7 @@ navTool:"Ferramenta",navPlatforms:"Plataformas",navHow:"Funcionamento",navTips:"
 eyebrow:"Um espaço simples para os teus ficheiros de vídeo",heroTitle:"Os teus vídeos,<br><span>com simplicidade.</span>",
 heroDesc:"Consulta informações de alguns links compatíveis e converte os teus ficheiros para formatos comuns de vídeo ou áudio.",
 start:"Começar →",howWorks:"Como funciona",proof1:"Interface simples",proof2:"Telemóvel e computador",proof3:"Sem registo",
-toolbox:"Ferramentas de vídeo",service:"Ferramentas de vídeo",analyze:"Analisar link",availableOptions:"Opções disponíveis",videoQuality:"Qualidade do vídeo",downloadVideo:"Descarregar vídeo",
+toolbox:"Ferramentas de vídeo",service:"Ferramentas de vídeo",analyze:"Analisar link",videoQuality:"Qualidade do vídeo",downloadVideo:"Descarregar vídeo",
 convertTitle:"Converter um vídeo",convertDesc:"Converte um vídeo teu ou autorizado para MP4, ou transforma o áudio em MP3, M4A ou WAV.",
 chooseVideo:"Escolher um vídeo",convert:"Converter",discover:"Descobre o Multi Down",
 featuresTitle:"Ferramentas práticas para gerir os teus vídeos.",featuresIntro:"O Multi Down reúne ferramentas para consultar informações disponíveis de alguns links e converter ficheiros pessoais.",
@@ -680,7 +671,7 @@ navTool:"الأداة",navPlatforms:"المنصات",navHow:"طريقة الاس
 eyebrow:"مساحة بسيطة لملفات الفيديو",heroTitle:"فيديوهاتك،<br><span>بكل سهولة.</span>",
 heroDesc:"اعرض المعلومات المتاحة لبعض الروابط المتوافقة وحوّل ملفاتك إلى صيغ فيديو أو صوت شائعة.",
 start:"ابدأ الآن ←",howWorks:"كيف يعمل",proof1:"واجهة بسيطة",proof2:"الهاتف والحاسوب",proof3:"بدون تسجيل",
-toolbox:"أدوات الفيديو",service:"أدوات الفيديو",analyze:"تحليل الرابط",availableOptions:"الخيارات المتاحة",videoQuality:"جودة الفيديو",downloadVideo:"تنزيل الفيديو",
+toolbox:"أدوات الفيديو",service:"أدوات الفيديو",analyze:"تحليل الرابط",videoQuality:"جودة الفيديو",downloadVideo:"تنزيل الفيديو",
 convertTitle:"تحويل فيديو",convertDesc:"حوّل فيديو تملكه أو لديك إذن بتعديله إلى MP4 أو حوّل الصوت إلى MP3 أو M4A أو WAV.",
 chooseVideo:"اختر فيديو",convert:"تحويل",discover:"اكتشف Multi Down",
 featuresTitle:"أدوات عملية لإدارة فيديوهاتك.",featuresIntro:"يجمع Multi Down أدوات للاطلاع على المعلومات المتاحة لبعض الروابط وتحويل الملفات الشخصية.",
@@ -737,7 +728,8 @@ es:"Pega aquí el enlace del vídeo...",pt:"Cola aqui o link do vídeo...",
 ar:"ألصق رابط الفيديو هنا..."
 };
 input.placeholder=placeholders[lang]||placeholders.fr;
-localStorage.setItem("multidown-language",lang);
+actualiserCompteurQualites();
+try{localStorage.setItem("multidown-language",lang)}catch(_){}
 }
 const languageSelect=document.getElementById("languageSelect");
 languageSelect.addEventListener("change",function(){setLanguage(this.value)});
@@ -748,6 +740,22 @@ languageSelect.value=savedLanguage;
 setLanguage(savedLanguage);
 }
 }catch(_){}
+
+function actualiserCompteurQualites(nombre){
+const compteur=document.getElementById("qualityCount");
+if(!compteur)return;
+const select=document.getElementById("remoteVideoFormat");
+const total=typeof nombre==="number"?nombre:(select?Array.from(select.options).filter(function(option){return option.value!==""}).length:0);
+const lang=document.documentElement.lang||"fr";
+const textes={
+fr:total+" qualité"+(total>1?"s":"")+" disponible"+(total>1?"s":""),
+en:total+" video quality"+(total===1?"":"ies")+" available",
+es:total+" calidad"+(total===1?" disponible":"es disponibles"),
+pt:total+" qualidade"+(total===1?" disponível":"s disponíveis"),
+ar:total+" جودة متاحة"
+};
+compteur.textContent=textes[lang]||textes.fr;
+}
 
 function afficherErreur(message){
 const box=document.getElementById("resultBox");
@@ -761,6 +769,8 @@ function nettoyerAnciensResultats(){
 const el=document.getElementById(id);if(el)el.remove();
 });
 document.getElementById("remoteOptions").classList.remove("show");
+document.getElementById("remoteVideoFormat").innerHTML="";
+actualiserCompteurQualites(0);
 }
 function telechargerBlob(blob,filename){
 if(!blob||!blob.size)throw new Error("Le fichier reçu est vide.");
@@ -821,6 +831,7 @@ const status=document.getElementById("remoteStatus");
 box.classList.add("show");
 select.innerHTML="<option value=''>Chargement des qualités…</option>";
 select.disabled=true;button.disabled=true;
+actualiserCompteurQualites(0);
 status.textContent="Recherche des qualités vidéo disponibles…";
 try{
 const response=await fetch("/api/media/remote/info",{
@@ -846,17 +857,20 @@ if(Number.isFinite(Number(size)))label+=" · "+size+" Mo";
 if(item.hasAudio)label+=" · Audio inclus";
 ajouterOption(select,item.formatId,label);
 });
-if(!select.options.length){
+const nombreQualites=select.options.length;
+actualiserCompteurQualites(nombreQualites);
+if(!nombreQualites){
 ajouterOption(select,"","Aucune qualité vidéo disponible");
 status.textContent="Aucune qualité vidéo n'a été signalée par cette source.";
 select.disabled=true;button.disabled=true;return false;
 }
 select.disabled=false;
 button.disabled=false;
-status.textContent=qualities.length+" qualité(s) vidéo disponible(s). Choisis une qualité puis lance le téléchargement.";
+status.textContent=nombreQualites+" qualité(s) vidéo disponible(s). Choisis une qualité puis lance le téléchargement.";
 return true;
 }catch(error){
 select.innerHTML="<option value=''>Qualités indisponibles</option>";
+actualiserCompteurQualites(0);
 select.disabled=true;button.disabled=true;
 status.textContent=error.message||"Impossible de récupérer les options vidéo.";
 return false;
@@ -869,13 +883,33 @@ const input=document.getElementById("videoUrl");
 const resultBox=document.getElementById("resultBox");
 const analyzeButton=document.getElementById("analyzeButton");
 const pasteButton=document.getElementById("pasteButton");
+const pasteIcon=document.getElementById("pasteIcon");
+
+const iconCopier='<rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path>';
+const iconCroix='<path d="M18 6 6 18M6 6l12 12"></path>';
+
+function actualiserBoutonCollage(){
+const contientTexte=input.value.trim().length>0;
+pasteIcon.innerHTML=contientTexte?iconCroix:iconCopier;
+pasteButton.setAttribute("aria-label",contientTexte?"Effacer le lien":"Coller un lien");
+pasteButton.title=contientTexte?"Effacer le lien":"Coller un lien";
+pasteButton.dataset.mode=contientTexte?"clear":"paste";
+}
 
 pasteButton.addEventListener("click",async function(){
+if(input.value.trim()){
+input.value="";
+actualiserBoutonCollage();
+input.focus();
+return;
+}
 try{
 if(!navigator.clipboard||!navigator.clipboard.readText)throw new Error("Presse-papiers indisponible.");
 const copied=await navigator.clipboard.readText();
 if(!copied.trim())throw new Error("Ton presse-papiers est vide.");
-input.value=copied.trim();input.focus();
+input.value=copied.trim();
+input.focus();
+actualiserBoutonCollage();
 document.getElementById("platformBadge").textContent="Lien collé";
 document.getElementById("resultName").textContent="Lien ajouté avec succès";
 document.getElementById("resultMessage").textContent="Tu peux maintenant analyser le lien.";
@@ -887,6 +921,9 @@ document.getElementById("resultMessage").textContent="Copie le lien puis colle-l
 resultBox.classList.add("show");
 }
 });
+
+input.addEventListener("input",actualiserBoutonCollage);
+actualiserBoutonCollage();
 
 form.addEventListener("submit",async function(event){
 event.preventDefault();
