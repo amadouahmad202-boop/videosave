@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -43,11 +42,19 @@ f.parentNode.insertBefore(j,f);
 
 <style>
 :root{
---bg:#f7faf8;--surface:#fff;--ink:#14251b;--muted:#66756b;
---line:#e3ebe5;--green:#0eaa59;--green-dark:#078747;
---green-soft:#eaf8ef;--yellow:#ffda55;
---shadow:0 22px 60px rgba(24,55,35,.09);--radius:22px
+--bg:#f7faf8;
+--surface:#fff;
+--ink:#14251b;
+--muted:#66756b;
+--line:#e3ebe5;
+--green:#0eaa59;
+--green-dark:#078747;
+--green-soft:#eaf8ef;
+--yellow:#ffda55;
+--shadow:0 22px 60px rgba(24,55,35,.09);
+--radius:22px
 }
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;color:var(--ink);background:var(--bg);font-family:"DM Sans",Arial,sans-serif}
@@ -55,143 +62,434 @@ a{color:inherit;text-decoration:none}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .container{width:min(1160px,calc(100% - 40px));margin:auto}
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.nav{width:min(1160px,calc(100% - 40px));min-height:74px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:inline-flex;align-items:center;gap:10px;font:800 21px Manrope,sans-serif;white-space:nowrap}
+
+header{
+position:sticky;top:0;z-index:20;
+background:rgba(255,255,255,.95);
+backdrop-filter:blur(16px);
+border-bottom:1px solid var(--line)
+}
+
+.nav{
+width:min(1160px,calc(100% - 40px));
+min-height:74px;margin:auto;
+display:flex;align-items:center;
+justify-content:space-between;gap:16px
+}
+
+.brand{
+display:inline-flex;align-items:center;gap:10px;
+font:800 21px Manrope,sans-serif;white-space:nowrap
+}
+
 .brand-name span{color:var(--green)}
-.logo{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;color:white;background:linear-gradient(145deg,#25d878,#07964b)}
+.logo{
+width:40px;height:40px;display:grid;place-items:center;
+border-radius:13px;color:white;
+background:linear-gradient(145deg,#25d878,#07964b)
+}
 .logo svg{width:21px;height:21px;fill:currentColor}
 .links,.nav-actions{display:flex;align-items:center;gap:20px}
 .links a{color:#526158;font-size:12px;font-weight:700}
 .links a:hover,footer a:hover{color:var(--green-dark)}
 .nav-actions{gap:8px}
-.btn{min-height:44px;padding:11px 17px;border:0;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:800;transition:.18s}
+
+.btn{
+min-height:44px;padding:11px 17px;border:0;
+border-radius:12px;display:inline-flex;
+align-items:center;justify-content:center;gap:8px;
+font-size:13px;font-weight:800;transition:.18s
+}
 .btn:hover{transform:translateY(-1px)}
 .btn:disabled{opacity:.55;cursor:wait;transform:none}
-.btn-primary{color:white;background:linear-gradient(135deg,#19c96a,#07964b);box-shadow:0 7px 18px rgba(8,160,79,.18)}
+.btn-primary{
+color:white;
+background:linear-gradient(135deg,#19c96a,#07964b);
+box-shadow:0 7px 18px rgba(8,160,79,.18)
+}
 .btn-soft{color:#34453a;background:white;border:1px solid var(--line)}
-.language-select{height:40px;padding:0 9px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font-size:12px;font-weight:700}
-.menu-btn{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:11px;background:white}
-.mobile-panel{display:none;padding:8px 20px 17px;background:white;border-top:1px solid var(--line)}
+
+.install-button{
+display:inline-flex;
+flex-direction:row;
+align-items:center;
+justify-content:center;
+gap:8px;
+direction:ltr;
+white-space:nowrap
+}
+.install-icon{
+width:17px;height:17px;
+flex:none;
+display:block
+}
+.install-button span{display:inline-block}
+
+.language-select{
+height:40px;padding:0 9px;
+border:1px solid var(--line);
+border-radius:10px;background:white;
+color:var(--ink);font-size:12px;font-weight:700
+}
+
+.menu-btn{
+display:none;width:42px;height:42px;
+border:1px solid var(--line);
+border-radius:11px;background:white
+}
+.mobile-panel{
+display:none;padding:8px 20px 17px;
+background:white;border-top:1px solid var(--line)
+}
 .mobile-panel.open{display:grid}
-.mobile-panel a{padding:11px 0;border-bottom:1px solid var(--line);font-weight:700}
+.mobile-panel a{
+padding:11px 0;border-bottom:1px solid var(--line);
+font-weight:700
+}
+
 main{overflow:hidden}
-.hero{width:min(1160px,calc(100% - 40px));margin:auto;padding:55px 0 45px;display:grid;grid-template-columns:1fr 1.08fr;gap:45px;align-items:center}
+.hero{
+width:min(1160px,calc(100% - 40px));
+margin:auto;padding:55px 0 45px;
+display:grid;grid-template-columns:1fr 1.08fr;
+gap:45px;align-items:center
+}
 .hero-copy{max-width:500px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:30px;color:#187341;background:var(--green-soft);border:1px solid #d5efde;font-size:11px;font-weight:800;margin-bottom:18px}
-.eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
-h1,h2,h3,h4{font-family:Manrope,sans-serif;letter-spacing:-.7px}
+.eyebrow{
+display:inline-flex;align-items:center;gap:8px;
+padding:8px 12px;border-radius:30px;
+color:#187341;background:var(--green-soft);
+border:1px solid #d5efde;font-size:11px;
+font-weight:800;margin-bottom:18px
+}
+.eyebrow-dot{
+width:7px;height:7px;border-radius:50%;
+background:var(--green)
+}
+
+h1,h2,h3,h4{
+font-family:Manrope,sans-serif;
+letter-spacing:-.7px;
+font-weight:800
+}
 h1{margin:0;font-size:clamp(40px,5.5vw,66px);line-height:1.06}
 h1 span{color:var(--green)}
-.hero-description{color:var(--muted);font-size:15px;line-height:1.8;margin:20px 0 24px}
+.hero-description{
+color:var(--muted);font-size:15px;
+line-height:1.8;margin:20px 0 24px
+}
 .hero-actions,.proof{display:flex;flex-wrap:wrap;gap:10px}
-.proof{margin-top:22px;color:#5d6c62;font-size:11px;font-weight:700}
+.proof{
+margin-top:22px;color:#5d6c62;
+font-size:11px;font-weight:700
+}
 .proof span{display:flex;align-items:center;gap:6px}
-.proof i{width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:var(--green-soft);color:var(--green-dark);font-style:normal}
-.app-card{min-width:0;padding:21px;background:white;border:1px solid var(--line);border-radius:25px;box-shadow:var(--shadow)}
-.app-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:8px}
+.proof i{
+width:18px;height:18px;display:grid;
+place-items:center;border-radius:50%;
+background:var(--green-soft);color:var(--green-dark);
+font-style:normal
+}
+
+.app-card{
+min-width:0;padding:21px;background:white;
+border:1px solid var(--line);
+border-radius:25px;box-shadow:var(--shadow)
+}
+.app-top{
+display:flex;align-items:center;
+justify-content:space-between;
+margin-bottom:16px;gap:8px
+}
 .app-top strong{font:800 15px Manrope,sans-serif}
-.service-status{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:30px;color:#16804a;background:var(--green-soft);font-size:10px;font-weight:800}
-.service-status i{width:7px;height:7px;border-radius:50%;background:#16b765}
-.tool-panel{padding:15px;background:#f8fbf9;border:1px solid var(--line);border-radius:18px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:13px}
-.tab{padding:10px 4px;border:1px solid var(--line);border-radius:10px;background:white;text-align:center;color:#526158;font-size:10px;font-weight:800}
-.input-wrap{display:grid;grid-template-columns:minmax(0,1fr) 45px;gap:8px}
-.input-wrap input{width:100%;min-width:0;height:48px;padding:0 13px;border:1px solid #d8e4db;border-radius:11px;outline:0;background:white;color:var(--ink);font-size:13px}
+.service-status{
+display:inline-flex;align-items:center;gap:7px;
+padding:7px 10px;border-radius:30px;
+color:#16804a;background:var(--green-soft);
+font-size:10px;font-weight:800
+}
+.service-status i{
+width:7px;height:7px;border-radius:50%;
+background:#16b765
+}
+.tool-panel{
+padding:15px;background:#f8fbf9;
+border:1px solid var(--line);border-radius:18px
+}
+.tabs{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:7px;margin-bottom:13px
+}
+.tab{
+padding:10px 4px;border:1px solid var(--line);
+border-radius:10px;background:white;
+text-align:center;color:#526158;
+font-size:10px;font-weight:800
+}
+.input-wrap{
+display:grid;grid-template-columns:minmax(0,1fr) 45px;
+gap:8px
+}
+.input-wrap input{
+width:100%;min-width:0;height:48px;
+padding:0 13px;border:1px solid #d8e4db;
+border-radius:11px;outline:0;background:white;
+color:var(--ink);font-size:13px
+}
 .paste-btn{width:45px;height:48px;padding:0;font-size:17px}
-#analyzeButton{grid-column:1/-1;width:100%;min-height:46px;background:var(--yellow);color:#3d3100}
+#analyzeButton{
+grid-column:1/-1;width:100%;
+min-height:46px;background:var(--yellow);color:#3d3100
+}
 #analyzeButton:hover{background:#ffcf25}
-.result{display:none;margin-top:13px;padding:14px;border:1px solid #cfe8d6;border-radius:13px;background:#f2faf4;overflow-wrap:anywhere}
+
+.result{
+display:none;margin-top:13px;padding:14px;
+border:1px solid #cfe8d6;border-radius:13px;
+background:#f2faf4;overflow-wrap:anywhere
+}
 .result.show{display:block}
-.result-title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:7px;font-weight:800;font-size:13px}
-.badge{padding:5px 9px;border-radius:30px;background:#e3f5e8;color:#16804a;font-size:10px}
-.result-message{margin:0;color:var(--muted);font-size:12px;line-height:1.65}
-.result img{display:block;height:auto;max-width:100%}
-.original-link{display:inline-block;margin-top:12px;color:var(--green-dark);font-size:12px;font-weight:800;text-decoration:underline}
-.remote-options{display:none;margin-top:13px;padding:13px;border:1px solid #d6eadc;border-radius:14px;background:white}
+.result-title{
+display:flex;align-items:flex-start;
+justify-content:space-between;gap:10px;
+margin-bottom:7px;font-weight:800;font-size:13px
+}
+.badge{
+padding:5px 9px;border-radius:30px;
+background:#e3f5e8;color:#16804a;font-size:10px
+}
+.result-message{
+margin:0;color:var(--muted);
+font-size:12px;line-height:1.65
+}
+.remote-options{
+display:none;margin-top:13px;padding:13px;
+border:1px solid #d6eadc;border-radius:14px;background:white
+}
 .remote-options.show{display:block}
 .remote-options h4{font-size:14px;margin:0 0 10px}
-.remote-group label{display:block;margin-bottom:7px;font-size:11px;font-weight:800;color:#46564b}
-.remote-group select,.controls select{width:100%;min-height:43px;padding:10px;border:1px solid #d8e4db;border-radius:10px;background:white;font-size:12px}
+.remote-group label{
+display:block;margin-bottom:7px;
+font-size:11px;font-weight:800;color:#46564b
+}
+.remote-group select,.controls select{
+width:100%;min-height:43px;padding:10px;
+border:1px solid #d8e4db;border-radius:10px;
+background:white;font-size:12px
+}
 .remote-download{width:100%;margin-top:12px}
-.status{min-height:18px;margin:9px 0 0;color:var(--muted);font-size:11px;line-height:1.55}
-.tool-card{margin-top:13px;padding:16px;border:1px solid var(--line);border-radius:16px;background:white}
-.tool-heading{display:flex;align-items:center;gap:10px;margin-bottom:7px}
-.tool-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:var(--green-soft);color:var(--green-dark);font-size:18px}
+.status{
+min-height:18px;margin:9px 0 0;
+color:var(--muted);font-size:11px;line-height:1.55
+}
+
+.tool-card{
+margin-top:13px;padding:16px;
+border:1px solid var(--line);border-radius:16px;background:white
+}
+.tool-heading{
+display:flex;align-items:center;gap:10px;margin-bottom:7px
+}
+.tool-icon{
+width:35px;height:35px;display:grid;
+place-items:center;border-radius:10px;
+background:var(--green-soft);color:var(--green-dark);
+font-size:18px
+}
 .tool-heading h3{margin:0;font-size:16px}
-.tool-description{margin:0 0 12px;color:var(--muted);font-size:11px;line-height:1.7}
-.file-label{display:block;padding:12px;border:1px dashed #c8d9cd;border-radius:11px;background:#f8fbf9;color:#425248;font-size:12px;font-weight:700;cursor:pointer}
-.file-label input{display:block;width:100%;margin-top:8px;color:var(--muted);font-size:11px}
-.controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-top:10px}
-.legal{margin-top:14px;padding:11px 13px;border-radius:12px;background:#f5f8f5;border:1px solid var(--line);color:#647168;font-size:10px;line-height:1.65}
-.platform-strip{width:min(1160px,calc(100% - 40px));margin:0 auto 25px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.platform{display:flex;align-items:center;gap:10px;padding:14px;border:1px solid var(--line);border-radius:13px;background:white;color:#34453a;font-size:12px;font-weight:800}
-.platform-symbol{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:#f0f5f1;font-size:15px}
-.content{width:min(1160px,calc(100% - 40px));margin:auto;padding:58px 0}
+.tool-description{
+margin:0 0 12px;color:var(--muted);
+font-size:11px;line-height:1.7
+}
+.file-label{
+display:block;padding:12px;
+border:1px dashed #c8d9cd;border-radius:11px;
+background:#f8fbf9;color:#425248;
+font-size:12px;font-weight:700;cursor:pointer
+}
+.file-label input{
+display:block;width:100%;margin-top:8px;
+color:var(--muted);font-size:11px
+}
+.controls{
+display:grid;grid-template-columns:minmax(0,1fr) auto;
+gap:9px;margin-top:10px
+}
+.platform-strip{
+width:min(1160px,calc(100% - 40px));
+margin:0 auto 25px;
+display:grid;grid-template-columns:repeat(4,1fr);gap:10px
+}
+.platform{
+display:flex;align-items:center;gap:10px;
+padding:14px;border:1px solid var(--line);
+border-radius:13px;background:white;
+color:#34453a;font-size:12px;font-weight:800
+}
+.platform-symbol{
+width:29px;height:29px;display:grid;
+place-items:center;border-radius:9px;
+background:#f0f5f1;font-size:15px
+}
+
+.content{
+width:min(1160px,calc(100% - 40px));
+margin:auto;padding:58px 0
+}
 .section-head{max-width:740px;margin-bottom:25px}
-.section-kicker{margin-bottom:10px;color:var(--green-dark);font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
-h2{margin:0;font-size:clamp(30px,4.3vw,46px);line-height:1.15}
-.section-head p{margin:13px 0 0;color:var(--muted);font-size:14px;line-height:1.8}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.feature{padding:21px;border:1px solid var(--line);border-radius:17px;background:white}
-.feature-icon{width:40px;height:40px;display:grid;place-items:center;margin-bottom:13px;border-radius:12px;background:var(--green-soft);color:var(--green-dark);font-size:19px}
+.section-kicker{
+margin-bottom:10px;color:var(--green-dark);
+font-size:10px;font-weight:900;
+letter-spacing:.14em;text-transform:uppercase
+}
+h2{
+margin:0;font-size:clamp(30px,4.3vw,46px);
+line-height:1.15
+}
+.section-head p{
+margin:13px 0 0;color:var(--muted);
+font-size:14px;line-height:1.8
+}
+.features{
+display:grid;grid-template-columns:repeat(3,1fr);gap:13px
+}
+.feature{
+padding:21px;border:1px solid var(--line);
+border-radius:17px;background:white
+}
+.feature-icon{
+width:40px;height:40px;display:grid;
+place-items:center;margin-bottom:13px;
+border-radius:12px;background:var(--green-soft);
+color:var(--green-dark);font-size:19px
+}
 .feature h3{margin:0 0 8px;font-size:16px}
-.feature p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
-.steps{display:grid;grid-template-columns:1fr 1fr;gap:23px;align-items:center}
+.feature p{
+margin:0;color:var(--muted);
+font-size:12px;line-height:1.8
+}
+.steps{
+display:grid;grid-template-columns:1fr 1fr;
+gap:23px;align-items:center
+}
 .step-list{display:grid;gap:10px}
-.step{display:flex;gap:12px;padding:15px;border:1px solid var(--line);border-radius:14px;background:white}
-.step-number{width:31px;height:31px;display:grid;place-items:center;flex:none;border-radius:9px;background:var(--green);color:white;font-weight:900}
+.step{
+display:flex;gap:12px;padding:15px;
+border:1px solid var(--line);
+border-radius:14px;background:white
+}
+.step-number{
+width:31px;height:31px;display:grid;
+place-items:center;flex:none;
+border-radius:9px;background:var(--green);
+color:white;font-weight:900
+}
 .step strong{display:block;margin:1px 0 5px;font-size:13px}
 .step span{color:var(--muted);font-size:11px;line-height:1.7}
-.preview{display:grid;gap:11px;padding:20px;border:1px solid var(--line);border-radius:20px;background:#f0f7f2}
-.preview-card{padding:17px;border:1px solid var(--line);border-radius:14px;background:white}
+.preview{
+display:grid;gap:11px;padding:20px;
+border:1px solid var(--line);
+border-radius:20px;background:#f0f7f2
+}
+.preview-card{
+padding:17px;border:1px solid var(--line);
+border-radius:14px;background:white
+}
 .preview-title{margin-bottom:12px;font:800 16px Manrope,sans-serif}
-.preview-line{height:8px;margin:9px 0;border-radius:20px;background:#e8efea}
+.preview-line{
+height:8px;margin:9px 0;
+border-radius:20px;background:#e8efea
+}
 .preview-line.short{width:62%}
 .format-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.format{padding:12px;border:1px solid #d8ebde;border-radius:12px;background:white}
+.format{
+padding:12px;border:1px solid #d8ebde;
+border-radius:12px;background:white
+}
 .format strong{color:var(--green-dark);font-size:13px}
-.format span{display:block;margin-top:4px;color:var(--muted);font-size:10px}
+.format span{
+display:block;margin-top:4px;
+color:var(--muted);font-size:10px
+}
 .faq{display:grid;gap:9px}
-details{padding:15px 17px;border:1px solid var(--line);border-radius:13px;background:white}
+details{
+padding:15px 17px;border:1px solid var(--line);
+border-radius:13px;background:white
+}
 summary{cursor:pointer;font:800 13px Manrope,sans-serif}
-details p{margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.8}
+details p{
+margin:10px 0 0;color:var(--muted);
+font-size:12px;line-height:1.8
+}
 details a{color:var(--green-dark);text-decoration:underline}
-.cta-band{width:min(1160px,calc(100% - 40px));margin:10px auto 60px}
-.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:30px;border:1px solid #d6eadc;border-radius:21px;background:linear-gradient(120deg,#eaf8ef,#f7fcf8)}
+.cta-band{
+width:min(1160px,calc(100% - 40px));
+margin:10px auto 60px
+}
+.cta-inner{
+display:flex;align-items:center;
+justify-content:space-between;gap:22px;
+padding:30px;border:1px solid #d6eadc;
+border-radius:21px;
+background:linear-gradient(120deg,#eaf8ef,#f7fcf8)
+}
 .cta-inner h2{font-size:clamp(24px,3.3vw,35px)}
-.cta-inner p{max-width:650px;margin:10px 0 0;color:#5f6f64;font-size:13px;line-height:1.8}
-footer{padding:38px 20px 20px;border-top:1px solid var(--line);background:white}
-.footer-grid{width:min(1160px,100%);margin:auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:26px}
+.cta-inner p{
+max-width:650px;margin:10px 0 0;
+color:#5f6f64;font-size:13px;line-height:1.8
+}
+footer{
+padding:38px 20px 20px;
+border-top:1px solid var(--line);background:white
+}
+.footer-grid{
+width:min(1160px,100%);margin:auto;
+display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:26px
+}
 footer h4{margin:0 0 10px;font-size:13px}
 footer p,footer a{color:#68766d;font-size:11px;line-height:1.8}
 .footer-links{display:grid;gap:4px}
-.copyright{width:min(1160px,100%);margin:23px auto 0;padding-top:15px;border-top:1px solid var(--line);color:#89958d;font-size:10px;line-height:1.8}
+.copyright{
+width:min(1160px,100%);margin:23px auto 0;
+padding-top:15px;border-top:1px solid var(--line);
+color:#89958d;font-size:10px;line-height:1.8
+}
+
 @media(max-width:900px){
-.links{display:none}.menu-btn{display:block}.nav-actions .nav-link{display:none}
+.links{display:none}
+.menu-btn{display:block}
+.nav-actions .nav-link{display:none}
 .hero{grid-template-columns:1fr;gap:25px;padding-top:32px}
 .app-card{grid-row:1;max-width:760px;width:100%;margin:auto}
 .hero-copy{grid-row:2;max-width:760px}
-.features{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}
+.features{grid-template-columns:1fr 1fr}
+.steps{grid-template-columns:1fr}
 }
+
 @media(max-width:600px){
 .container,.nav,.hero,.platform-strip,.content,.cta-band{width:calc(100% - 30px)}
-.nav{min-height:66px}.brand{font-size:19px}
+.nav{min-height:66px}
+.brand{font-size:19px}
 #installButton{min-height:38px;padding:7px 9px;font-size:10px}
+.install-icon{width:15px;height:15px}
 .language-select{max-width:83px;font-size:10px}
 .hero{padding:22px 0 30px;gap:24px}
 h1{font-size:clamp(38px,11vw,53px)}
 .hero-description{font-size:14px}
-.app-card{padding:12px;border-radius:20px}.tool-panel{padding:10px}
+.app-card{padding:12px;border-radius:20px}
+.tool-panel{padding:10px}
 .tabs{grid-template-columns:repeat(2,1fr)}
 .input-wrap{grid-template-columns:minmax(0,1fr) 43px;gap:7px}
-.input-wrap input,.paste-btn{height:46px}.paste-btn{width:43px}
+.input-wrap input,.paste-btn{height:46px}
+.paste-btn{width:43px}
 .controls{grid-template-columns:1fr}
 .platform-strip{grid-template-columns:1fr 1fr;gap:8px}
 .platform{padding:10px 8px;font-size:10px;gap:7px}
 .platform-symbol{width:25px;height:25px}
-.content{padding:45px 0}.features{grid-template-columns:1fr}
-.cta-band{margin-bottom:42px}.cta-inner{display:block;padding:23px 18px}
+.content{padding:45px 0}
+.features{grid-template-columns:1fr}
+.cta-band{margin-bottom:42px}
+.cta-inner{display:block;padding:23px 18px}
 .cta-inner .btn{width:100%;margin-top:16px}
 .footer-grid{grid-template-columns:1fr;gap:18px}
 }
@@ -228,7 +526,15 @@ h1{font-size:clamp(38px,11vw,53px)}
 <option value="es">Español</option>
 <option value="pt">Português</option>
 </select>
-<button class="btn btn-soft" id="installButton" type="button" data-i18n="install">📱 Installer</button>
+
+<button class="btn btn-soft install-button" id="installButton" type="button" data-i18n="install">
+<svg class="install-icon" viewBox="0 0 24 24" aria-hidden="true">
+<rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M10 18.5h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+<span>Installer</span>
+</button>
+
 <a href="#faq" class="btn btn-soft nav-link">FAQ</a>
 <a href="#telecharger" class="btn btn-primary nav-link" data-i18n="try">Essayer</a>
 </div>
@@ -310,6 +616,7 @@ h1{font-size:clamp(38px,11vw,53px)}
 <div class="tool-card" id="convertir">
 <div class="tool-heading"><span class="tool-icon">⇩</span><h3 data-i18n="convertTitle">Convertir une vidéo</h3></div>
 <p class="tool-description" data-i18n="convertDesc">Convertis une vidéo que tu possèdes ou que tu es autorisé à modifier en MP4, ou transforme son audio en MP3, M4A ou WAV.</p>
+
 <form id="convertForm">
 <label class="file-label" for="videoFile">
 <span data-i18n="chooseVideo">Choisir une vidéo</span>
@@ -327,7 +634,6 @@ h1{font-size:clamp(38px,11vw,53px)}
 <p class="status" id="convertStatus">Taille maximale : 500 Mo.</p>
 </form>
 </div>
-
 </div>
 </section>
 
@@ -344,6 +650,7 @@ h1{font-size:clamp(38px,11vw,53px)}
 <h2 data-i18n="featuresTitle">Des outils pratiques pour mieux gérer tes vidéos.</h2>
 <p data-i18n="featuresIntro">Multi Down rassemble des fonctions utiles pour consulter les informations accessibles de certains liens et convertir des fichiers personnels. Chaque outil est présenté simplement afin de faciliter son utilisation.</p>
 </div>
+
 <div class="features">
 <article class="feature">
 <div class="feature-icon">↗</div>
@@ -384,6 +691,7 @@ h1{font-size:clamp(38px,11vw,53px)}
 <h2 data-i18n="guideTitle">Comment utiliser Multi Down ?</h2>
 <p data-i18n="guideIntro">Les étapes ci-dessous expliquent comment utiliser les deux outils principaux du site : l'analyse de liens et la conversion de fichiers.</p>
 </div>
+
 <div class="steps">
 <div class="step-list">
 <div class="step"><div class="step-number">1</div><div><strong data-i18n="step1Title">Choisis ton outil</strong><span data-i18n="step1Desc">Colle un lien vidéo dans l'espace d'analyse ou sélectionne un fichier depuis ton appareil pour le convertir.</span></div></div>
@@ -391,6 +699,7 @@ h1{font-size:clamp(38px,11vw,53px)}
 <div class="step"><div class="step-number">3</div><div><strong data-i18n="step3Title">Lance le traitement</strong><span data-i18n="step3Desc">Clique sur le bouton correspondant et patiente. La durée dépend notamment de la taille du fichier et de la source.</span></div></div>
 <div class="step"><div class="step-number">4</div><div><strong data-i18n="step4Title">Récupère ton résultat</strong><span data-i18n="step4Desc">Lorsque le traitement aboutit, le fichier est transmis à ton navigateur. Consulte ensuite le dossier de téléchargements de ton appareil.</span></div></div>
 </div>
+
 <div class="preview">
 <div class="preview-card"><div class="preview-title" data-i18n="formatTitle">Les formats disponibles</div><div class="preview-line"></div><div class="preview-line short"></div></div>
 <div class="format-row">
@@ -409,6 +718,7 @@ h1{font-size:clamp(38px,11vw,53px)}
 <h2 data-i18n="tipsTitle">Bien choisir ses formats vidéo et audio.</h2>
 <p data-i18n="tipsIntro">Comprendre les formats aide à choisir une sortie adaptée à son appareil, à son usage et à la qualité recherchée.</p>
 </div>
+
 <div class="features">
 <article class="feature"><h3 data-i18n="tip1Title">Quand choisir MP4 ?</h3><p data-i18n="tip1Desc">Le MP4 est un format vidéo largement pris en charge par les téléphones, les ordinateurs et de nombreux logiciels. Il convient à la lecture et au partage de vidéos.</p></article>
 <article class="feature"><h3 data-i18n="tip2Title">MP3, M4A ou WAV ?</h3><p data-i18n="tip2Desc">Le MP3 est très répandu et facile à partager. Le M4A offre une autre option audio compressée. Le WAV est souvent choisi pour les travaux qui nécessitent un audio non compressé.</p></article>
@@ -425,6 +735,7 @@ h1{font-size:clamp(38px,11vw,53px)}
 <h2 data-i18n="faqTitle">Questions fréquentes sur Multi Down.</h2>
 <p data-i18n="faqIntro">Quelques réponses pour mieux comprendre les outils, les formats et les limites du service.</p>
 </div>
+
 <div class="faq">
 <details open><summary data-i18n="q1">Qu'est-ce que Multi Down ?</summary><p data-i18n="a1">Multi Down est un service indépendant qui propose des outils d'analyse de certains liens vidéo et de conversion de fichiers vidéo en formats courants.</p></details>
 <details><summary data-i18n="q2">Est-ce que tous les liens vidéo fonctionnent ?</summary><p data-i18n="a2">Non. La disponibilité dépend de la plateforme, de l'accès au contenu, des restrictions éventuelles et des possibilités techniques du service. Un lien reconnu ne garantit pas qu'un téléchargement sera possible.</p></details>
@@ -461,6 +772,7 @@ h1{font-size:clamp(38px,11vw,53px)}
 </a>
 <p data-i18n="footerIntro">Des outils en ligne pour consulter certaines informations vidéo et convertir des fichiers personnels.</p>
 </div>
+
 <div>
 <h4 data-i18n="footerTools">Outils et aide</h4>
 <div class="footer-links">
@@ -470,6 +782,7 @@ h1{font-size:clamp(38px,11vw,53px)}
 <a href="#faq">FAQ</a>
 </div>
 </div>
+
 <div>
 <h4 data-i18n="footerInfo">Informations légales</h4>
 <div class="footer-links">
@@ -480,6 +793,7 @@ h1{font-size:clamp(38px,11vw,53px)}
 </div>
 </div>
 </div>
+
 <div class="copyright">
 <p data-i18n="copyrightNotice">Multi Down est un service indépendant. Il n'est pas affilié à YouTube, TikTok, Facebook, Instagram ou Meta. Les utilisateurs sont responsables du respect des droits d'auteur et des conditions d'utilisation des plateformes.</p>
 <p>© 2026 Multi Down. <span data-i18n="rights">Tous droits réservés.</span></p>
@@ -492,7 +806,7 @@ h1{font-size:clamp(38px,11vw,53px)}
 const translations={
 fr:{
 navTool:"Outil",navPlatforms:"Plateformes",navHow:"Fonctionnement",navTips:"Conseils",
-install:"📱 Installer",try:"Essayer",eyebrow:"Un espace simple pour tes fichiers vidéo",
+install:"Installer",try:"Essayer",eyebrow:"Un espace simple pour tes fichiers vidéo",
 heroTitle:"Tes vidéos,<br><span>en toute simplicité.</span>",
 heroDesc:"Analyse les informations de certains liens vidéo compatibles et convertis tes fichiers personnels en formats vidéo ou audio courants.",
 start:"Commencer →",howWorks:"Comment ça marche",proof1:"Interface simple",proof2:"Mobile et ordinateur",proof3:"Sans inscription",
@@ -540,8 +854,9 @@ footerTools:"Outils et aide",footerInfo:"Informations légales",about:"À propos
 copyrightNotice:"Multi Down est un service indépendant. Il n'est pas affilié à YouTube, TikTok, Facebook, Instagram ou Meta. Les utilisateurs sont responsables du respect des droits d'auteur et des conditions d'utilisation des plateformes.",
 rights:"Tous droits réservés."
 },
+
 en:{
-navTool:"Tool",navPlatforms:"Platforms",navHow:"How it works",navTips:"Tips",install:"📱 Install",try:"Try it",
+navTool:"Tool",navPlatforms:"Platforms",navHow:"How it works",navTips:"Tips",install:"Install",try:"Try it",
 eyebrow:"A simple space for your video files",heroTitle:"Your videos,<br><span>made simple.</span>",
 heroDesc:"Check information available from compatible video links and convert your own files into common video or audio formats.",
 start:"Get started →",howWorks:"How it works",proof1:"Simple interface",proof2:"Mobile and desktop",proof3:"No sign-up",
@@ -585,8 +900,9 @@ ctaTitle:"A clear and practical video toolbox.",ctaDesc:"Explore Multi Down tool
 discoverTools:"Explore the tools",footerIntro:"Online tools to check selected video information and convert personal files.",footerTools:"Tools and help",footerInfo:"Legal information",
 about:"About",contact:"Contact",privacy:"Privacy",terms:"Terms of use",copyrightNotice:"Multi Down is an independent service and is not affiliated with YouTube, TikTok, Facebook, Instagram or Meta. Users are responsible for respecting copyright and platform terms.",rights:"All rights reserved."
 },
+
 es:{
-navTool:"Herramienta",navPlatforms:"Plataformas",navHow:"Funcionamiento",navTips:"Consejos",install:"📱 Instalar",try:"Probar",
+navTool:"Herramienta",navPlatforms:"Plataformas",navHow:"Funcionamiento",navTips:"Consejos",install:"Instalar",try:"Probar",
 eyebrow:"Un espacio sencillo para tus archivos de vídeo",heroTitle:"Tus vídeos,<br><span>de forma sencilla.</span>",
 heroDesc:"Consulta información de algunos enlaces compatibles y convierte tus archivos en formatos habituales de vídeo o audio.",
 start:"Comenzar →",howWorks:"Cómo funciona",proof1:"Interfaz sencilla",proof2:"Móvil y ordenador",proof3:"Sin registro",
@@ -630,8 +946,9 @@ ctaTitle:"Herramientas de vídeo claras y prácticas.",ctaDesc:"Utiliza Multi Do
 discoverTools:"Ver herramientas",footerIntro:"Herramientas en línea para consultar información y convertir archivos.",footerTools:"Herramientas y ayuda",footerInfo:"Información legal",
 about:"Acerca de",contact:"Contacto",privacy:"Privacidad",terms:"Condiciones de uso",copyrightNotice:"Multi Down es independiente y no está afiliado a YouTube, TikTok, Facebook, Instagram ni Meta. Los usuarios son responsables de respetar los derechos de autor.",rights:"Todos los derechos reservados."
 },
+
 pt:{
-navTool:"Ferramenta",navPlatforms:"Plataformas",navHow:"Funcionamento",navTips:"Dicas",install:"📱 Instalar",try:"Experimentar",
+navTool:"Ferramenta",navPlatforms:"Plataformas",navHow:"Funcionamento",navTips:"Dicas",install:"Instalar",try:"Experimentar",
 eyebrow:"Um espaço simples para os teus ficheiros de vídeo",heroTitle:"Os teus vídeos,<br><span>com simplicidade.</span>",
 heroDesc:"Consulta informações de alguns links compatíveis e converte os teus ficheiros para formatos comuns de vídeo ou áudio.",
 start:"Começar →",howWorks:"Como funciona",proof1:"Interface simples",proof2:"Telemóvel e computador",proof3:"Sem registo",
@@ -675,8 +992,9 @@ ctaTitle:"Ferramentas de vídeo claras e práticas.",ctaDesc:"Utiliza o Multi Do
 discoverTools:"Ver ferramentas",footerIntro:"Ferramentas online para consultar informações e converter ficheiros.",footerTools:"Ferramentas e ajuda",footerInfo:"Informações legais",
 about:"Sobre",contact:"Contacto",privacy:"Privacidade",terms:"Termos de utilização",copyrightNotice:"O Multi Down é independente e não está afiliado ao YouTube, TikTok, Facebook, Instagram ou Meta. Os utilizadores são responsáveis pelo respeito dos direitos de autor.",rights:"Todos os direitos reservados."
 },
+
 ar:{
-navTool:"الأداة",navPlatforms:"المنصات",navHow:"طريقة الاستخدام",navTips:"نصائح",install:"📱 تثبيت",try:"جرّب",
+navTool:"الأداة",navPlatforms:"المنصات",navHow:"طريقة الاستخدام",navTips:"نصائح",install:"تثبيت",try:"جرّب",
 eyebrow:"مساحة بسيطة لملفات الفيديو",heroTitle:"فيديوهاتك،<br><span>بكل سهولة.</span>",
 heroDesc:"اعرض المعلومات المتاحة لبعض الروابط المتوافقة وحوّل ملفاتك إلى صيغ فيديو أو صوت شائعة.",
 start:"ابدأ الآن ←",howWorks:"كيف يعمل",proof1:"واجهة بسيطة",proof2:"الهاتف والحاسوب",proof3:"بدون تسجيل",
@@ -722,25 +1040,60 @@ about:"من نحن",contact:"اتصل بنا",privacy:"الخصوصية",terms:"
 }
 };
 
+let currentLanguage="fr";
+
 function setLanguage(lang){
 const dict=translations[lang]||translations.fr;
-document.documentElement.lang=lang;
-document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+currentLanguage=translations[lang]?lang:"fr";
+
+document.documentElement.lang=currentLanguage;
+document.documentElement.dir=currentLanguage==="ar"?"rtl":"ltr";
+
 document.querySelectorAll("[data-i18n]").forEach(function(el){
 const key=el.dataset.i18n;
-if(dict[key])el.innerHTML=dict[key];
+if(!dict[key])return;
+
+if(el.id==="installButton"){
+const label=el.querySelector("span");
+if(label)label.textContent=dict[key];
+}else{
+el.innerHTML=dict[key];
+}
 });
+
 const input=document.getElementById("videoUrl");
 const placeholders={
-fr:"Colle ton lien vidéo ici...",en:"Paste your video link here...",
-es:"Pega aquí el enlace del vídeo...",pt:"Cola aqui o link do vídeo...",
+fr:"Colle ton lien vidéo ici...",
+en:"Paste your video link here...",
+es:"Pega aquí el enlace del vídeo...",
+pt:"Cola aqui o link do vídeo...",
 ar:"ألصق رابط الفيديو هنا..."
 };
-input.placeholder=placeholders[lang]||placeholders.fr;
-localStorage.setItem("multidown-language",lang);
+
+if(input)input.placeholder=placeholders[currentLanguage]||placeholders.fr;
+
+const convertStatus=document.getElementById("convertStatus");
+if(convertStatus){
+const limits={
+fr:"Taille maximale : 500 Mo.",
+en:"Maximum size: 500 MB.",
+es:"Tamaño máximo: 500 MB.",
+pt:"Tamanho máximo: 500 MB.",
+ar:"الحجم الأقصى: 500 ميغابايت."
+};
+convertStatus.textContent=limits[currentLanguage];
 }
+
+try{
+localStorage.setItem("multidown-language",currentLanguage);
+}catch(_){}
+}
+
 const languageSelect=document.getElementById("languageSelect");
-languageSelect.addEventListener("change",function(){setLanguage(this.value)});
+languageSelect.addEventListener("change",function(){
+setLanguage(this.value);
+});
+
 try{
 const savedLanguage=localStorage.getItem("multidown-language");
 if(savedLanguage&&translations[savedLanguage]){
@@ -749,116 +1102,290 @@ setLanguage(savedLanguage);
 }
 }catch(_){}
 
-function afficherErreur(message){
+function message(key){
+const messages={
+fr:{
+analysisError:"Analyse indisponible",
+information:"Information",
+pasteSuccess:"Lien ajouté avec succès",
+pasteReady:"Tu peux maintenant analyser le lien.",
+pasteError:"Impossible de coller le lien",
+pasteManual:"Copie le lien puis colle-le manuellement dans le champ.",
+analyzing:"Analyse en cours…",
+checking:"Le serveur vérifie le lien. Patiente un instant.",
+analysisFailed:"Analyse impossible pour ce lien.",
+directVideo:"Vidéo MP4 détectée",
+directInfo:"Le lien direct a été vérifié. Les possibilités de téléchargement dépendent de la source.",
+download:"Télécharger la vidéo",
+preparing:"Préparation…",
+serverPreparing:"Le serveur prépare ton fichier. Patiente…",
+downloadSuccess:"Fichier transmis au navigateur. Vérifie tes téléchargements.",
+downloadFailed:"Le téléchargement n'a pas pu aboutir.",
+chooseQuality:"Choisis une qualité vidéo disponible.",
+loadingQualities:"Chargement des qualités…",
+searchingQualities:"Recherche des qualités vidéo disponibles…",
+noQualities:"Aucune qualité vidéo disponible",
+noQualityInfo:"Aucune qualité vidéo n'a été signalée par cette source.",
+qualityReady:" qualité(s) vidéo disponible(s). Choisis une qualité puis lance le téléchargement.",
+qualityError:"Qualités indisponibles",
+convertChoose:"Choisis d’abord une vidéo.",
+fileTooLarge:"Ce fichier dépasse la limite de 500 Mo.",
+converting:"Conversion…",
+conversionProgress:"Conversion en cours. Garde cette page ouverte…",
+conversionFailed:"La conversion a échoué.",
+conversionSuccess:"Conversion terminée ! Ton fichier a été transmis au navigateur.",
+convertButton:"Convertir"
+},
+en:{
+analysisError:"Analysis unavailable",information:"Information",
+pasteSuccess:"Link added successfully",pasteReady:"You can now analyze the link.",
+pasteError:"Unable to paste the link",pasteManual:"Copy the link and paste it manually.",
+analyzing:"Analyzing…",checking:"The server is checking the link. Please wait.",
+analysisFailed:"Unable to analyze this link.",directVideo:"MP4 video detected",
+directInfo:"The direct link was checked. Download availability depends on the source.",
+download:"Download video",preparing:"Preparing…",
+serverPreparing:"The server is preparing your file. Please wait.",
+downloadSuccess:"File sent to your browser. Check your downloads.",
+downloadFailed:"The download could not be completed.",
+chooseQuality:"Choose an available video quality.",
+loadingQualities:"Loading qualities…",searchingQualities:"Searching for available video qualities…",
+noQualities:"No video quality available",noQualityInfo:"No video quality was reported by this source.",
+qualityReady:" video quality option(s) available. Choose one and download.",
+qualityError:"Qualities unavailable",convertChoose:"Choose a video first.",
+fileTooLarge:"This file exceeds the 500 MB limit.",
+converting:"Converting…",conversionProgress:"Conversion in progress. Keep this page open…",
+conversionFailed:"Conversion failed.",
+conversionSuccess:"Conversion complete! Your file was sent to the browser.",
+convertButton:"Convert"
+},
+es:{
+analysisError:"Análisis no disponible",information:"Información",
+pasteSuccess:"Enlace añadido correctamente",pasteReady:"Ya puedes analizar el enlace.",
+pasteError:"No se pudo pegar el enlace",pasteManual:"Copia el enlace y pégalo manualmente.",
+analyzing:"Analizando…",checking:"El servidor está comprobando el enlace. Espera.",
+analysisFailed:"No se pudo analizar este enlace.",directVideo:"Vídeo MP4 detectado",
+directInfo:"Se ha comprobado el enlace directo. La descarga depende de la fuente.",
+download:"Descargar vídeo",preparing:"Preparando…",
+serverPreparing:"El servidor está preparando tu archivo. Espera.",
+downloadSuccess:"Archivo enviado al navegador. Revisa tus descargas.",
+downloadFailed:"No se pudo completar la descarga.",
+chooseQuality:"Elige una calidad de vídeo disponible.",
+loadingQualities:"Cargando calidades…",searchingQualities:"Buscando calidades de vídeo disponibles…",
+noQualities:"No hay calidades disponibles",noQualityInfo:"La fuente no ha indicado calidades de vídeo.",
+qualityReady:" opción(es) de calidad disponibles. Elige una y descarga.",
+qualityError:"Calidades no disponibles",convertChoose:"Primero elige un vídeo.",
+fileTooLarge:"El archivo supera el límite de 500 MB.",
+converting:"Convirtiendo…",conversionProgress:"Conversión en curso. Mantén esta página abierta…",
+conversionFailed:"La conversión ha fallado.",
+conversionSuccess:"¡Conversión terminada! El archivo se envió al navegador.",
+convertButton:"Convertir"
+},
+pt:{
+analysisError:"Análise indisponível",information:"Informação",
+pasteSuccess:"Link adicionado com sucesso",pasteReady:"Já podes analisar o link.",
+pasteError:"Não foi possível colar o link",pasteManual:"Copia o link e cola-o manualmente.",
+analyzing:"A analisar…",checking:"O servidor está a verificar o link. Aguarda.",
+analysisFailed:"Não foi possível analisar este link.",directVideo:"Vídeo MP4 detetado",
+directInfo:"O link direto foi verificado. A transferência depende da fonte.",
+download:"Descarregar vídeo",preparing:"A preparar…",
+serverPreparing:"O servidor está a preparar o ficheiro. Aguarda.",
+downloadSuccess:"Ficheiro enviado para o navegador. Verifica as transferências.",
+downloadFailed:"Não foi possível concluir a transferência.",
+chooseQuality:"Escolhe uma qualidade de vídeo disponível.",
+loadingQualities:"A carregar qualidades…",searchingQualities:"A procurar qualidades de vídeo disponíveis…",
+noQualities:"Nenhuma qualidade disponível",noQualityInfo:"A fonte não indicou qualidades de vídeo.",
+qualityReady:" opção(ões) de qualidade disponível(is). Escolhe uma e transfere.",
+qualityError:"Qualidades indisponíveis",convertChoose:"Escolhe primeiro um vídeo.",
+fileTooLarge:"O ficheiro excede o limite de 500 MB.",
+converting:"A converter…",conversionProgress:"Conversão em curso. Mantém esta página aberta…",
+conversionFailed:"A conversão falhou.",
+conversionSuccess:"Conversão concluída! O ficheiro foi enviado para o navegador.",
+convertButton:"Converter"
+},
+ar:{
+analysisError:"التحليل غير متاح",information:"معلومات",
+pasteSuccess:"تمت إضافة الرابط بنجاح",pasteReady:"يمكنك الآن تحليل الرابط.",
+pasteError:"تعذر لصق الرابط",pasteManual:"انسخ الرابط والصقه يدوياً.",
+analyzing:"جارٍ التحليل…",checking:"يتحقق الخادم من الرابط. يرجى الانتظار.",
+analysisFailed:"تعذر تحليل هذا الرابط.",directVideo:"تم اكتشاف فيديو MP4",
+directInfo:"تم التحقق من الرابط المباشر. يعتمد التنزيل على المصدر.",
+download:"تنزيل الفيديو",preparing:"جارٍ التحضير…",
+serverPreparing:"يقوم الخادم بإعداد الملف. يرجى الانتظار.",
+downloadSuccess:"تم إرسال الملف إلى المتصفح. تحقق من التنزيلات.",
+downloadFailed:"تعذر إكمال التنزيل.",
+chooseQuality:"اختر جودة فيديو متاحة.",
+loadingQualities:"جارٍ تحميل الجودات…",searchingQualities:"جارٍ البحث عن جودات الفيديو المتاحة…",
+noQualities:"لا توجد جودة فيديو متاحة",noQualityInfo:"لم يقدم هذا المصدر أي جودة فيديو.",
+qualityReady:" جودة متاحة. اختر واحدة وابدأ التنزيل.",
+qualityError:"الجودات غير متاحة",convertChoose:"اختر فيديو أولاً.",
+fileTooLarge:"يتجاوز الملف الحد الأقصى البالغ 500 ميغابايت.",
+converting:"جارٍ التحويل…",conversionProgress:"التحويل جارٍ. أبقِ الصفحة مفتوحة…",
+conversionFailed:"فشل التحويل.",
+conversionSuccess:"اكتمل التحويل! تم إرسال الملف إلى المتصفح.",
+convertButton:"تحويل"
+}
+};
+return (messages[currentLanguage]||messages.fr)[key]||messages.fr[key]||key;
+}
+
+function afficherErreur(messageText){
 const box=document.getElementById("resultBox");
-document.getElementById("platformBadge").textContent="Information";
-document.getElementById("resultName").textContent="Analyse indisponible";
-document.getElementById("resultMessage").textContent=message;
+document.getElementById("platformBadge").textContent=message("information");
+document.getElementById("resultName").textContent=message("analysisError");
+document.getElementById("resultMessage").textContent=messageText;
 box.classList.add("show");
 }
+
 function nettoyerAnciensResultats(){
 ["youtubePreview","tiktokPreview","metaPreview","guideMessage","dynamicDownload"].forEach(function(id){
-const el=document.getElementById(id);if(el)el.remove();
+const el=document.getElementById(id);
+if(el)el.remove();
 });
 document.getElementById("remoteOptions").classList.remove("show");
 }
+
 function telechargerBlob(blob,filename){
 if(!blob||!blob.size)throw new Error("Le fichier reçu est vide.");
 const objectUrl=URL.createObjectURL(blob);
 const link=document.createElement("a");
-link.href=objectUrl;link.download=filename;
-document.body.appendChild(link);link.click();link.remove();
+link.href=objectUrl;
+link.download=filename;
+document.body.appendChild(link);
+link.click();
+link.remove();
 setTimeout(function(){URL.revokeObjectURL(objectUrl)},60000);
 }
+
 async function lireErreur(response,defaultMessage){
-let message=defaultMessage;
+let errorMessage=defaultMessage;
 try{
 const data=await response.json();
-if(data&&data.error)message=data.error;
-else if(data&&data.message)message=data.message;
+if(data&&data.error)errorMessage=data.error;
+else if(data&&data.message)errorMessage=data.message;
 }catch(_){}
-return message;
+return errorMessage;
 }
+
 function ajouterOption(select,value,label){
 const option=document.createElement("option");
-option.value=String(value);option.textContent=label;select.appendChild(option);
+option.value=String(value);
+option.textContent=label;
+select.appendChild(option);
 }
+
 async function telechargerFichierDistant(){
 const button=document.getElementById("remoteVideoButton");
-const original=button.textContent;
 const url=document.getElementById("videoUrl").value.trim();
 const formatId=document.getElementById("remoteVideoFormat").value;
 const status=document.getElementById("remoteStatus");
-if(!url||!formatId){status.textContent="Choisis une qualité vidéo disponible.";return}
+
+if(!url||!formatId){
+status.textContent=message("chooseQuality");
+return;
+}
+
 const params=new URLSearchParams();
 params.set("url",url);
 params.set("type","video");
 params.set("formatId",formatId);
-button.disabled=true;button.textContent="Préparation…";
-status.textContent="Le serveur prépare ton fichier. Patiente…";
+
+button.disabled=true;
+button.textContent=message("preparing");
+status.textContent=message("serverPreparing");
+
 try{
 const response=await fetch("/api/media/remote/download?"+params.toString(),{
-method:"GET",credentials:"same-origin"
+method:"GET",
+credentials:"same-origin"
 });
+
 const contentType=response.headers.get("content-type")||"";
 if(!response.ok||contentType.includes("application/json")){
-throw new Error(await lireErreur(response,"Le téléchargement n'a pas pu aboutir."));
+throw new Error(await lireErreur(response,message("downloadFailed")));
 }
+
 const blob=await response.blob();
 telechargerBlob(blob,"multidown-video.mp4");
-status.textContent="Fichier transmis au navigateur. Vérifie tes téléchargements.";
+status.textContent=message("downloadSuccess");
+
 }catch(error){
-status.textContent=error.message||"Erreur pendant le téléchargement.";
+status.textContent=error.message||message("downloadFailed");
 }finally{
-button.disabled=false;button.textContent=original;
+button.disabled=false;
+button.textContent=translations[currentLanguage].downloadVideo;
 }
 }
+
 async function analyserOptionsDistantes(url){
 const box=document.getElementById("remoteOptions");
 const select=document.getElementById("remoteVideoFormat");
 const button=document.getElementById("remoteVideoButton");
 const status=document.getElementById("remoteStatus");
+
 box.classList.add("show");
-select.innerHTML="<option value=''>Chargement des qualités…</option>";
-select.disabled=true;button.disabled=true;
-status.textContent="Recherche des qualités vidéo disponibles…";
+select.innerHTML="";
+ajouterOption(select,"",message("loadingQualities"));
+select.disabled=true;
+button.disabled=true;
+status.textContent=message("searchingQualities");
+
 try{
 const response=await fetch("/api/media/remote/info",{
-method:"POST",headers:{"Content-Type":"application/json"},
-credentials:"same-origin",body:JSON.stringify({url:url})
+method:"POST",
+headers:{"Content-Type":"application/json"},
+credentials:"same-origin",
+body:JSON.stringify({url:url})
 });
+
 let data;
-try{data=await response.json()}catch(_){throw new Error("Réponse illisible pendant la recherche des options.")}
+try{
+data=await response.json();
+}catch(_){
+throw new Error("Réponse illisible pendant la recherche des options.");
+}
+
 if(!response.ok||!data||data.ok!==true){
 throw new Error(data?.error||"Les options vidéo n'ont pas pu être récupérées.");
 }
+
 const qualities=Array.isArray(data.qualities)?data.qualities:[];
 select.innerHTML="";
+
 qualities.forEach(function(item){
 if(!item||item.formatId===undefined||item.formatId===null)return;
+
 let label=item.resolution||(item.height?item.height+"p":"Qualité disponible");
+
 if(item.extension)label+=" · "+item.extension.toUpperCase();
 if(item.fps)label+=" · "+item.fps+" fps";
+
 if(item.filesize){
 const size=(Number(item.filesize)/1024/1024).toFixed(1);
 if(Number.isFinite(Number(size)))label+=" · "+size+" Mo";
 }
-if(item.hasAudio)label+=" · Audio inclus";
+
 ajouterOption(select,item.formatId,label);
 });
+
 if(!select.options.length){
-ajouterOption(select,"","Aucune qualité vidéo disponible");
-status.textContent="Aucune qualité vidéo n'a été signalée par cette source.";
-select.disabled=true;button.disabled=true;return false;
+ajouterOption(select,"",message("noQualities"));
+status.textContent=message("noQualityInfo");
+select.disabled=true;
+button.disabled=true;
+return false;
 }
+
 select.disabled=false;
 button.disabled=false;
-status.textContent=qualities.length+" qualité(s) vidéo disponible(s). Choisis une qualité puis lance le téléchargement.";
+status.textContent=qualities.length+message("qualityReady");
 return true;
+
 }catch(error){
-select.innerHTML="<option value=''>Qualités indisponibles</option>";
-select.disabled=true;button.disabled=true;
-status.textContent=error.message||"Impossible de récupérer les options vidéo.";
+select.innerHTML="";
+ajouterOption(select,"",message("qualityError"));
+select.disabled=true;
+button.disabled=true;
+status.textContent=error.message||message("qualityError");
 return false;
 }
 }
@@ -872,102 +1399,130 @@ const pasteButton=document.getElementById("pasteButton");
 
 pasteButton.addEventListener("click",async function(){
 try{
-if(!navigator.clipboard||!navigator.clipboard.readText)throw new Error("Presse-papiers indisponible.");
+if(!navigator.clipboard||!navigator.clipboard.readText){
+throw new Error("Presse-papiers indisponible.");
+}
+
 const copied=await navigator.clipboard.readText();
+
 if(!copied.trim())throw new Error("Ton presse-papiers est vide.");
-input.value=copied.trim();input.focus();
-document.getElementById("platformBadge").textContent="Lien collé";
-document.getElementById("resultName").textContent="Lien ajouté avec succès";
-document.getElementById("resultMessage").textContent="Tu peux maintenant analyser le lien.";
+
+input.value=copied.trim();
+input.focus();
+
+document.getElementById("platformBadge").textContent=message("information");
+document.getElementById("resultName").textContent=message("pasteSuccess");
+document.getElementById("resultMessage").textContent=message("pasteReady");
 resultBox.classList.add("show");
+
 }catch(_){
-document.getElementById("platformBadge").textContent="Information";
-document.getElementById("resultName").textContent="Impossible de coller le lien";
-document.getElementById("resultMessage").textContent="Copie le lien puis colle-le manuellement dans le champ.";
+document.getElementById("platformBadge").textContent=message("information");
+document.getElementById("resultName").textContent=message("pasteError");
+document.getElementById("resultMessage").textContent=message("pasteManual");
 resultBox.classList.add("show");
 }
 });
 
 form.addEventListener("submit",async function(event){
 event.preventDefault();
+
 const url=input.value.trim();
 if(!url)return;
+
 nettoyerAnciensResultats();
 resultBox.classList.add("show");
+
 document.getElementById("platformBadge").textContent="Multi Down";
-document.getElementById("resultName").textContent="Analyse en cours…";
-document.getElementById("resultMessage").textContent="Le serveur vérifie le lien. Patiente un instant.";
-analyzeButton.disabled=true;analyzeButton.textContent="Analyse…";
+document.getElementById("resultName").textContent=message("analyzing");
+document.getElementById("resultMessage").textContent=message("checking");
+
+analyzeButton.disabled=true;
+analyzeButton.textContent=message("analyzing");
+
 try{
 const response=await fetch("/api/info",{
-method:"POST",headers:{"Content-Type":"application/json"},
-credentials:"same-origin",body:JSON.stringify({url:url})
+method:"POST",
+headers:{"Content-Type":"application/json"},
+credentials:"same-origin",
+body:JSON.stringify({url:url})
 });
+
 let data;
-try{data=await response.json()}catch(_){throw new Error("Le serveur a renvoyé une réponse illisible.")}
-if(!response.ok||!data||data.ok!==true){
-throw new Error((data&&data.error)||"Analyse impossible pour ce lien.");
+try{
+data=await response.json();
+}catch(_){
+throw new Error("Le serveur a renvoyé une réponse illisible.");
 }
+
+if(!response.ok||!data||data.ok!==true){
+throw new Error((data&&data.error)||message("analysisFailed"));
+}
+
 document.getElementById("platformBadge").textContent=data.platform||"Lien reconnu";
+
 const platform=data.platform||"";
 const video=data.video||{};
+
 if(platform==="Lien direct MP4"){
-document.getElementById("resultName").textContent="Vidéo MP4 détectée";
-document.getElementById("resultMessage").textContent="Le lien direct a été vérifié. Les possibilités de téléchargement dépendent de la source.";
+document.getElementById("resultName").textContent=message("directVideo");
+document.getElementById("resultMessage").textContent=message("directInfo");
+
 if(data.downloadAvailable===true&&typeof data.downloadUrl==="string"&&data.downloadUrl.startsWith("/api/download-direct?")){
 const button=document.createElement("button");
-button.type="button";button.id="dynamicDownload";button.className="btn btn-primary";
-button.style.width="100%";button.style.marginTop="12px";button.textContent="⬇ Télécharger la vidéo";
+button.type="button";
+button.id="dynamicDownload";
+button.className="btn btn-primary";
+button.style.width="100%";
+button.style.marginTop="12px";
+button.textContent="⬇ "+message("download");
+
 button.addEventListener("click",async function(){
 button.disabled=true;
+
 try{
 const r=await fetch(data.downloadUrl,{credentials:"same-origin"});
 const type=r.headers.get("content-type")||"";
-if(!r.ok||type.includes("application/json"))throw new Error(await lireErreur(r,"Téléchargement impossible."));
+
+if(!r.ok||type.includes("application/json")){
+throw new Error(await lireErreur(r,message("downloadFailed")));
+}
+
 telechargerBlob(await r.blob(),"multidown.mp4");
-}catch(e){afficherErreur(e.message)}finally{button.disabled=false}
+
+}catch(e){
+afficherErreur(e.message);
+}finally{
+button.disabled=false;
+}
 });
+
 resultBox.appendChild(button);
 }
+
 }else if(["YouTube","TikTok","Facebook","Instagram"].includes(platform)){
+
 document.getElementById("resultName").textContent=video.title||("Vidéo "+platform);
-let message="";
-if(platform==="YouTube"){
-message="Chaîne : "+(video.channel||"Non disponible")+". Les informations accessibles ont été récupérées. Les options de téléchargement dépendent de la source et des restrictions applicables.";
-}else{
-message=(video.authorName?"Créateur : "+video.authorName+". ":"")+"Lien reconnu. Consulte les qualités vidéo disponibles ci-dessous.";
-}
-document.getElementById("resultMessage").textContent=message;
-if(video.thumbnail){
-const preview=document.createElement("div");
-preview.id=platform==="YouTube"?"youtubePreview":platform==="TikTok"?"tiktokPreview":"metaPreview";
-preview.style.marginTop="13px";
-const image=document.createElement("img");
-image.src=video.thumbnail;image.alt="Miniature de la vidéo";image.loading="lazy";
-image.style.width="100%";image.style.maxWidth="320px";image.style.borderRadius="11px";
-preview.appendChild(image);
-const link=document.createElement("a");
-link.href=url;link.target="_blank";link.rel="noopener noreferrer";
-link.className="original-link";link.textContent="Ouvrir la publication sur "+platform+" ↗";
-preview.appendChild(link);
-resultBox.appendChild(preview);
-}
+
+document.getElementById("resultMessage").textContent=
+platform==="YouTube"
+?"Informations YouTube récupérées. Choisis une qualité vidéo si elle est disponible."
+:"Lien reconnu. Choisis une qualité vidéo si elle est disponible.";
+
+/* Après l'analyse, seules la qualité vidéo et l'action de téléchargement sont affichées. */
 await analyserOptionsDistantes(url);
+
 }else{
 document.getElementById("resultName").textContent=data.message||"Lien analysé";
 document.getElementById("resultMessage").textContent="Les informations et possibilités disponibles dépendent de la source.";
+
 if(data.remoteOptions)await analyserOptionsDistantes(url);
 }
-if(data.downloadGuide){
-const guide=document.createElement("p");
-guide.id="guideMessage";guide.className="result-message";
-guide.style.marginTop="12px";guide.textContent=data.downloadGuide;
-resultBox.appendChild(guide);
-}
+
 }catch(error){
 afficherErreur(error.message||"Impossible de joindre le serveur. Vérifie ta connexion.");
 }finally{
-analyzeButton.disabled=false;analyzeButton.textContent="Analyser le lien";
+analyzeButton.disabled=false;
+analyzeButton.textContent=translations[currentLanguage].analyze;
 }
 });
 
@@ -981,36 +1536,66 @@ const convertStatus=document.getElementById("convertStatus");
 
 convertForm.addEventListener("submit",async function(event){
 event.preventDefault();
+
 const file=videoFile.files&&videoFile.files[0];
-if(!file){convertStatus.textContent="Choisis d’abord une vidéo.";return}
-if(file.size>500*1024*1024){convertStatus.textContent="Ce fichier dépasse la limite de 500 Mo.";return}
+
+if(!file){
+convertStatus.textContent=message("convertChoose");
+return;
+}
+
+/* Limite réelle : 500 Mo */
+if(file.size>500*1024*1024){
+convertStatus.textContent=message("fileTooLarge");
+return;
+}
+
 const format=convertFormat.value;
 const formData=new FormData();
 formData.append("video",file);
-convertButton.disabled=true;convertButton.textContent="Conversion…";
-convertStatus.textContent="Conversion en cours. Garde cette page ouverte…";
+
+convertButton.disabled=true;
+convertButton.textContent=message("converting");
+convertStatus.textContent=message("conversionProgress");
+
 try{
-const response=await fetch("/api/convert/"+encodeURIComponent(format),{method:"POST",body:formData});
-if(!response.ok)throw new Error(await lireErreur(response,"La conversion a échoué."));
+const response=await fetch("/api/convert/"+encodeURIComponent(format),{
+method:"POST",
+body:formData
+});
+
+if(!response.ok){
+throw new Error(await lireErreur(response,message("conversionFailed")));
+}
+
 const blob=await response.blob();
-const baseName=file.name.replace(/\.[^/.]+$/,"").replace(/[^\w\-]+/g,"_")||"multidown";
+
+/* Correction de l'extraction du nom de fichier */
+const baseName=file.name
+.replace(/\.[^/.]+$/,"")
+.replace(/[^\w-]+/g,"_")||"multidown";
+
 telechargerBlob(blob,baseName+"."+format);
-convertStatus.textContent="Conversion terminée ! Ton fichier "+format.toUpperCase()+" a été transmis au navigateur.";
+convertStatus.textContent=message("conversionSuccess");
+
 }catch(error){
-convertStatus.textContent=error.message||"Erreur pendant la conversion.";
+convertStatus.textContent=error.message||message("conversionFailed");
 }finally{
-convertButton.disabled=false;convertButton.textContent="Convertir";
+convertButton.disabled=false;
+convertButton.textContent=translations[currentLanguage].convert;
 }
 });
 
 const menuButton=document.getElementById("menuBtn");
 const mobilePanel=document.getElementById("mobilePanel");
+
 if(menuButton&&mobilePanel){
 menuButton.addEventListener("click",function(){
 const open=mobilePanel.classList.toggle("open");
 menuButton.setAttribute("aria-expanded",String(open));
 menuButton.setAttribute("aria-label",open?"Fermer le menu":"Ouvrir le menu");
 });
+
 mobilePanel.querySelectorAll("a").forEach(function(link){
 link.addEventListener("click",function(){
 mobilePanel.classList.remove("open");
@@ -1019,12 +1604,16 @@ menuButton.setAttribute("aria-expanded","false");
 });
 }
 }
+
 if(document.readyState==="loading"){
 document.addEventListener("DOMContentLoaded",initialiserMultiDown,{once:true});
-}else{initialiserMultiDown()}
+}else{
+initialiserMultiDown();
+}
 
 let deferredInstallPrompt=null;
 const installButton=document.getElementById("installButton");
+
 if("serviceWorker" in navigator){
 window.addEventListener("load",function(){
 navigator.serviceWorker.register("/service-worker.js").catch(function(error){
@@ -1032,23 +1621,29 @@ console.error("Service Worker :",error);
 });
 });
 }
+
 window.addEventListener("beforeinstallprompt",function(event){
-event.preventDefault();deferredInstallPrompt=event;
+event.preventDefault();
+deferredInstallPrompt=event;
 });
+
 if(installButton){
 installButton.addEventListener("click",async function(){
 if(!deferredInstallPrompt){
 alert("Pour installer Multi Down sur iPhone : ouvre cette page dans Safari, appuie sur Partager, puis sur Ajouter à l’écran d’accueil. Sur Android, consulte le menu de ton navigateur.");
 return;
 }
+
 deferredInstallPrompt.prompt();
 await deferredInstallPrompt.userChoice;
 deferredInstallPrompt=null;
 });
 }
+
 window.addEventListener("appinstalled",function(){
 if(installButton)installButton.hidden=true;
 });
 </script>
+
 </body>
 </html>
