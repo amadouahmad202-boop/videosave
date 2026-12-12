@@ -166,9 +166,13 @@ header {
 .transcription-actions button {flex:1;min-width:130px}
 .status {color:var(--muted);font-size:13px;margin-top:12px;min-height:20px}
 
+/* Espace de 44 px avant la conversion */
 .convert-section {
-  padding:70px 0;background:#050505;
-  border-top:1px solid #1d1d1d;border-bottom:1px solid #1d1d1d;
+  margin-top:44px;
+  padding:70px 0;
+  background:#050505;
+  border-top:1px solid #1d1d1d;
+  border-bottom:1px solid #1d1d1d;
 }
 .convert-card {
   max-width:700px;margin:auto;padding:25px;background:#0c0c0c;
@@ -177,8 +181,8 @@ header {
 .convert-card h2 {font-family:Manrope,sans-serif;font-size:27px;margin-bottom:8px}
 .convert-card>p {color:var(--muted);font-size:14px;margin-bottom:22px}
 .file-input {
-  width:100%;color:#bbb;background:#111;border:1px solid #333;
-  border-radius:11px;padding:12px;margin-bottom:18px;
+  display:block;width:100%;color:#bbb;background:#111;
+  border:1px solid #333;border-radius:11px;padding:12px;margin-bottom:18px;
 }
 .convert-select {margin-bottom:14px}
 .convert-button {width:100%;background:var(--blue)}
@@ -200,9 +204,7 @@ details {background:#0b0b0b;border:1px solid #292929;border-radius:12px;padding:
 summary {font-weight:700;cursor:pointer}
 details p {color:var(--muted);font-size:14px;margin-top:12px}
 
-/* Emplacements AdSense préparés.
-   Ils restent masqués tant que le compte n'est pas approuvé
-   et que les identifiants data-ad-slot ne sont pas disponibles. */
+/* Emplacements AdSense masqués jusqu'à approbation */
 .ad-placement {
   display:none;
   width:100%;
@@ -300,11 +302,11 @@ footer {padding:40px 0 25px;border-top:1px solid #252525;background:#050505}
     </div>
   </section>
 
-  <!-- Espace publicitaire haut : à activer après approbation AdSense. -->
   <div class="container">
     <div class="ad-placement" id="ad-header" aria-label="Publicité"></div>
   </div>
 
+  <!-- Outil de téléchargement placé directement sous le titre principal -->
   <section class="tool-section" id="outil">
     <div class="container">
       <div class="section-heading">
@@ -333,6 +335,7 @@ footer {padding:40px 0 25px;border-top:1px solid #252525;background:#050505}
           <div class="platform-badge" id="platformBadge">Multi Down</div>
           <div class="result-name" id="resultName"></div>
           <div class="result-message" id="resultMessage"></div>
+
           <div class="remote-options" id="remoteOptions">
             <label class="quality-label" for="remoteVideoFormat" data-i18n="videoQuality">Qualité vidéo</label>
             <select class="quality-select" id="remoteVideoFormat" disabled>
@@ -340,6 +343,7 @@ footer {padding:40px 0 25px;border-top:1px solid #252525;background:#050505}
             </select>
             <button class="btn btn-blue remote-download" id="remoteVideoButton" type="button" disabled data-i18n="downloadVideo">Télécharger la vidéo</button>
             <div class="remote-status" id="remoteStatus"></div>
+
             <div class="transcription-area">
               <h3 data-i18n="transcriptionTitle">Transcription</h3>
               <p class="transcription-description" data-i18n="transcriptionDescription">Transforme les paroles de la vidéo en texte, dans la langue parlée.</p>
@@ -359,7 +363,6 @@ footer {padding:40px 0 25px;border-top:1px solid #252525;background:#050505}
     </div>
   </section>
 
-  <!-- Espace publicitaire central : distinct des commandes de téléchargement. -->
   <div class="container">
     <div class="ad-placement" id="ad-content" aria-label="Publicité"></div>
   </div>
@@ -369,9 +372,21 @@ footer {padding:40px 0 25px;border-top:1px solid #252525;background:#050505}
       <div class="convert-card">
         <h2 data-i18n="convertTitle">Convertir un fichier</h2>
         <p data-i18n="convertDesc">Convertis un fichier vidéo que tu possèdes ou que tu es autorisé à modifier.</p>
+
         <form id="convertForm">
           <label class="field-label" for="videoFile" data-i18n="chooseVideo">Choisir une vidéo ou un fichier audio</label>
-          <input class="file-input" type="file" id="videoFile" name="video" accept="video/*,audio/*" required>
+
+          <!-- Le sélecteur natif ouvre le sélecteur de médias/fichiers du téléphone.
+               Ne pas ajouter capture : cela pourrait ouvrir la caméra. -->
+          <input
+            class="file-input"
+            type="file"
+            id="videoFile"
+            name="video"
+            accept="video/*,audio/*"
+            required
+          >
+
           <label class="field-label" for="convertFormat" data-i18n="outputFormat">Format de sortie</label>
           <select class="convert-select" id="convertFormat">
             <option value="mp4">MP4</option>
@@ -380,8 +395,10 @@ footer {padding:40px 0 25px;border-top:1px solid #252525;background:#050505}
             <option value="wav">WAV</option>
             <option value="transcription" data-i18n="transcriptionOption">Transcription</option>
           </select>
+
           <button class="btn convert-button" id="convertButton" type="submit" data-i18n="convert">Convertir</button>
           <div class="convert-status" id="convertStatus" aria-live="polite"><span data-i18n="fileLimit">Taille maximale : 500 Mo.</span></div>
+
           <div class="transcription-result" id="localTranscriptionResult">
             <textarea class="transcription-text" id="localTranscriptionText" readonly aria-label="Transcription"></textarea>
             <div class="transcription-actions">
@@ -449,7 +466,6 @@ footer {padding:40px 0 25px;border-top:1px solid #252525;background:#050505}
     </div>
   </section>
 
-  <!-- Espace publicitaire bas : à activer après approbation AdSense. -->
   <div class="container">
     <div class="ad-placement" id="ad-footer" aria-label="Publicité"></div>
   </div>
@@ -825,7 +841,6 @@ function cleanResults(){
   document.getElementById("remoteTranscriptionStatus").textContent="";
   document.getElementById("remoteTranscriptionText").value="";
 
-  // Retire les anciens boutons ajoutés pour les liens directs.
   box.querySelectorAll(".dynamic-download-button").forEach(button=>button.remove());
 
   const select=document.getElementById("remoteVideoFormat");
@@ -836,13 +851,21 @@ function cleanResults(){
 
 function downloadBlob(blob,filename){
   if(!blob||!blob.size) throw new Error("Le fichier reçu est vide.");
+
   const objectUrl=URL.createObjectURL(blob);
   const link=document.createElement("a");
+
   link.href=objectUrl;
   link.download=filename;
+  link.style.display="none";
+  link.setAttribute("aria-hidden","true");
+
   document.body.appendChild(link);
   link.click();
   link.remove();
+
+  // Le lien temporaire reste disponible le temps que le navigateur
+  // commence effectivement le téléchargement.
   setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
 }
 
@@ -850,7 +873,9 @@ async function readError(response,fallback){
   try{
     const data=await response.json();
     return data.error||data.message||fallback;
-  }catch(_){return fallback}
+  }catch(_){
+    return fallback;
+  }
 }
 
 function addOption(select,value,label){
@@ -880,21 +905,27 @@ async function analyzeRemoteOptions(url){
       credentials:"same-origin",
       body:JSON.stringify({url})
     });
+
     const data=await response.json();
-    if(!response.ok||!data||data.ok!==true) throw new Error(data?.error||msg("qualityError"));
+    if(!response.ok||!data||data.ok!==true){
+      throw new Error(data?.error||msg("qualityError"));
+    }
 
     const qualities=Array.isArray(data.qualities)?data.qualities:[];
     select.innerHTML="";
 
     qualities.forEach(item=>{
       if(!item||item.formatId===undefined||item.formatId===null)return;
+
       let label=item.resolution||(item.height?item.height+"p":"Qualité disponible");
       if(item.extension)label+=" · "+item.extension.toUpperCase();
       if(item.fps)label+=" · "+item.fps+" fps";
+
       if(item.filesize){
         const size=Number(item.filesize)/1024/1024;
         if(Number.isFinite(size))label+=" · "+size.toFixed(1)+" Mo";
       }
+
       addOption(select,item.formatId,label);
     });
 
@@ -903,10 +934,12 @@ async function analyzeRemoteOptions(url){
       status.textContent=msg("noQualities");
       return false;
     }
+
     select.disabled=false;
     button.disabled=false;
     status.textContent=qualities.length+" qualité(s) disponible(s).";
     return true;
+
   }catch(error){
     select.innerHTML="";
     addOption(select,"",msg("qualityError"));
@@ -921,7 +954,11 @@ async function downloadRemoteVideo(){
   const url=document.getElementById("videoUrl").value.trim();
   const formatId=document.getElementById("remoteVideoFormat").value;
 
-  if(!url||!formatId){status.textContent=msg("chooseQuality");return}
+  if(!url||!formatId){
+    status.textContent=msg("chooseQuality");
+    return;
+  }
+
   const params=new URLSearchParams({url,type:"video",formatId});
 
   button.disabled=true;
@@ -930,13 +967,24 @@ async function downloadRemoteVideo(){
 
   try{
     const response=await fetch("/api/media/remote/download?"+params.toString(),{
-      method:"GET",credentials:"same-origin"
+      method:"GET",
+      credentials:"same-origin"
     });
+
     const contentType=response.headers.get("content-type")||"";
-    if(!response.ok||contentType.includes("application/json"))
+
+    if(!response.ok||contentType.includes("application/json")){
       throw new Error(await readError(response,msg("downloadFailed")));
-    downloadBlob(await response.blob(),"multidown-video.mp4");
+    }
+
+    const blob=await response.blob();
+
+    // Déclenche le téléchargement dès réception du fichier,
+    // sans demander à l'utilisateur de recliquer sur un deuxième bouton.
+    downloadBlob(blob,"multidown-video.mp4");
+
     status.textContent=msg("downloadSuccess");
+
   }catch(error){
     status.textContent=error.message||msg("downloadFailed");
   }finally{
@@ -951,6 +999,7 @@ async function transcribeRemoteVideo(){
   const result=document.getElementById("remoteTranscriptionResult");
   const textArea=document.getElementById("remoteTranscriptionText");
   const url=document.getElementById("videoUrl").value.trim();
+
   if(!url)return;
 
   button.disabled=true;
@@ -965,12 +1014,17 @@ async function transcribeRemoteVideo(){
       credentials:"same-origin",
       body:JSON.stringify({url})
     });
+
     const data=await response.json();
-    if(!response.ok||!data||data.ok!==true||typeof data.text!=="string")
+
+    if(!response.ok||!data||data.ok!==true||typeof data.text!=="string"){
       throw new Error(data?.error||msg("transcriptionFailed"));
+    }
+
     textArea.value=data.text;
     result.classList.add("show");
     status.textContent=msg("transcriptionSuccess");
+
   }catch(error){
     status.textContent=error.message||msg("transcriptionFailed");
   }finally{
@@ -982,16 +1036,20 @@ async function transcribeRemoteVideo(){
 async function copyText(textArea,statusElement){
   const value=textArea.value;
   if(!value.trim())return;
+
   try{
     await navigator.clipboard.writeText(value);
     statusElement.textContent=msg("copySuccess");
   }catch(_){
     textArea.focus();
     textArea.select();
+
     try{
       const success=document.execCommand("copy");
       statusElement.textContent=success?msg("copySuccess"):msg("copyFailed");
-    }catch(_){statusElement.textContent=msg("copyFailed")}
+    }catch(__){
+      statusElement.textContent=msg("copyFailed");
+    }
   }
 }
 
@@ -1008,12 +1066,15 @@ function setupTranscriptionControls(){
   document.getElementById("remoteCopyButton").addEventListener("click",()=>{
     copyText(remoteText,document.getElementById("remoteTranscriptionStatus"));
   });
+
   document.getElementById("remoteSaveButton").addEventListener("click",()=>{
     saveText(remoteText,"multidown-transcription.txt");
   });
+
   document.getElementById("localCopyButton").addEventListener("click",()=>{
     copyText(localText,document.getElementById("convertStatus"));
   });
+
   document.getElementById("localSaveButton").addEventListener("click",()=>{
     saveText(localText,"multidown-transcription.txt");
   });
@@ -1037,25 +1098,35 @@ function setupDownloadForm(){
 
   document.getElementById("pasteButton").addEventListener("click",async()=>{
     try{
-      if(!navigator.clipboard||!navigator.clipboard.readText)throw new Error("Clipboard unavailable");
+      if(!navigator.clipboard||!navigator.clipboard.readText){
+        throw new Error("Clipboard unavailable");
+      }
+
       const copied=await navigator.clipboard.readText();
+
       if(!copied.trim()){
         resultBox.classList.add("show");
         document.getElementById("resultName").textContent=msg("emptyClipboard");
         return;
       }
+
       input.value=copied.trim();
       input.focus();
-    }catch(_){showError(msg("pasteFailed"))}
+
+    }catch(_){
+      showError(msg("pasteFailed"));
+    }
   });
 
   form.addEventListener("submit",async event=>{
     event.preventDefault();
+
     const url=input.value.trim();
     if(!url)return;
 
     cleanResults();
     resultBox.classList.add("show");
+
     document.getElementById("platformBadge").textContent="Multi Down";
     document.getElementById("resultName").textContent=msg("analyzing");
     document.getElementById("resultMessage").textContent=msg("checking");
@@ -1070,12 +1141,16 @@ function setupDownloadForm(){
         credentials:"same-origin",
         body:JSON.stringify({url})
       });
+
       const data=await response.json();
-      if(!response.ok||!data||data.ok!==true)
+
+      if(!response.ok||!data||data.ok!==true){
         throw new Error(data?.error||msg("analysisFailed"));
+      }
 
       const platform=data.platform||activePlatform;
       const video=data.video||{};
+
       document.getElementById("platformBadge").textContent=platform;
       document.getElementById("resultName").textContent=video.title||("Vidéo "+platform);
       document.getElementById("resultMessage").textContent=
@@ -1083,8 +1158,10 @@ function setupDownloadForm(){
 
       if(["YouTube","TikTok","Facebook","Instagram"].includes(platform)){
         await analyzeRemoteOptions(url);
+
       }else if(platform==="Lien direct MP4"&&data.downloadAvailable===true){
         const downloadButton=document.createElement("button");
+
         downloadButton.type="button";
         downloadButton.className="btn btn-blue dynamic-download-button";
         downloadButton.style.width="100%";
@@ -1092,14 +1169,31 @@ function setupDownloadForm(){
         downloadButton.textContent=translations[currentLanguage].downloadVideo;
 
         downloadButton.addEventListener("click",async()=>{
+          downloadButton.disabled=true;
+          downloadButton.textContent=msg("downloadPreparing");
+
           try{
             const r=await fetch(data.downloadUrl,{credentials:"same-origin"});
-            if(!r.ok)throw new Error(msg("downloadFailed"));
-            downloadBlob(await r.blob(),"multidown.mp4");
-          }catch(error){showError(error.message)}
+
+            if(!r.ok){
+              throw new Error(await readError(r,msg("downloadFailed")));
+            }
+
+            const blob=await r.blob();
+            downloadBlob(blob,"multidown.mp4");
+
+            downloadButton.textContent=msg("downloadSuccess");
+
+          }catch(error){
+            showError(error.message||msg("downloadFailed"));
+            downloadButton.disabled=false;
+            downloadButton.textContent=translations[currentLanguage].downloadVideo;
+          }
         });
+
         resultBox.appendChild(downloadButton);
       }
+
     }catch(error){
       showError(error.message||msg("analysisFailed"));
     }finally{
@@ -1118,11 +1212,20 @@ function setupConversion(){
 
   form.addEventListener("submit",async event=>{
     event.preventDefault();
+
     const file=fileInput.files&&fileInput.files[0];
-    if(!file){status.textContent=msg("chooseFile");return}
+
+    if(!file){
+      status.textContent=msg("chooseFile");
+      return;
+    }
 
     const maxSize=500*1024*1024;
-    if(file.size>maxSize){status.textContent=msg("fileTooLarge");return}
+
+    if(file.size>maxSize){
+      status.textContent=msg("fileTooLarge");
+      return;
+    }
 
     const format=formatSelect.value;
     const formData=new FormData();
@@ -1131,6 +1234,7 @@ function setupConversion(){
     button.disabled=true;
     button.textContent=msg("converting");
     status.textContent=msg("converting");
+
     document.getElementById("localTranscriptionResult").classList.remove("show");
     document.getElementById("localTranscriptionText").value="";
 
@@ -1139,22 +1243,37 @@ function setupConversion(){
         ?"/api/convert/transcription"
         :"/api/convert/"+encodeURIComponent(format);
 
-      const response=await fetch(endpoint,{method:"POST",body:formData});
-      if(!response.ok)throw new Error(await readError(response,msg("conversionFailed")));
+      const response=await fetch(endpoint,{
+        method:"POST",
+        body:formData
+      });
+
+      if(!response.ok){
+        throw new Error(await readError(response,msg("conversionFailed")));
+      }
 
       if(format==="transcription"){
         const data=await response.json();
-        if(!data||data.ok!==true||typeof data.text!=="string")
+
+        if(!data||data.ok!==true||typeof data.text!=="string"){
           throw new Error(data?.error||msg("conversionFailed"));
+        }
+
         document.getElementById("localTranscriptionText").value=data.text;
         document.getElementById("localTranscriptionResult").classList.add("show");
         status.textContent=msg("transcriptionSuccess");
+
       }else{
         const blob=await response.blob();
-        const baseName=file.name.replace(/\.[^/.]+$/,"").replace(/[^\w-]+/g,"_")||"multidown";
+
+        const baseName=file.name
+          .replace(/\.[^/.]+$/,"")
+          .replace(/[^\w-]+/g,"_")||"multidown";
+
         downloadBlob(blob,baseName+"."+format);
         status.textContent=msg("conversionSuccess");
       }
+
     }catch(error){
       status.textContent=error.message||msg("conversionFailed");
     }finally{
@@ -1215,6 +1334,7 @@ installButton.addEventListener("click",async()=>{
     alert("Pour installer Multi Down sur iPhone : ouvre cette page dans Safari, appuie sur Partager, puis sur Ajouter à l’écran d’accueil. Sur Android, consulte le menu de ton navigateur.");
     return;
   }
+
   deferredInstallPrompt.prompt();
   await deferredInstallPrompt.userChoice;
   deferredInstallPrompt=null;
