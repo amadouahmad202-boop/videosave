@@ -1,74 +1,535 @@
-
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Politique de confidentialité - VideoSave</title>
-  <meta name="description" content="Politique de confidentialité de VideoSave.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Politique de confidentialité – Multi Down</title>
+
+  <meta
+    name="description"
+    content="Politique de confidentialité de Multi Down : données collectées, fichiers traités, cookies, outils Google et moyens de contact."
+  >
+
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="apple-touch-icon" href="/icon.png">
+
+  <meta name="theme-color" content="#ffffff">
+
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 850px;
-      margin: 40px auto;
-      padding: 20px;
-      line-height: 1.7;
-      color: #222;
-      background: #f7f7f7;
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #f7f8fa;
+      --ink: #111827;
+      --muted: #667085;
+      --line: #e5e7eb;
+      --blue: #1677ff;
+      --blue-hover: #0f5fd6;
+      --shadow: 0 18px 50px rgba(16, 24, 40, 0.08);
     }
-    h1, h2 { color: #c90024; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      width: min(1040px, calc(100% - 32px));
+      min-height: 70px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      background: #111111;
+      border-radius: 11px;
+      font-weight: 900;
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: #475467;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .links a:hover {
+      color: var(--blue);
+    }
+
+    main {
+      width: min(900px, calc(100% - 32px));
+      margin: auto;
+      padding: 46px 0 70px;
+    }
+
+    .hero {
+      padding: 34px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(34px, 6vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -1px;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
     section {
-      background: white;
-      padding: 20px;
-      margin-bottom: 18px;
-      border-radius: 10px;
+      padding: 34px 0 0;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0 0 15px;
+      color: var(--muted);
+    }
+
+    ul {
+      margin: 0 0 14px;
+      padding-left: 22px;
+      color: var(--muted);
+    }
+
+    li {
+      margin: 7px 0;
+    }
+
+    .card {
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+
+    .notice {
+      padding: 18px;
+      background: #fff7e6;
+      border: 1px solid #ffe2a8;
+      border-radius: 16px;
+      color: #7a4b00;
+      font-weight: 600;
+    }
+
+    .blue-notice {
+      padding: 18px;
+      background: #edf5ff;
+      border: 1px solid #d7e9ff;
+      border-radius: 16px;
+      color: #184f9b;
+      font-weight: 600;
+    }
+
+    .email-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      margin-top: 8px;
+      padding: 13px 18px;
+      color: #ffffff;
+      background: var(--blue);
+      border-radius: 12px;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .email-box:hover {
+      background: var(--blue-hover);
+    }
+
+    footer {
+      padding: 30px 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    footer a,
+    main a:not(.brand):not(.email-box) {
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 650px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 12px 0;
+      }
+
+      .links {
+        width: 100%;
+        gap: 14px;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      .hero {
+        padding: 24px;
+      }
+
+      .email-box {
+        width: 100%;
+        text-align: center;
+      }
     }
   </style>
 </head>
+
 <body>
-  <h1>Politique de confidentialité de VideoSave</h1>
-  <p><strong>Dernière mise à jour :</strong> 6 décembre 2026</p>
+  <header>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="/" class="brand" aria-label="Accueil Multi Down">
+        <span class="logo">M</span>
+        <span>Multi Down</span>
+      </a>
 
-  <section>
-    <h2>1. Introduction</h2>
-    <p>VideoSave respecte la vie privée de ses utilisateurs. Cette politique explique comment les informations peuvent être traitées lorsque vous utilisez notre service.</p>
-  </section>
+      <div class="links">
+        <a href="/">Accueil</a>
+        <a href="/about.html">À propos</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Confidentialité</a>
+        <a href="/terms.html">Conditions</a>
+      </div>
+    </nav>
+  </header>
 
-  <section>
-    <h2>2. Informations traitées</h2>
-    <p>Selon les fonctionnalités utilisées, VideoSave peut traiter les liens de vidéos soumis par l'utilisateur, les fichiers importés pour conversion et les informations techniques nécessaires au fonctionnement du service.</p>
-    <p>Si une connexion à TikTok est proposée, les informations autorisées par l'utilisateur peuvent être utilisées uniquement pour fournir les fonctionnalités décrites dans l'application.</p>
-  </section>
+  <main>
+    <div class="hero">
+      <h1>Politique de confidentialité</h1>
 
-  <section>
-    <h2>3. Utilisation des informations</h2>
-    <p>Les informations sont utilisées pour afficher des aperçus, analyser les liens soumis, convertir les fichiers importés et assurer la sécurité et le bon fonctionnement de VideoSave.</p>
-  </section>
+      <p class="lead">
+        Cette politique explique quelles informations peuvent être traitées
+        lorsque vous utilisez Multi Down, comment elles sont utilisées et
+        comment nous contacter pour toute question liée à la confidentialité.
+      </p>
+    </div>
 
-  <section>
-    <h2>4. Services tiers</h2>
-    <p>VideoSave peut afficher des contenus provenant de plateformes tierces comme TikTok, Instagram, YouTube et Facebook. Ces plateformes peuvent appliquer leurs propres politiques de confidentialité et conditions d'utilisation.</p>
-  </section>
+    <section>
+      <div class="notice">
+        Dernière mise à jour : 13 décembre 2026.
+        Multi Down est géré par une personne indépendante depuis le Mali.
+      </div>
+    </section>
 
-  <section>
-    <h2>5. Conservation et sécurité</h2>
-    <p>Nous prenons des mesures raisonnables pour protéger les informations traitées. Les fichiers importés peuvent être traités temporairement pour effectuer les conversions. Ne soumettez pas de données sensibles.</p>
-  </section>
+    <section>
+      <h2>1. Présentation du service</h2>
 
-  <section>
-    <h2>6. Partage des informations</h2>
-    <p>VideoSave ne vend pas les informations personnelles des utilisateurs. Certaines données techniques peuvent être traitées par les prestataires nécessaires à l'hébergement et au fonctionnement du service.</p>
-  </section>
+      <p>
+        Multi Down est un service indépendant qui propose des outils d’analyse
+        de certains liens vidéo compatibles et de conversion de fichiers vidéo
+        personnels vers des formats courants, notamment MP4, MP3, M4A et WAV.
+      </p>
 
-  <section>
-    <h2>7. Vos choix</h2>
-    <p>Vous pouvez choisir les liens et fichiers que vous soumettez et cesser d'utiliser le service à tout moment.</p>
-  </section>
+      <p>
+        Le service doit être utilisé uniquement avec des contenus que vous
+        possédez, qui sont libres de droits, ou pour lesquels vous disposez
+        d’une autorisation valable.
+      </p>
+    </section>
 
-  <section>
-    <h2>8. Contact</h2>
-    <p>Pour toute question concernant cette politique, contactez le responsable de VideoSave à l'adresse e-mail indiquée sur le site.</p>
-  </section>
+    <section>
+      <h2>2. Données que vous fournissez volontairement</h2>
+
+      <p>
+        Lorsque vous utilisez Multi Down, vous pouvez fournir certaines
+        informations directement dans l’interface du site :
+      </p>
+
+      <div class="card">
+        <ul>
+          <li>un lien vidéo que vous collez dans le champ d’analyse ;</li>
+          <li>un fichier vidéo que vous choisissez pour la conversion ;</li>
+          <li>le format de sortie sélectionné pour la conversion ;</li>
+          <li>un message envoyé volontairement par e-mail à l’adresse de contact.</li>
+        </ul>
+      </div>
+
+      <p>
+        Ces informations sont utilisées pour fournir la fonction demandée :
+        analyser un lien, proposer des options disponibles lorsque cela est
+        possible, convertir un fichier ou répondre à une demande envoyée par
+        e-mail.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Traitement des liens vidéo</h2>
+
+      <p>
+        Lorsque vous collez un lien vidéo dans Multi Down, ce lien peut être
+        envoyé au serveur afin de vérifier s’il est compatible avec le service.
+        Selon la source et les possibilités techniques, le service peut tenter
+        d’obtenir certaines informations disponibles, comme le titre, la
+        plateforme, une miniature ou des qualités vidéo disponibles.
+      </p>
+
+      <p>
+        Un lien reconnu ne garantit pas qu’un téléchargement est possible ou
+        autorisé. Les restrictions techniques, les droits applicables et les
+        conditions des plateformes doivent toujours être respectés.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. Traitement des fichiers envoyés pour conversion</h2>
+
+      <p>
+        Lorsque vous choisissez un fichier depuis votre appareil pour le
+        convertir, ce fichier peut être transmis temporairement au serveur afin
+        d’effectuer la conversion demandée.
+      </p>
+
+      <div class="notice">
+        À ce jour, la durée exacte de conservation technique des fichiers après
+        traitement n’a pas été vérifiée. Pour cette raison, vous ne devez pas
+        envoyer de fichiers contenant des données sensibles, privées,
+        confidentielles ou professionnelles importantes.
+      </div>
+
+      <p>
+        Nous recommandons d’utiliser l’outil uniquement avec des fichiers non
+        sensibles et pour lesquels vous disposez des droits nécessaires.
+      </p>
+    </section>
+
+    <section>
+      <h2>5. Données techniques collectées automatiquement</h2>
+
+      <p>
+        Comme la plupart des sites web, Multi Down peut recevoir certaines
+        informations techniques lorsque vous accédez au site, par exemple :
+      </p>
+
+      <div class="card">
+        <ul>
+          <li>l’adresse IP ou une information technique liée à la connexion ;</li>
+          <li>le type d’appareil utilisé ;</li>
+          <li>le navigateur utilisé ;</li>
+          <li>la date et l’heure de la visite ;</li>
+          <li>les pages consultées ;</li>
+          <li>certains messages d’erreur techniques.</li>
+        </ul>
+      </div>
+
+      <p>
+        Ces informations peuvent être utilisées pour assurer le fonctionnement
+        du site, détecter des erreurs, améliorer la sécurité et comprendre
+        l’utilisation générale du service.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Cookies et technologies similaires</h2>
+
+      <p>
+        Multi Down peut utiliser des cookies ou technologies similaires pour le
+        fonctionnement du site, la mesure d’audience, la sécurité, les préférences
+        d’affichage et, si le site est approuvé, l’affichage de publicités.
+      </p>
+
+      <p>
+        Vous pouvez gérer ou supprimer les cookies depuis les paramètres de votre
+        navigateur. Certaines fonctions peuvent être moins pratiques si les
+        cookies sont désactivés.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Services Google</h2>
+
+      <p>
+        Multi Down utilise Google Tag Manager pour gérer certains scripts liés
+        au site. Le site contient également un script Google AdSense dans le but
+        de permettre l’affichage de publicités si le site est approuvé par
+        Google.
+      </p>
+
+      <p>
+        Google peut utiliser des cookies, identifiants ou technologies similaires
+        pour mesurer les performances, lutter contre les abus, personnaliser ou
+        limiter certains contenus publicitaires selon ses propres règles.
+      </p>
+
+      <p>
+        Vous pouvez consulter les règles de confidentialité de Google ici :
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+          https://policies.google.com/privacy
+        </a>
+      </p>
+    </section>
+
+    <section>
+      <h2>8. Publicités</h2>
+
+      <p>
+        Si Multi Down est accepté par Google AdSense, des annonces peuvent être
+        affichées sur le site. Ces annonces peuvent utiliser des cookies ou des
+        technologies similaires pour fonctionner, mesurer les performances ou
+        respecter les règles publicitaires.
+      </p>
+
+      <p>
+        La présence du script AdSense ne signifie pas que des annonces sont déjà
+        diffusées. La diffusion dépend de l’approbation du site et du respect
+        des règles de Google.
+      </p>
+    </section>
+
+    <section>
+      <h2>9. Partage des données</h2>
+
+      <p>
+        Multi Down ne vend pas vos fichiers, vos liens ou vos messages de contact.
+        Certaines informations peuvent toutefois être traitées par des services
+        techniques nécessaires au fonctionnement du site, à l’hébergement, à la
+        sécurité, à l’analyse ou à la publicité.
+      </p>
+
+      <p>
+        Des informations peuvent aussi être communiquées si cela est nécessaire
+        pour respecter une obligation légale, protéger le service ou répondre à
+        une demande légitime liée à un abus, une sécurité ou un droit.
+      </p>
+    </section>
+
+    <section>
+      <h2>10. Sécurité</h2>
+
+      <p>
+        Nous faisons des efforts raisonnables pour maintenir le site fonctionnel
+        et limiter les risques techniques. Cependant, aucun service en ligne ne
+        peut garantir une sécurité absolue.
+      </p>
+
+      <p>
+        Vous êtes invité à ne pas envoyer de contenus sensibles, confidentiels,
+        illégaux, privés ou contenant des informations personnelles importantes.
+      </p>
+    </section>
+
+    <section>
+      <h2>11. Utilisation par les mineurs</h2>
+
+      <p>
+        Multi Down n’est pas destiné à collecter volontairement des informations
+        personnelles auprès des enfants. Si vous êtes mineur, utilisez le service
+        avec l’autorisation et l’accompagnement d’un parent ou responsable légal.
+      </p>
+    </section>
+
+    <section>
+      <h2>12. Vos demandes</h2>
+
+      <p>
+        Vous pouvez nous contacter pour poser une question liée à la confidentialité,
+        signaler un problème ou demander des informations sur le traitement de vos
+        données.
+      </p>
+
+      <a class="email-box" href="mailto:MultiDownloader.app@gmail.com">
+        MultiDownloader.app@gmail.com
+      </a>
+    </section>
+
+    <section>
+      <h2>13. Modifications de cette politique</h2>
+
+      <p>
+        Cette politique de confidentialité peut être mise à jour pour refléter
+        les changements du site, des outils utilisés, des obligations légales ou
+        des règles des services tiers.
+      </p>
+
+      <p>
+        La date de mise à jour affichée en haut de cette page permet d’identifier
+        la version la plus récente.
+      </p>
+    </section>
+
+    <section>
+      <div class="blue-notice">
+        Résumé : utilisez Multi Down uniquement avec des contenus autorisés,
+        évitez d’envoyer des fichiers sensibles, et contactez-nous à
+        MultiDownloader.app@gmail.com pour toute question liée à la confidentialité.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      © 2026 Multi Down. Tous droits réservés.
+      <br>
+      <a href="/about.html">À propos</a> ·
+      <a href="/contact.html">Contact</a> ·
+      <a href="/terms.html">Conditions d’utilisation</a>
+    </p>
+  </footer>
 </body>
 </html>
