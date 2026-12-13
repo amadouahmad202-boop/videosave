@@ -9,7 +9,6 @@
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <meta name="theme-color" content="#ffffff">
-
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Multi Down">
@@ -110,7 +109,7 @@ h1 span{color:#555}
 .service-status i{width:7px;height:7px;border-radius:50%;background:#111}
 
 .tool-panel{padding:16px;background:#fafafa;border:1px solid var(--line);border-radius:18px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:13px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:13px}
 .tab{padding:11px 4px;border:1px solid var(--line);border-radius:10px;background:white;text-align:center;color:#333;font-size:12px;font-weight:800}
 .input-wrap{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px}
 .input-wrap input{width:100%;min-width:0;height:50px;padding:0 14px;border:1px solid #ddd;border-radius:11px;outline:0;background:white;color:var(--ink);font-size:14px;font-weight:600}
@@ -146,7 +145,7 @@ h1 span{color:#555}
 .controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-top:10px}
 .legal{margin-top:14px;padding:12px 14px;border-radius:12px;background:#f7f7f7;border:1px solid var(--line);color:#555;font-size:12px;line-height:1.65}
 
-.platform-strip{width:min(1160px,calc(100% - 40px));margin:0 auto 25px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.platform-strip{width:min(1160px,calc(100% - 40px));margin:0 auto 25px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .platform{display:flex;align-items:center;gap:10px;padding:15px;border:1px solid var(--line);border-radius:13px;background:white;color:#222;font-size:14px;font-weight:800}
 .platform-symbol{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#f1f1f1;font-size:16px}
 
@@ -346,34 +345,34 @@ text-align:right;
 [dir="rtl"] .hero-actions{
 direction:rtl;
 }
+
 /* MODE SOMBRE : BOUTONS BLANCS */
 body.dark-mode #analyzeButton,
 body.dark-mode #remoteVideoButton {
-    background: #ffffff !important;
-    color: #111111 !important;
-    border: 1px solid #ffffff !important;
+background: #ffffff !important;
+color: #111111 !important;
+border: 1px solid #ffffff !important;
 }
 
 body.dark-mode #analyzeButton:hover,
 body.dark-mode #remoteVideoButton:hover {
-    background: #e5e5e5 !important;
-    color: #000000 !important;
+background: #e5e5e5 !important;
+color: #000000 !important;
 }
 
 /* Logo en mode sombre */
 body.dark-mode .logo {
-    background: #fff !important;
-    color: #fff !important;
+background: #fff !important;
+color: #fff !important;
 }
 
 body.dark-mode .logo svg > path:first-child {
-    fill: #fff !important;
+fill: #fff !important;
 }
 
 body.dark-mode .logo svg > path:last-child {
-    fill: #000 !important;
+fill: #000 !important;
 }
- 
 </style>
 </head>
 
@@ -385,18 +384,12 @@ body.dark-mode .logo svg > path:last-child {
 <header>
 <nav class="nav">
 <a href="/" class="brand" aria-label="Accueil Multi Down">
-
 <span class="logo" aria-hidden="true">
-  <svg viewBox="0 0 24 24">
-    <!-- Grand triangle vidéo -->
-    <path d="M8 5.14v13.72c0 .78.85 1.26 1.52.86l10.7-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14Z"/>
-
-    <!-- Petite flèche de téléchargement -->
-    <path d="M13 8.5v4.2l-1.5-1.5-1.1 1.1 3.4 3.4 3.4-3.4-1.1-1.1-1.5 1.5V8.5z"
-          fill="#000"/>
-  </svg>
+<svg viewBox="0 0 24 24">
+<path d="M8 5.14v13.72c0 .78.85 1.26 1.52.86l10.7-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14Z"/>
+<path d="M13 8.5v4.2l-1.5-1.5-1.1 1.1 3.4 3.4 3.4-3.4-1.1-1.1-1.5 1.5V8.5z" fill="#000"/>
+</svg>
 </span>
-
 <span class="brand-name">Multi Down</span>
 </a>
 
@@ -417,7 +410,7 @@ body.dark-mode .logo svg > path:last-child {
 <option value="ar">Ar 🇸🇦</option>
 </select>
 
-<button class="theme-toggle" id="themeToggle" type="button" aria-label="Activer le mode sombre ">🌙</button>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Activer le mode sombre">🌙</button>
 <a href="#faq" class="btn btn-soft nav-link">FAQ</a>
 <a href="#telecharger" class="btn btn-primary nav-link" data-i18n="try">Essayer</a>
 </div>
@@ -461,7 +454,6 @@ body.dark-mode .logo svg > path:last-child {
 
 <div class="tool-panel">
 <div class="tabs">
-<div class="tab">YouTube</div>
 <div class="tab">TikTok</div>
 <div class="tab">Facebook</div>
 <div class="tab">Instagram</div>
@@ -524,7 +516,6 @@ body.dark-mode .logo svg > path:last-child {
 </section>
 
 <div class="platform-strip" id="plateformes">
-<div class="platform"><span class="platform-symbol">▶</span>YouTube</div>
 <div class="platform"><span class="platform-symbol">♪</span>TikTok</div>
 <div class="platform"><span class="platform-symbol">f</span>Facebook</div>
 <div class="platform"><span class="platform-symbol">◎</span>Instagram</div>
@@ -597,13 +588,13 @@ body.dark-mode .logo svg > path:last-child {
 <details open><summary data-i18n="q1">Qu'est-ce que Multi Down ?</summary><p data-i18n="a1">Multi Down est un service indépendant qui propose des outils d'analyse de certains liens vidéo et de conversion de fichiers vidéo en formats courants.</p></details>
 <details><summary data-i18n="q2">Est-ce que tous les liens vidéo fonctionnent ?</summary><p data-i18n="a2">Non. La disponibilité dépend de la plateforme, de l'accès au contenu, des restrictions éventuelles et des possibilités techniques du service. Un lien reconnu ne garantit pas qu'un téléchargement sera possible.</p></details>
 <details><summary data-i18n="q3">Comment analyser un lien ?</summary><p data-i18n="a3">Copie l'adresse de la vidéo, colle-la dans le champ prévu puis clique sur « Analyser le lien ». Les informations et options disponibles s'afficheront si la source est compatible.</p></details>
-<details><summary data-i18n="q4">Le téléchargement YouTube est-il toujours disponible ?</summary><p data-i18n="a4">La disponibilité dépend des possibilités techniques, des restrictions de la source et des règles applicables. L'outil ne garantit pas le téléchargement de toutes les vidéos. Tu dois disposer des droits nécessaires et respecter les conditions de la plateforme.</p></details>
+<details><summary data-i18n="q4">Pourquoi un lien vidéo peut-il ne pas fonctionner ?</summary><p data-i18n="a4">Un lien peut ne pas fonctionner si la vidéo est privée, supprimée, inaccessible ou soumise à des restrictions de la plateforme. La disponibilité dépend également des possibilités techniques du service.</p></details>
 <details><summary data-i18n="q5">Puis-je convertir mes propres vidéos ?</summary><p data-i18n="a5">Oui. Sélectionne un fichier vidéo depuis ton appareil, choisis MP4, MP3, M4A ou WAV, puis lance la conversion. Utilise uniquement des fichiers que tu as le droit de modifier.</p></details>
 <details><summary data-i18n="q6">Quels formats sont proposés ?</summary><p data-i18n="a6">La conversion propose MP4 pour la vidéo et MP3, M4A et WAV pour l'audio. La disponibilité du résultat dépend du fichier source et du traitement.</p></details>
 <details><summary data-i18n="q7">Quelle est la taille maximale des fichiers ?</summary><p data-i18n="a7">La limite affichée pour la conversion est de 500 Mo. Le traitement peut également dépendre de la durée de la vidéo, de son format et des ressources disponibles.</p></details>
 <details><summary data-i18n="q8">Pourquoi une conversion peut-elle échouer ?</summary><p data-i18n="a8">Le fichier peut être endommagé, incomplet, trop volumineux ou utiliser un codec non pris en charge. Essaie avec une copie lisible du fichier et vérifie les limites affichées.</p></details>
 <details><summary data-i18n="q9">Mes fichiers sont-ils conservés après le traitement ?</summary><p>Consulte notre <a href="/privacy.html">politique de confidentialité</a> pour connaître les informations réellement collectées et les modalités de traitement des fichiers. N'envoie pas de contenu contenant des données sensibles.</p></details>
-<details><summary data-i18n="q10">Multi Down est-il affilié aux plateformes ?</summary><p data-i18n="a10">Non. Multi Down est un service indépendant et n'est ni affilié, ni approuvé, ni officiellement associé à YouTube, TikTok, Facebook, Instagram ou Meta.</p></details>
+<details><summary data-i18n="q10">Multi Down est-il affilié aux plateformes ?</summary><p data-i18n="a10">Non. Multi Down est un service indépendant et n'est ni affilié, ni approuvé, ni officiellement associé à TikTok, Facebook, Instagram ou Meta.</p></details>
 <details><summary data-i18n="q11">Ai-je le droit d'utiliser toutes les vidéos ?</summary><p data-i18n="a11">Non. Tu dois respecter les droits d'auteur, les autorisations des créateurs et les conditions d'utilisation des plateformes. Utilise uniquement des contenus que tu possèdes ou que tu es autorisé à utiliser.</p></details>
 <details><summary data-i18n="q12">Comment contacter l'équipe Multi Down ?</summary><p>Tu peux consulter notre <a href="/contact.html">page de contact</a> pour connaître les moyens de joindre l'équipe du site.</p></details>
 </div>
@@ -624,14 +615,12 @@ body.dark-mode .logo svg > path:last-child {
 <div class="footer-grid">
 <div>
 <a href="/" class="brand" style="margin-bottom:10px">
-
 <span class="logo" aria-hidden="true">
-  <svg viewBox="0 0 24 24">
-    <path d="M8 5.14v13.72c0 .78.85 1.26 1.52.86l10.7-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14Z"/>
-    <path d="M13 8.5v4.2l-1.5-1.5-1.1 1.1 3.4 3.4 3.4-3.4-1.1-1.1-1.5 1.5V8.5z" fill="#000"/>
-  </svg>
+<svg viewBox="0 0 24 24">
+<path d="M8 5.14v13.72c0 .78.85 1.26 1.52.86l10.7-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14Z"/>
+<path d="M13 8.5v4.2l-1.5-1.5-1.1 1.1 3.4 3.4 3.4-3.4-1.1-1.1-1.5 1.5V8.5z" fill="#000"/>
+</svg>
 </span>
-
 <span class="brand-name">Multi Down</span>
 </a>
 <p data-i18n="footerIntro">Des outils en ligne pour consulter certaines informations vidéo et convertir des fichiers personnels.</p>
@@ -656,7 +645,7 @@ body.dark-mode .logo svg > path:last-child {
 </div>
 </div>
 <div class="copyright">
-<p data-i18n="copyrightNotice">Multi Down est un service indépendant. Il n'est pas affilié à YouTube, TikTok, Facebook, Instagram ou Meta. Les utilisateurs sont responsables du respect des droits d'auteur et des conditions d'utilisation des plateformes.</p>
+<p data-i18n="copyrightNotice">Multi Down est un service indépendant. Il n'est pas affilié à TikTok, Facebook, Instagram ou Meta. Les utilisateurs sont responsables du respect des droits d'auteur et des conditions d'utilisation des plateformes.</p>
 <p>© 2026 Multi Down. <span data-i18n="rights">Tous droits réservés.</span></p>
 </div>
 </footer>
@@ -700,19 +689,19 @@ help:"Aide et réponses",faqTitle:"Questions fréquentes sur Multi Down.",faqInt
 q1:"Qu'est-ce que Multi Down ?",a1:"Multi Down est un service indépendant qui propose des outils d'analyse de certains liens vidéo et de conversion de fichiers vidéo en formats courants.",
 q2:"Est-ce que tous les liens vidéo fonctionnent ?",a2:"Non. La disponibilité dépend de la plateforme, de l'accès au contenu, des restrictions éventuelles et des possibilités techniques du service. Un lien reconnu ne garantit pas qu'un téléchargement sera possible.",
 q3:"Comment analyser un lien ?",a3:"Copie l'adresse de la vidéo, colle-la dans le champ prévu puis clique sur « Analyser le lien ». Les informations et options disponibles s'afficheront si la source est compatible.",
-q4:"Le téléchargement YouTube est-il toujours disponible ?",a4:"La disponibilité dépend des possibilités techniques, des restrictions de la source et des règles applicables. L'outil ne garantit pas le téléchargement de toutes les vidéos. Tu dois disposer des droits nécessaires et respecter les conditions de la plateforme.",
+q4:"Pourquoi un lien vidéo peut-il ne pas fonctionner ?",a4:"Un lien peut ne pas fonctionner si la vidéo est privée, supprimée, inaccessible ou soumise à des restrictions de la plateforme. La disponibilité dépend également des possibilités techniques du service.",
 q5:"Puis-je convertir mes propres vidéos ?",a5:"Oui. Sélectionne un fichier vidéo depuis ton appareil, choisis MP4, MP3, M4A ou WAV, puis lance la conversion. Utilise uniquement des fichiers que tu as le droit de modifier.",
 q6:"Quels formats sont proposés ?",a6:"La conversion propose MP4 pour la vidéo et MP3, M4A et WAV pour l'audio. La disponibilité du résultat dépend du fichier source et du traitement.",
 q7:"Quelle est la taille maximale des fichiers ?",a7:"La limite affichée pour la conversion est de 500 Mo. Le traitement peut également dépendre de la durée de la vidéo, de son format et des ressources disponibles.",
 q8:"Pourquoi une conversion peut-elle échouer ?",a8:"Le fichier peut être endommagé, incomplet, trop volumineux ou utiliser un codec non pris en charge. Essaie avec une copie lisible du fichier et vérifie les limites affichées.",
 q9:"Mes fichiers sont-ils conservés après le traitement ?",a9:"Consulte notre politique de confidentialité pour connaître les informations réellement collectées et les modalités de traitement des fichiers.",
-q10:"Multi Down est-il affilié aux plateformes ?",a10:"Non. Multi Down est un service indépendant et n'est ni affilié, ni approuvé, ni officiellement associé à YouTube, TikTok, Facebook, Instagram ou Meta.",
+q10:"Multi Down est-il affilié aux plateformes ?",a10:"Non. Multi Down est un service indépendant et n'est ni affilié, ni approuvé, ni officiellement associé à TikTok, Facebook, Instagram ou Meta.",
 q11:"Ai-je le droit d'utiliser toutes les vidéos ?",a11:"Non. Tu dois respecter les droits d'auteur, les autorisations des créateurs et les conditions d'utilisation des plateformes. Utilise uniquement des contenus que tu possèdes ou que tu es autorisé à utiliser.",
 q12:"Comment contacter l'équipe Multi Down ?",a12:"Tu peux consulter notre page de contact pour connaître les moyens de joindre l'équipe du site.",
 ctaTitle:"Une boîte à outils vidéo claire et pratique.",ctaDesc:"Découvre les outils de Multi Down pour analyser certains liens compatibles et convertir tes fichiers personnels. Utilise le service de manière responsable et respecte les droits liés à chaque contenu.",
 discoverTools:"Découvrir les outils",footerIntro:"Des outils en ligne pour consulter certaines informations vidéo et convertir des fichiers personnels.",
 footerTools:"Outils et aide",footerInfo:"Informations légales",about:"À propos",contact:"Contact",privacy:"Confidentialité",terms:"Conditions d'utilisation",
-copyrightNotice:"Multi Down est un service indépendant. Il n'est pas affilié à YouTube, TikTok, Facebook, Instagram ou Meta. Les utilisateurs sont responsables du respect des droits d'auteur et des conditions d'utilisation des plateformes.",
+copyrightNotice:"Multi Down est un service indépendant. Il n'est pas affilié à TikTok, Facebook, Instagram ou Meta. Les utilisateurs sont responsables du respect des droits d'auteur et des conditions d'utilisation des plateformes.",
 rights:"Tous droits réservés."
 },
 
@@ -748,18 +737,18 @@ help:"Help and answers",faqTitle:"Frequently asked questions.",faqIntro:"Answers
 q1:"What is Multi Down?",a1:"Multi Down is an independent service offering tools to analyze selected video links and convert video files into common formats.",
 q2:"Do all video links work?",a2:"No. Availability depends on the platform, access restrictions and technical capabilities. A recognized link does not guarantee a download.",
 q3:"How do I analyze a link?",a3:"Copy the video address, paste it into the field and click Analyze link. Available information will appear if the source is compatible.",
-q4:"Is YouTube downloading always available?",a4:"Availability depends on technical capabilities, source restrictions and applicable rules. Downloads are not guaranteed. You must have the necessary rights and follow platform terms.",
+q4:"Why might a video link not work?",a4:"A link may not work if the video is private, deleted, inaccessible or restricted by the platform. Availability also depends on the service's technical capabilities.",
 q5:"Can I convert my own videos?",a5:"Yes. Select a video from your device, choose MP4, MP3, M4A or WAV and start conversion. Only use files you are allowed to modify.",
 q6:"Which formats are available?",a6:"Conversion offers MP4 for video and MP3, M4A and WAV for audio.",
 q7:"What is the maximum file size?",a7:"The displayed conversion limit is 500 MB. Processing may also depend on duration, format and available resources.",
 q8:"Why might conversion fail?",a8:"The file may be damaged, incomplete, too large or use an unsupported codec. Check the file and stated limits.",
 q9:"Are my files stored after processing?",a9:"See our privacy policy for information about data collection and file processing.",
-q10:"Is Multi Down affiliated with these platforms?",a10:"No. Multi Down is independent and is not affiliated with YouTube, TikTok, Facebook, Instagram or Meta.",
+q10:"Is Multi Down affiliated with these platforms?",a10:"No. Multi Down is independent and is not affiliated with TikTok, Facebook, Instagram or Meta.",
 q11:"Can I use any video?",a11:"No. Respect copyright, creator permissions and platform terms. Only use content you own or are authorized to use.",
 q12:"How can I contact Multi Down?",a12:"Visit our contact page to find ways to reach the site team.",
 ctaTitle:"A clear and practical video toolbox.",ctaDesc:"Explore Multi Down tools for compatible links and personal file conversion. Use the service responsibly and respect content rights.",
 discoverTools:"Explore the tools",footerIntro:"Online tools to check selected video information and convert personal files.",footerTools:"Tools and help",footerInfo:"Legal information",
-about:"About",contact:"Contact",privacy:"Privacy",terms:"Terms of use",copyrightNotice:"Multi Down is an independent service and is not affiliated with YouTube, TikTok, Facebook, Instagram or Meta. Users are responsible for respecting copyright and platform terms.",rights:"All rights reserved."
+about:"About",contact:"Contact",privacy:"Privacy",terms:"Terms of use",copyrightNotice:"Multi Down is an independent service and is not affiliated with TikTok, Facebook, Instagram or Meta. Users are responsible for respecting copyright and platform terms.",rights:"All rights reserved."
 },
 
 es:{
@@ -794,7 +783,7 @@ help:"Ayuda y respuestas",faqTitle:"Preguntas frecuentes.",faqIntro:"Respuestas 
 q1:"¿Qué es Multi Down?",a1:"Multi Down es un servicio independiente para analizar algunos enlaces y convertir archivos.",
 q2:"¿Funcionan todos los enlaces?",a2:"No. Depende de la plataforma, el acceso y las limitaciones técnicas.",
 q3:"¿Cómo analizo un enlace?",a3:"Copia la dirección, pégala y pulsa Analizar enlace.",
-q4:"¿Siempre se pueden descargar vídeos de YouTube?",a4:"La disponibilidad depende de las restricciones y posibilidades técnicas. No se garantiza la descarga. Debes tener los derechos necesarios.",
+q4:"¿Por qué puede no funcionar un enlace de vídeo?",a4:"Un enlace puede no funcionar si el vídeo es privado, ha sido eliminado, no está disponible o tiene restricciones de la plataforma. La disponibilidad también depende de las capacidades técnicas del servicio.",
 q5:"¿Puedo convertir mis vídeos?",a5:"Sí. Selecciona un archivo y elige MP4, MP3, M4A o WAV.",
 q6:"¿Qué formatos hay?",a6:"MP4 para vídeo y MP3, M4A y WAV para audio.",
 q7:"¿Cuál es el tamaño máximo?",a7:"El límite indicado para la conversión es de 500 MB.",
@@ -803,9 +792,10 @@ q9:"¿Se guardan mis archivos?",a9:"Consulta nuestra política de privacidad par
 q10:"¿Está afiliado Multi Down a otras plataformas?",a10:"No. Multi Down es independiente y no está afiliado a esas plataformas.",
 q11:"¿Puedo utilizar cualquier vídeo?",a11:"No. Respeta los derechos de autor y las condiciones de las plataformas.",
 q12:"¿Cómo puedo contactar?",a12:"Consulta nuestra página de contacto.",
+q12:"¿Cómo puedo contactar?",a12:"Consulta nuestra página de contacto.",
 ctaTitle:"Herramientas de vídeo claras y prácticas.",ctaDesc:"Utiliza Multi Down responsablemente y respeta los derechos de cada contenido.",
 discoverTools:"Ver herramientas",footerIntro:"Herramientas en línea para consultar información y convertir archivos.",footerTools:"Herramientas y ayuda",footerInfo:"Información legal",
-about:"Acerca de",contact:"Contacto",privacy:"Privacidad",terms:"Condiciones de uso",copyrightNotice:"Multi Down es independiente y no está afiliado a YouTube, TikTok, Facebook, Instagram ni Meta. Los usuarios son responsables de respetar los derechos de autor.",rights:"Todos los derechos reservados."
+about:"Acerca de",contact:"Contacto",privacy:"Privacidad",terms:"Condiciones de uso",copyrightNotice:"Multi Down es independiente y no está afiliado a TikTok, Facebook, Instagram ni Meta. Los usuarios son responsables de respetar los derechos de autor.",rights:"Todos los derechos reservados."
 },
 
 pt:{
@@ -840,7 +830,7 @@ help:"Ajuda e respostas",faqTitle:"Perguntas frequentes.",faqIntro:"Respostas so
 q1:"O que é o Multi Down?",a1:"O Multi Down é um serviço independente para analisar alguns links e converter ficheiros.",
 q2:"Todos os links funcionam?",a2:"Não. Depende da plataforma, do acesso e das limitações técnicas.",
 q3:"Como analisar um link?",a3:"Copia o endereço, cola-o no campo e clica em Analisar link.",
-q4:"A transferência de vídeos do YouTube está sempre disponível?",a4:"A disponibilidade depende das restrições e das possibilidades técnicas. Não é garantida. Deves ter os direitos necessários.",
+q4:"Porque pode um link de vídeo não funcionar?",a4:"O vídeo pode ser privado, ter sido eliminado, estar inacessível ou sujeito a restrições da plataforma.",
 q5:"Posso converter os meus vídeos?",a5:"Sim. Seleciona um ficheiro e escolhe MP4, MP3, M4A ou WAV.",
 q6:"Que formatos existem?",a6:"MP4 para vídeo e MP3, M4A e WAV para áudio.",
 q7:"Qual é o tamanho máximo?",a7:"O limite indicado para conversão é de 500 MB.",
@@ -851,7 +841,7 @@ q11:"Posso utilizar qualquer vídeo?",a11:"Não. Respeita os direitos de autor e
 q12:"Como posso contactar?",a12:"Consulta a nossa página de contacto.",
 ctaTitle:"Ferramentas de vídeo claras e práticas.",ctaDesc:"Utiliza o Multi Down de forma responsável e respeita os direitos de cada conteúdo.",
 discoverTools:"Ver ferramentas",footerIntro:"Ferramentas online para consultar informações e converter ficheiros.",footerTools:"Ferramentas e ajuda",footerInfo:"Informações legais",
-about:"Sobre",contact:"Contacto",privacy:"Privacidade",terms:"Termos de utilização",copyrightNotice:"O Multi Down é independente e não está afiliado ao YouTube, TikTok, Facebook, Instagram ou Meta. Os utilizadores são responsáveis pelo respeito dos direitos de autor.",rights:"Todos os direitos reservados."
+about:"Sobre",contact:"Contacto",privacy:"Privacidade",terms:"Termos de utilização",copyrightNotice:"O Multi Down é independente e não está afiliado ao TikTok, Facebook, Instagram ou Meta. Os utilizadores são responsáveis pelo respeito dos direitos de autor.",rights:"Todos os direitos reservados."
 },
 
 ar:{
@@ -886,7 +876,7 @@ help:"المساعدة والإجابات",faqTitle:"الأسئلة الشائع
 q1:"ما هو Multi Down؟",a1:"Multi Down خدمة مستقلة توفر أدوات لتحليل بعض الروابط وتحويل ملفات الفيديو إلى صيغ شائعة.",
 q2:"هل تعمل جميع الروابط؟",a2:"لا. يعتمد ذلك على المنصة وإمكانية الوصول والقيود التقنية. ولا يضمن التعرف على الرابط إمكانية تنزيله.",
 q3:"كيف أحلل رابطاً؟",a3:"انسخ عنوان الفيديو والصقه في الحقل ثم اضغط على تحليل الرابط.",
-q4:"هل تنزيل فيديوهات YouTube متاح دائماً؟",a4:"يعتمد التوفر على القيود والإمكانات التقنية. لا يوجد ضمان للتنزيل، ويجب أن تمتلك الحقوق اللازمة.",
+q4:"لماذا قد لا يعمل رابط الفيديو؟",a4:"قد يكون الفيديو خاصاً أو محذوفاً أو غير متاح أو خاضعاً لقيود تفرضها المنصة.",
 q5:"هل يمكنني تحويل فيديوهاتي؟",a5:"نعم. اختر ملفاً وحدد MP4 أو MP3 أو M4A أو WAV.",
 q6:"ما الصيغ المتاحة؟",a6:"MP4 للفيديو وMP3 وM4A وWAV للصوت.",
 q7:"ما الحد الأقصى لحجم الملف؟",a7:"الحد المعروض للتحويل هو 500 ميغابايت.",
@@ -897,7 +887,7 @@ q11:"هل يمكنني استخدام أي فيديو؟",a11:"لا. يجب اح�
 q12:"كيف أتواصل مع Multi Down؟",a12:"راجع صفحة الاتصال لمعرفة طرق التواصل.",
 ctaTitle:"مجموعة أدوات فيديو واضحة وعملية.",ctaDesc:"استخدم أدوات Multi Down بمسؤولية واحترم حقوق كل محتوى.",
 discoverTools:"اكتشف الأدوات",footerIntro:"أدوات عبر الإنترنت للاطلاع على المعلومات وتحويل الملفات الشخصية.",footerTools:"الأدوات والمساعدة",footerInfo:"المعلومات القانونية",
-about:"من نحن",contact:"اتصل بنا",privacy:"الخصوصية",terms:"شروط الاستخدام",copyrightNotice:"Multi Down خدمة مستقلة وغير تابعة لـ YouTube أو TikTok أو Facebook أو Instagram أو Meta. يتحمل المستخدمون مسؤولية احترام حقوق النشر.",rights:"جميع الحقوق محفوظة."
+about:"من نحن",contact:"اتصل بنا",privacy:"الخصوصية",terms:"شروط الاستخدام",copyrightNotice:"Multi Down خدمة مستقلة وغير تابعة لـ TikTok أو Facebook أو Instagram أو Meta. يتحمل المستخدمون مسؤولية احترام حقوق النشر.",rights:"جميع الحقوق محفوظة."
 }
 };
 
@@ -970,7 +960,7 @@ box.classList.add("show");
 }
 
 function nettoyerAnciensResultats(){
-["youtubePreview","tiktokPreview","metaPreview","guideMessage","dynamicDownload"].forEach(function(id){
+["tiktokPreview","metaPreview","guideMessage","dynamicDownload"].forEach(function(id){
 const el=document.getElementById(id);
 if(el)el.remove();
 });
@@ -1239,21 +1229,16 @@ button.disabled=false;
 resultBox.appendChild(button);
 }
 
-}else if(["YouTube","TikTok","Facebook","Instagram"].includes(platform)){
+}else if(["TikTok","Facebook","Instagram"].includes(platform)){
 document.getElementById("resultName").textContent=video.title||("Vidéo "+platform);
 
-let message="";
-if(platform==="YouTube"){
-message="Chaîne : "+(video.channel||"Non disponible")+". Les informations accessibles ont été récupérées. Les options de téléchargement dépendent de la source et des restrictions applicables.";
-}else{
-message=(video.authorName?"Créateur : "+video.authorName+". ":"")+"Lien reconnu. Consulte les qualités vidéo disponibles ci-dessous.";
-}
+const message=(video.authorName?"Créateur : "+video.authorName+". ":"")+"Lien reconnu. Consulte les qualités vidéo disponibles ci-dessous.";
 
 document.getElementById("resultMessage").textContent=message;
 
 if(video.thumbnail){
 const preview=document.createElement("div");
-preview.id=platform==="YouTube"?"youtubePreview":platform==="TikTok"?"tiktokPreview":"metaPreview";
+preview.id=platform==="TikTok"?"tiktokPreview":"metaPreview";
 preview.style.marginTop="13px";
 
 const image=document.createElement("img");
@@ -1344,7 +1329,7 @@ throw new Error(await lireErreur(response,"La conversion a échoué."));
 }
 
 const blob=await response.blob();
-const baseName=file.name.replace(/\.[^/.]+$/,"").replace(/[^\w\-]+/g,"_")||"multidown";
+const baseName=file.name.replace(/\.[^/.]+$/,"").replace(/[^\w-]+/g,"_")||"multidown";
 
 telechargerBlob(blob,baseName+"."+format);
 convertStatus.textContent="Conversion terminée ! Ton fichier "+format.toUpperCase()+" a été transmis au navigateur.";
@@ -1453,5 +1438,6 @@ localStorage.setItem("theme",nouveauTheme);
 });
 }
 </script>
-</body>  
+
+</body>
 </html>
