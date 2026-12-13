@@ -373,6 +373,18 @@ fill: #fff !important;
 body.dark-mode .logo svg > path:last-child {
 fill: #000 !important;
 }
+.download-ad-space {
+    width: 100%;
+    height: 280px;
+    display: block;
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .download-ad-space {
+        height: 180px;
+    }
+}  
 </style>
 </head>
 
@@ -439,7 +451,12 @@ fill: #000 !important;
 <a href="#app" class="btn btn-primary" data-i18n="start">Commencer →</a>
 <a href="#fonctionnement" class="btn btn-soft" data-i18n="howWorks">Comment ça marche</a>
 </div>
+<!-- ESPACE VIDE SOUS LE TÉLÉCHARGEMENT -->
+<div class="download-ad-space" aria-hidden="true"></div>  
 <div class="proof">
+</section>
+
+<div class="platform-strip" id="plateformes">  
 <span><i>✓</i><span data-i18n="proof1">Interface simple</span></span>
 <span><i>✓</i><span data-i18n="proof2">Mobile et ordinateur</span></span>
 <span><i>✓</i><span data-i18n="proof3">Sans inscription</span></span>
