@@ -1,24 +1,318 @@
-À propos de VideoSave
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-Bienvenue sur VideoSave !
+  <title>À propos – Multi Down</title>
 
-VideoSave est un outil en ligne conçu pour faciliter le traitement des fichiers multimédias.
+  <meta
+    name="description"
+    content="En savoir plus sur Multi Down, un service indépendant proposant des outils d’analyse de liens vidéo compatibles et de conversion de fichiers vidéo."
+  >
 
-Notre objectif est de proposer une plateforme simple, rapide et accessible permettant aux utilisateurs de convertir leurs propres fichiers vidéo en MP4 ou audio en MP3.
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="apple-touch-icon" href="/icon.png">
 
-Nous souhaitons offrir une expérience agréable, avec une interface facile à utiliser et des fonctionnalités pratiques.
+  <meta name="theme-color" content="#ffffff">
 
-Notre engagement
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #f7f8fa;
+      --ink: #111827;
+      --muted: #667085;
+      --line: #e5e7eb;
+      --blue: #1677ff;
+      --blue-hover: #0f5fd6;
+      --shadow: 0 18px 50px rgba(16, 24, 40, 0.08);
+    }
 
-- Proposer un service simple et accessible.
-- Améliorer continuellement les fonctionnalités.
-- Respecter la confidentialité des utilisateurs.
-- Encourager le respect des droits d'auteur et des conditions d'utilisation des plateformes.
+    * {
+      box-sizing: border-box;
+    }
 
-Utilisation responsable
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
 
-VideoSave est destiné au traitement des fichiers personnels et des contenus que les utilisateurs sont autorisés à télécharger ou à convertir.
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-Les utilisateurs sont responsables du respect des droits d'auteur et des conditions applicables aux contenus utilisés.
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
 
-Merci d'utiliser VideoSave !
+    .nav {
+      width: min(1040px, calc(100% - 32px));
+      min-height: 70px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      background: #111111;
+      border-radius: 11px;
+      font-weight: 900;
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: #475467;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .links a:hover {
+      color: var(--blue);
+    }
+
+    main {
+      width: min(900px, calc(100% - 32px));
+      margin: auto;
+      padding: 46px 0 70px;
+    }
+
+    .hero {
+      padding: 34px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(34px, 6vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -1px;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    section {
+      padding: 34px 0 0;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0 0 15px;
+      color: var(--muted);
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 22px;
+      color: var(--muted);
+    }
+
+    li {
+      margin: 7px 0;
+    }
+
+    .card {
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+
+    .notice {
+      padding: 18px;
+      background: #edf5ff;
+      border: 1px solid #d7e9ff;
+      border-radius: 16px;
+      color: #184f9b;
+      font-weight: 600;
+    }
+
+    footer {
+      padding: 30px 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    footer a {
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    @media (max-width: 650px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 12px 0;
+      }
+
+      .links {
+        width: 100%;
+        gap: 14px;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      .hero {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="/" class="brand" aria-label="Accueil Multi Down">
+        <span class="logo">M</span>
+        <span>Multi Down</span>
+      </a>
+
+      <div class="links">
+        <a href="/">Accueil</a>
+        <a href="/about.html">À propos</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Confidentialité</a>
+        <a href="/terms.html">Conditions</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>À propos de Multi Down</h1>
+
+      <p class="lead">
+        Multi Down est un service indépendant qui propose des outils simples
+        pour analyser certains liens vidéo compatibles et convertir des fichiers
+        vidéo personnels en formats courants comme MP4, MP3, M4A et WAV.
+      </p>
+    </div>
+
+    <section>
+      <h2>Notre objectif</h2>
+
+      <p>
+        L’objectif de Multi Down est de rendre les tâches vidéo courantes plus
+        accessibles : vérifier les informations disponibles d’un lien compatible,
+        choisir une qualité lorsque le service peut la proposer, ou convertir un
+        fichier vidéo personnel vers un format plus pratique.
+      </p>
+
+      <p>
+        Le site est conçu pour rester simple à utiliser sur téléphone, tablette
+        et ordinateur. L’utilisateur peut coller un lien, sélectionner un fichier,
+        choisir un format, puis suivre les messages affichés par l’interface.
+      </p>
+    </section>
+
+    <section>
+      <h2>Ce que Multi Down propose</h2>
+
+      <div class="card">
+        <ul>
+          <li>une interface pour analyser certains liens vidéo compatibles ;</li>
+          <li>des options de qualité vidéo lorsque la source et le service le permettent ;</li>
+          <li>un outil de conversion de fichiers vidéo personnels ;</li>
+          <li>des formats de sortie courants : MP4, MP3, M4A et WAV ;</li>
+          <li>des informations claires sur les limites du service.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Utilisation responsable</h2>
+
+      <p>
+        Multi Down doit être utilisé uniquement avec des contenus que vous possédez,
+        qui sont libres de droits, ou pour lesquels vous avez obtenu une autorisation
+        valable. Les utilisateurs restent responsables du respect des droits d’auteur,
+        des règles des créateurs et des conditions d’utilisation des plateformes.
+      </p>
+
+      <p>
+        Un lien reconnu par l’outil ne signifie pas automatiquement qu’un téléchargement
+        est autorisé ou techniquement possible. Certaines vidéos peuvent être privées,
+        supprimées, géo-restreintes ou protégées par les règles de la plateforme source.
+      </p>
+    </section>
+
+    <section>
+      <h2>Indépendance du service</h2>
+
+      <div class="notice">
+        Multi Down est un service indépendant. Il n’est ni affilié, ni approuvé,
+        ni officiellement associé à TikTok, Facebook, Instagram, Meta ou toute
+        autre plateforme mentionnée sur le site.
+      </div>
+    </section>
+
+    <section>
+      <h2>Gestion du site</h2>
+
+      <p>
+        Multi Down est géré par une personne indépendante depuis le Mali. Le site
+        évolue progressivement afin d’améliorer la clarté des informations, la
+        stabilité des outils et l’expérience des utilisateurs.
+      </p>
+
+      <p>
+        Pour toute question, suggestion ou demande liée au site, vous pouvez
+        utiliser la page de contact officielle.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      © 2026 Multi Down. Tous droits réservés.
+      <br>
+      <a href="/contact.html">Contact</a> ·
+      <a href="/privacy.html">Confidentialité</a> ·
+      <a href="/terms.html">Conditions d’utilisation</a>
+    </p>
+  </footer>
+</body>
+          </html>
