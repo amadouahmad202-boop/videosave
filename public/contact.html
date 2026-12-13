@@ -1,20 +1,336 @@
-Contactez VideoSave
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-Vous avez une question, une suggestion ou besoin d'assistance concernant VideoSave ?
+  <title>Contact – Multi Down</title>
 
-Notre équipe est à votre écoute.
+  <meta
+    name="description"
+    content="Contactez Multi Down pour une question, une suggestion, un problème technique ou une demande liée au service."
+  >
 
-Adresse e-mail
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="apple-touch-icon" href="/icon.png">
 
-contact.videosave1@gmail.com
+  <meta name="theme-color" content="#ffffff">
 
-Vous pouvez nous contacter pour :
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #f7f8fa;
+      --ink: #111827;
+      --muted: #667085;
+      --line: #e5e7eb;
+      --blue: #1677ff;
+      --blue-hover: #0f5fd6;
+      --shadow: 0 18px 50px rgba(16, 24, 40, 0.08);
+    }
 
-- Signaler un problème technique.
-- Poser une question sur le fonctionnement du site.
-- Proposer une amélioration.
-- Signaler un problème lié au contenu ou aux droits d'auteur.
+    * {
+      box-sizing: border-box;
+    }
 
-Nous ferons notre possible pour vous répondre dans les meilleurs délais.
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
 
-Merci de votre confiance !
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      width: min(1040px, calc(100% - 32px));
+      min-height: 70px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      background: #111111;
+      border-radius: 11px;
+      font-weight: 900;
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: #475467;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .links a:hover {
+      color: var(--blue);
+    }
+
+    main {
+      width: min(900px, calc(100% - 32px));
+      margin: auto;
+      padding: 46px 0 70px;
+    }
+
+    .hero {
+      padding: 34px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(34px, 6vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -1px;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    section {
+      padding: 34px 0 0;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0 0 15px;
+      color: var(--muted);
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 22px;
+      color: var(--muted);
+    }
+
+    li {
+      margin: 7px 0;
+    }
+
+    .card {
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+
+    .email-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      margin-top: 8px;
+      padding: 13px 18px;
+      color: #ffffff;
+      background: var(--blue);
+      border-radius: 12px;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .email-box:hover {
+      background: var(--blue-hover);
+    }
+
+    .notice {
+      padding: 18px;
+      background: #edf5ff;
+      border: 1px solid #d7e9ff;
+      border-radius: 16px;
+      color: #184f9b;
+      font-weight: 600;
+    }
+
+    footer {
+      padding: 30px 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    footer a {
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    @media (max-width: 650px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 12px 0;
+      }
+
+      .links {
+        width: 100%;
+        gap: 14px;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      .hero {
+        padding: 24px;
+      }
+
+      .email-box {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="/" class="brand" aria-label="Accueil Multi Down">
+        <span class="logo">M</span>
+        <span>Multi Down</span>
+      </a>
+
+      <div class="links">
+        <a href="/">Accueil</a>
+        <a href="/about.html">À propos</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Confidentialité</a>
+        <a href="/terms.html">Conditions</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Contact</h1>
+
+      <p class="lead">
+        Vous pouvez contacter l’équipe Multi Down pour une question, une
+        suggestion, un problème technique ou une demande liée au service.
+      </p>
+    </div>
+
+    <section>
+      <h2>Adresse de contact</h2>
+
+      <p>
+        Pour toute demande, vous pouvez écrire à l’adresse suivante :
+      </p>
+
+      <a class="email-box" href="mailto:MultiDownloader.app@gmail.com">
+        MultiDownloader.app@gmail.com
+      </a>
+    </section>
+
+    <section>
+      <h2>Quand nous contacter ?</h2>
+
+      <div class="card">
+        <ul>
+          <li>signaler un problème technique sur le site ;</li>
+          <li>poser une question sur l’utilisation de Multi Down ;</li>
+          <li>demander des informations sur la confidentialité ;</li>
+          <li>signaler un contenu, une erreur ou une utilisation abusive ;</li>
+          <li>envoyer une suggestion d’amélioration.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Informations à fournir</h2>
+
+      <p>
+        Pour nous aider à comprendre votre demande, vous pouvez indiquer :
+      </p>
+
+      <div class="card">
+        <ul>
+          <li>le type d’appareil utilisé : téléphone, tablette ou ordinateur ;</li>
+          <li>le navigateur utilisé : Chrome, Safari, Firefox ou autre ;</li>
+          <li>la page concernée ;</li>
+          <li>le message d’erreur affiché, si disponible ;</li>
+          <li>une description claire du problème rencontré.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Demandes liées aux droits</h2>
+
+      <p>
+        Si votre demande concerne un droit d’auteur, une marque, une publication
+        ou une utilisation non autorisée d’un contenu, indiquez clairement les
+        informations nécessaires pour identifier le problème.
+      </p>
+
+      <p>
+        Multi Down est un service indépendant. Les utilisateurs sont responsables
+        de l’utilisation qu’ils font des outils disponibles sur le site.
+      </p>
+    </section>
+
+    <section>
+      <h2>Délai de réponse</h2>
+
+      <div class="notice">
+        Nous faisons le nécessaire pour lire les messages reçus et répondre
+        lorsque cela est possible. Le délai peut varier selon le volume de
+        demandes et la nature du sujet.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      © 2026 Multi Down. Tous droits réservés.
+      <br>
+      <a href="/about.html">À propos</a> ·
+      <a href="/privacy.html">Confidentialité</a> ·
+      <a href="/terms.html">Conditions d’utilisation</a>
+    </p>
+  </footer>
+</body>
+</html>
