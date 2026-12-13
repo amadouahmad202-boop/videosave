@@ -380,7 +380,7 @@ direction:rtl;
 <option value="ar">Ar 🇸🇦</option>
 </select>
 
-<button class="theme-toggle" id="themeToggle" type="button" aria-label="Activer le mode somb">🌙</button>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Activer le mode sombre ">🌙</button>
 <a href="#faq" class="btn btn-soft nav-link">FAQ</a>
 <a href="#telecharger" class="btn btn-primary nav-link" data-i18n="try">Essayer</a>
 </div>
@@ -1381,7 +1381,7 @@ const isDark=theme==="dark";
 document.body.classList.toggle("dark-mode",isDark);
 
 if(themeToggle){
-themeToggle.textContent=isDark?"☀️ Clair":"🌙 Sombre";
+themeToggle.textContent=isDark?"☀️ ":"🌙 ";
 themeToggle.setAttribute("aria-label",isDark?"Activer le mode clair":"Activer le mode sombre");
 }
 
