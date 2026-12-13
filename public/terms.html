@@ -1,79 +1,559 @@
-
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Conditions d'utilisation - VideoSave</title>
-  <meta name="description" content="Conditions d'utilisation du service VideoSave.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Conditions d’utilisation – Multi Down</title>
+
+  <meta
+    name="description"
+    content="Conditions d’utilisation de Multi Down : règles d’utilisation, contenus autorisés, limites du service, responsabilités et contact."
+  >
+
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="apple-touch-icon" href="/icon.png">
+
+  <meta name="theme-color" content="#ffffff">
+
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 850px;
-      margin: 40px auto;
-      padding: 20px;
-      line-height: 1.7;
-      color: #222;
-      background: #f7f7f7;
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #f7f8fa;
+      --ink: #111827;
+      --muted: #667085;
+      --line: #e5e7eb;
+      --blue: #1677ff;
+      --blue-hover: #0f5fd6;
+      --shadow: 0 18px 50px rgba(16, 24, 40, 0.08);
     }
-    h1, h2 { color: #c90024; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      width: min(1040px, calc(100% - 32px));
+      min-height: 70px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      background: #111111;
+      border-radius: 11px;
+      font-weight: 900;
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: #475467;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .links a:hover {
+      color: var(--blue);
+    }
+
+    main {
+      width: min(900px, calc(100% - 32px));
+      margin: auto;
+      padding: 46px 0 70px;
+    }
+
+    .hero {
+      padding: 34px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(34px, 6vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -1px;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
     section {
-      background: white;
-      padding: 20px;
-      margin-bottom: 18px;
-      border-radius: 10px;
+      padding: 34px 0 0;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0 0 15px;
+      color: var(--muted);
+    }
+
+    ul {
+      margin: 0 0 14px;
+      padding-left: 22px;
+      color: var(--muted);
+    }
+
+    li {
+      margin: 7px 0;
+    }
+
+    .card {
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+
+    .notice {
+      padding: 18px;
+      background: #fff7e6;
+      border: 1px solid #ffe2a8;
+      border-radius: 16px;
+      color: #7a4b00;
+      font-weight: 600;
+    }
+
+    .blue-notice {
+      padding: 18px;
+      background: #edf5ff;
+      border: 1px solid #d7e9ff;
+      border-radius: 16px;
+      color: #184f9b;
+      font-weight: 600;
+    }
+
+    .email-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      margin-top: 8px;
+      padding: 13px 18px;
+      color: #ffffff;
+      background: var(--blue);
+      border-radius: 12px;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .email-box:hover {
+      background: var(--blue-hover);
+    }
+
+    footer {
+      padding: 30px 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    footer a,
+    main a:not(.brand):not(.email-box) {
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 650px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 12px 0;
+      }
+
+      .links {
+        width: 100%;
+        gap: 14px;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      .hero {
+        padding: 24px;
+      }
+
+      .email-box {
+        width: 100%;
+        text-align: center;
+      }
     }
   </style>
 </head>
+
 <body>
-  <h1>Conditions d'utilisation de VideoSave</h1>
-  <p><strong>Dernière mise à jour :</strong> 6 décembre 2026</p>
+  <header>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="/" class="brand" aria-label="Accueil Multi Down">
+        <span class="logo">M</span>
+        <span>Multi Down</span>
+      </a>
 
-  <section>
-    <h2>1. Acceptation des conditions</h2>
-    <p>En utilisant VideoSave, vous acceptez les présentes conditions. Si vous ne les acceptez pas, veuillez ne pas utiliser le service.</p>
-  </section>
+      <div class="links">
+        <a href="/">Accueil</a>
+        <a href="/about.html">À propos</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Confidentialité</a>
+        <a href="/terms.html">Conditions</a>
+      </div>
+    </nav>
+  </header>
 
-  <section>
-    <h2>2. Présentation du service</h2>
-    <p>VideoSave propose des fonctionnalités de prévisualisation, d'analyse de liens vidéo et de conversion de fichiers importés. Les fonctionnalités disponibles peuvent évoluer.</p>
-  </section>
+  <main>
+    <div class="hero">
+      <h1>Conditions d’utilisation</h1>
 
-  <section>
-    <h2>3. Utilisation autorisée</h2>
-    <p>Vous devez utiliser VideoSave uniquement à des fins légales. Vous ne devez traiter que les vidéos et fichiers que vous êtes autorisé à utiliser, télécharger, convertir ou partager.</p>
-  </section>
+      <p class="lead">
+        Ces conditions expliquent les règles d’utilisation de Multi Down,
+        les responsabilités des utilisateurs, les limites du service et les
+        usages interdits.
+      </p>
+    </div>
 
-  <section>
-    <h2>4. Droits d'auteur et plateformes tierces</h2>
-    <p>Vous êtes responsable du respect des droits d'auteur, des droits des créateurs et des conditions des plateformes tierces, notamment TikTok, Instagram, YouTube et Facebook.</p>
-    <p>VideoSave ne contourne pas les protections techniques, les restrictions d'accès ou les paramètres de confidentialité des plateformes.</p>
-  </section>
+    <section>
+      <div class="notice">
+        Dernière mise à jour : 13 décembre 2026. En utilisant Multi Down,
+        vous acceptez ces conditions d’utilisation.
+      </div>
+    </section>
 
-  <section>
-    <h2>5. Responsabilité de l'utilisateur</h2>
-    <p>Vous êtes responsable des liens et fichiers que vous soumettez ainsi que de l'utilisation que vous faites des résultats obtenus. N'utilisez pas le service pour porter atteinte aux droits d'autrui.</p>
-  </section>
+    <section>
+      <h2>1. Présentation de Multi Down</h2>
 
-  <section>
-    <h2>6. Disponibilité du service</h2>
-    <p>VideoSave est fourni selon sa disponibilité. Nous ne garantissons pas un fonctionnement ininterrompu ni la compatibilité avec tous les liens ou formats vidéo.</p>
-  </section>
+      <p>
+        Multi Down est un service indépendant qui propose des outils permettant
+        d’analyser certains liens vidéo compatibles et de convertir des fichiers
+        vidéo personnels vers des formats courants, notamment MP4, MP3, M4A et
+        WAV.
+      </p>
 
-  <section>
-    <h2>7. Limitation de responsabilité</h2>
-    <p>Dans les limites autorisées par la loi, VideoSave ne peut être tenu responsable des usages illicites effectués par les utilisateurs ni des interruptions ou indisponibilités des services tiers.</p>
-  </section>
+      <p>
+        Le service est conçu pour une utilisation simple sur téléphone, tablette
+        et ordinateur. Les résultats peuvent varier selon la source, le type de
+        fichier, la disponibilité technique, les restrictions des plateformes et
+        les droits applicables.
+      </p>
+    </section>
 
-  <section>
-    <h2>8. Modifications</h2>
-    <p>Ces conditions peuvent être mises à jour. La date de dernière mise à jour sera indiquée en haut de cette page.</p>
-  </section>
+    <section>
+      <h2>2. Acceptation des conditions</h2>
 
-  <section>
-    <h2>9. Contact</h2>
-    <p>Pour toute question concernant ces conditions, contactez le responsable de VideoSave à l'adresse e-mail indiquée sur le site.</p>
-  </section>
+      <p>
+        En accédant à Multi Down ou en utilisant ses outils, vous reconnaissez
+        avoir lu, compris et accepté les présentes conditions. Si vous n’acceptez
+        pas ces conditions, vous ne devez pas utiliser le site.
+      </p>
+
+      <p>
+        Ces conditions peuvent être modifiées afin de tenir compte de l’évolution
+        du site, des obligations légales, des services utilisés ou des règles des
+        plateformes concernées.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Utilisation autorisée</h2>
+
+      <p>
+        Vous pouvez utiliser Multi Down uniquement dans un cadre légal et
+        responsable. Vous devez notamment vous assurer que vous avez le droit
+        d’analyser, de télécharger, de convertir ou d’utiliser le contenu concerné.
+      </p>
+
+      <div class="card">
+        <p>Vous devez utiliser le service uniquement avec :</p>
+
+        <ul>
+          <li>des contenus que vous possédez ;</li>
+          <li>des contenus libres de droits ;</li>
+          <li>des contenus pour lesquels vous avez une autorisation valable ;</li>
+          <li>des fichiers personnels que vous avez le droit de modifier ;</li>
+          <li>des usages conformes aux lois applicables et aux conditions des plateformes.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Usages interdits</h2>
+
+      <p>
+        Vous vous engagez à ne pas utiliser Multi Down pour des usages interdits,
+        abusifs, illégaux ou contraires aux droits de tiers.
+      </p>
+
+      <div class="card">
+        <ul>
+          <li>télécharger ou convertir un contenu sans droit ou sans autorisation ;</li>
+          <li>violer les droits d’auteur, les marques ou les droits de créateurs ;</li>
+          <li>contourner des protections techniques ou des restrictions d’accès ;</li>
+          <li>utiliser le service pour diffuser des contenus illégaux ou nuisibles ;</li>
+          <li>envoyer des fichiers contenant des données sensibles ou confidentielles ;</li>
+          <li>perturber le fonctionnement du site, du serveur ou des outils ;</li>
+          <li>automatiser abusivement des requêtes ou tenter de surcharger le service ;</li>
+          <li>utiliser le site d’une manière contraire aux règles des plateformes sources.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Responsabilité de l’utilisateur</h2>
+
+      <p>
+        Vous êtes seul responsable de l’utilisation que vous faites de Multi Down,
+        des liens que vous soumettez, des fichiers que vous envoyez, des contenus
+        que vous téléchargez ou convertissez, et de l’usage que vous faites des
+        fichiers obtenus.
+      </p>
+
+      <p>
+        Multi Down ne vous accorde aucun droit sur les contenus appartenant à des
+        tiers. Vous devez respecter les lois applicables, les droits d’auteur, les
+        droits des créateurs, les licences, les règles de confidentialité et les
+        conditions d’utilisation des plateformes concernées.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Limites du service</h2>
+
+      <p>
+        Multi Down ne garantit pas que tous les liens ou tous les fichiers
+        fonctionneront. Un lien peut ne pas être reconnu ou ne pas proposer
+        d’option exploitable pour plusieurs raisons.
+      </p>
+
+      <div class="card">
+        <ul>
+          <li>la vidéo peut être privée, supprimée, bloquée ou inaccessible ;</li>
+          <li>la plateforme peut appliquer des restrictions techniques ;</li>
+          <li>le fichier source peut être endommagé, incomplet ou trop volumineux ;</li>
+          <li>le format ou le codec peut ne pas être pris en charge ;</li>
+          <li>la connexion, le navigateur ou l’appareil peut empêcher le traitement ;</li>
+          <li>le serveur peut être temporairement indisponible ou limité.</li>
+        </ul>
+      </div>
+
+      <p>
+        Le service peut être modifié, suspendu ou interrompu à tout moment, avec
+        ou sans préavis, notamment pour maintenance, amélioration, sécurité ou
+        respect d’une règle légale ou technique.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Fichiers envoyés pour conversion</h2>
+
+      <p>
+        Lorsque vous envoyez un fichier pour conversion, vous confirmez que vous
+        avez le droit de traiter ce fichier et que son contenu ne viole aucun
+        droit de tiers.
+      </p>
+
+      <div class="notice">
+        La durée exacte de conservation technique des fichiers après traitement
+        n’a pas été vérifiée. N’envoyez donc pas de fichiers sensibles,
+        confidentiels, privés, professionnels importants ou contenant des données
+        personnelles que vous ne souhaitez pas exposer.
+      </div>
+
+      <p>
+        Vous devez conserver vos propres copies de fichiers. Multi Down ne doit
+        pas être utilisé comme solution de stockage, d’archivage ou de sauvegarde.
+      </p>
+    </section>
+
+    <section>
+      <h2>8. Propriété intellectuelle du site</h2>
+
+      <p>
+        Les éléments propres à Multi Down, notamment le nom du service, la structure
+        du site, les textes, l’interface, les éléments graphiques et le code du site,
+        peuvent être protégés par les règles applicables en matière de propriété
+        intellectuelle.
+      </p>
+
+      <p>
+        Vous ne devez pas copier, reproduire, détourner ou exploiter les éléments
+        du site d’une manière qui porterait atteinte à Multi Down ou à des tiers.
+      </p>
+    </section>
+
+    <section>
+      <h2>9. Plateformes tierces</h2>
+
+      <p>
+        Multi Down peut mentionner certaines plateformes afin d’indiquer des types
+        de liens compatibles ou des usages possibles. Ces mentions ne signifient
+        pas que Multi Down est affilié, approuvé ou officiellement associé à ces
+        plateformes.
+      </p>
+
+      <div class="blue-notice">
+        Multi Down est indépendant et n’est ni affilié, ni approuvé, ni
+        officiellement associé à TikTok, Facebook, Instagram, Meta ou toute autre
+        plateforme mentionnée sur le site.
+      </div>
+    </section>
+
+    <section>
+      <h2>10. Publicités et services tiers</h2>
+
+      <p>
+        Multi Down peut utiliser des services tiers pour la mesure d’audience, la
+        gestion de scripts, la sécurité, l’hébergement ou la publicité. Le site
+        peut notamment contenir des scripts Google Tag Manager et Google AdSense.
+      </p>
+
+      <p>
+        Si le site est approuvé par Google AdSense, des publicités peuvent être
+        affichées. Ces publicités peuvent être soumises aux règles de Google et
+        utiliser des cookies ou technologies similaires conformément aux règles
+        applicables.
+      </p>
+    </section>
+
+    <section>
+      <h2>11. Absence de garantie</h2>
+
+      <p>
+        Multi Down est fourni tel quel. Nous faisons des efforts pour proposer un
+        service clair et fonctionnel, mais nous ne garantissons pas l’absence
+        d’erreur, l’accès permanent, la compatibilité avec toutes les sources,
+        tous les appareils ou tous les fichiers.
+      </p>
+
+      <p>
+        Vous utilisez le service à vos propres risques, dans le respect des règles
+        applicables.
+      </p>
+    </section>
+
+    <section>
+      <h2>12. Limitation de responsabilité</h2>
+
+      <p>
+        Dans la mesure permise par les règles applicables, Multi Down ne peut pas
+        être tenu responsable des conséquences liées à une mauvaise utilisation du
+        service, à l’envoi de fichiers non autorisés, à une violation de droits, à
+        une perte de données, à une interruption du service ou à l’utilisation d’un
+        contenu obtenu via le site.
+      </p>
+    </section>
+
+    <section>
+      <h2>13. Signalement et contact</h2>
+
+      <p>
+        Pour signaler un problème, une erreur, un contenu, une question liée aux
+        droits ou une demande concernant le service, vous pouvez nous contacter à
+        l’adresse suivante :
+      </p>
+
+      <a class="email-box" href="mailto:MultiDownloader.app@gmail.com">
+        MultiDownloader.app@gmail.com
+      </a>
+    </section>
+
+    <section>
+      <h2>14. Loi applicable</h2>
+
+      <p>
+        Multi Down est géré depuis le Mali. Les présentes conditions doivent être
+        interprétées en tenant compte des règles applicables et du contexte du
+        service. En cas de question ou de réclamation, nous vous invitons d’abord
+        à nous contacter afin de rechercher une solution raisonnable.
+      </p>
+    </section>
+
+    <section>
+      <h2>15. Modification des conditions</h2>
+
+      <p>
+        Ces conditions peuvent être mises à jour à tout moment. La date de mise à
+        jour indiquée en haut de la page permet d’identifier la version en vigueur.
+        En continuant à utiliser Multi Down après une mise à jour, vous acceptez
+        les conditions modifiées.
+      </p>
+    </section>
+
+    <section>
+      <div class="blue-notice">
+        Résumé : utilisez Multi Down uniquement avec des contenus autorisés,
+        respectez les droits d’auteur et les conditions des plateformes, et
+        n’envoyez pas de fichiers sensibles.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      © 2026 Multi Down. Tous droits réservés.
+      <br>
+      <a href="/about.html">À propos</a> ·
+      <a href="/contact.html">Contact</a> ·
+      <a href="/privacy.html">Confidentialité</a>
+    </p>
+  </footer>
 </body>
 </html>
