@@ -562,10 +562,9 @@ main{
 
 /* ESPACE PUBLICITAIRE */
 
-.download-ad-space{
-  width:100%;
-  min-height:280px;
-}
+  .download-ad-space{
+  display:none;
+  } 
 
 /* CONVERSION */
 
@@ -1484,6 +1483,109 @@ body.dark-mode .mobile-links{
     height: 38px;
     flex-shrink: 0;
   }
+}
+/* GUIDE INFORMATIF */
+.useful-guide {
+  width: min(1040px, calc(100% - 40px));
+  margin: auto;
+  padding: 54px 0;
+}
+
+.guide-intro {
+  max-width: 760px;
+  margin-bottom: 26px;
+}
+
+.guide-intro h2 {
+  margin: 0;
+  font-size: clamp(29px, 4vw, 44px);
+  line-height: 1.15;
+}
+
+.guide-intro p {
+  margin: 13px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.guide-card {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.guide-card h3 {
+  margin: 0 0 10px;
+  font-size: 19px;
+}
+
+.guide-card p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.guide-card p:last-child {
+  margin-bottom: 0;
+}
+
+.guide-card ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.guide-card li {
+  margin: 6px 0;
+}
+
+.guide-warning {
+  margin-top: 14px;
+  padding: 18px;
+  color: #184f9b;
+  background: var(--blue-soft);
+  border: 1px solid #d7e9ff;
+  border-radius: 15px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+body.dark-mode .guide-card {
+  color: #f5f5f5;
+  background: #1e1e1e;
+  border-color: #383838;
+}
+
+body.dark-mode .guide-warning {
+  color: #d5e8ff;
+  background: #17253a;
+  border-color: #294669;
+}
+
+@media (max-width: 700px) {
+  .useful-guide {
+    width: calc(100% - 24px);
+    padding: 43px 0;
+  }
+
+  .guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-card {
+    padding: 18px;
+  }
 }  
 </style>
 </head>
@@ -2084,6 +2186,129 @@ body.dark-mode .mobile-links{
   </section>
 
   <!-- FAQ -->
+  <section class="useful-guide" id="guide-pratique">
+  <div class="guide-intro">
+    <div class="section-kicker">Guide pratique</div>
+
+    <h2>Mieux comprendre l’analyse, le téléchargement et la conversion.</h2>
+
+    <p>
+      Multi Down propose deux fonctions différentes : l’analyse de certains
+      liens vidéo compatibles et la conversion de fichiers personnels. Ce guide
+      explique leur fonctionnement, leurs limites et les précautions à prendre.
+    </p>
+  </div>
+
+  <div class="guide-grid">
+    <article class="guide-card">
+      <h3>Comment fonctionne l’analyse d’un lien ?</h3>
+
+      <p>
+        Lorsque tu colles un lien, Multi Down l’envoie au serveur afin de
+        vérifier sa structure et d’identifier la plateforme concernée. Si la
+        source est compatible et accessible, le service peut afficher le titre,
+        la miniature et les qualités vidéo disponibles.
+      </p>
+
+      <p>
+        La reconnaissance d’un lien ne garantit pas qu’un téléchargement sera
+        proposé. La disponibilité dépend de la plateforme, des restrictions de
+        la publication et des possibilités techniques du service.
+      </p>
+    </article>
+
+    <article class="guide-card">
+      <h3>Pourquoi certains liens ne fonctionnent-ils pas ?</h3>
+
+      <p>Un lien peut échouer lorsque :</p>
+
+      <ul>
+        <li>la vidéo est privée ou réservée à certains utilisateurs ;</li>
+        <li>la publication a été supprimée ou rendue indisponible ;</li>
+        <li>la plateforme impose une restriction géographique ;</li>
+        <li>le lien est incomplet, raccourci ou incorrect ;</li>
+        <li>la plateforme a modifié son fonctionnement technique ;</li>
+        <li>le serveur ne peut pas accéder temporairement à la source.</li>
+      </ul>
+    </article>
+
+    <article class="guide-card">
+      <h3>Quelle différence entre MP4, MP3, M4A et WAV ?</h3>
+
+      <p>
+        <strong>MP4</strong> conserve la vidéo et le son dans un format
+        compatible avec la majorité des téléphones, navigateurs et ordinateurs.
+      </p>
+
+      <p>
+        <strong>MP3</strong> contient uniquement l’audio. Il est pratique pour
+        l’écoute et produit généralement un fichier plus léger.
+      </p>
+
+      <p>
+        <strong>M4A</strong> est également un format audio compressé. Il peut
+        offrir une bonne qualité avec une taille de fichier réduite.
+      </p>
+
+      <p>
+        <strong>WAV</strong> contient un audio non compressé. Sa taille est plus
+        importante, mais il peut être utile pour le montage ou le traitement du
+        son.
+      </p>
+    </article>
+
+    <article class="guide-card">
+      <h3>Comment préparer un fichier avant conversion ?</h3>
+
+      <ul>
+        <li>vérifie que la vidéo s’ouvre correctement sur ton appareil ;</li>
+        <li>assure-toi que le fichier ne dépasse pas 500 Mo ;</li>
+        <li>choisis MP4 si tu veux conserver l’image et le son ;</li>
+        <li>choisis MP3, M4A ou WAV si tu souhaites uniquement l’audio ;</li>
+        <li>garde la page ouverte pendant toute la conversion ;</li>
+        <li>prévois assez d’espace libre pour recevoir le résultat.</li>
+      </ul>
+    </article>
+
+    <article class="guide-card">
+      <h3>Que faire si la conversion échoue ?</h3>
+
+      <p>
+        Commence par vérifier la taille et l’état du fichier. Une vidéo
+        incomplète, endommagée ou utilisant un codec non pris en charge peut
+        empêcher le traitement.
+      </p>
+
+      <p>
+        Tu peux essayer avec un fichier plus court, un autre navigateur ou une
+        connexion plus stable. Si le problème continue, utilise la page de
+        contact en indiquant ton appareil, ton navigateur et le message d’erreur.
+      </p>
+    </article>
+
+    <article class="guide-card">
+      <h3>Utilisation responsable</h3>
+
+      <p>
+        Utilise Multi Down uniquement pour des contenus que tu possèdes, qui
+        sont libres de droits ou pour lesquels tu as reçu une autorisation
+        valable.
+      </p>
+
+      <p>
+        Tu dois respecter les droits d’auteur, les autorisations des créateurs
+        et les conditions d’utilisation des plateformes. Multi Down est un
+        service indépendant et n’est pas affilié aux plateformes mentionnées.
+      </p>
+    </article>
+  </div>
+
+  <div class="guide-warning">
+    <strong>Important :</strong> n’envoie pas de fichier contenant des données
+    sensibles, privées ou confidentielles. La durée exacte de conservation
+    technique des fichiers après traitement n’a pas été vérifiée.
+  </div>
+</section>
   <section class="content" id="faq">
     <div class="section-head">
       <div class="section-kicker" data-i18n="help">
