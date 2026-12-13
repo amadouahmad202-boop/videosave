@@ -1387,6 +1387,104 @@ body.dark-mode .mobile-links{
     gap:18px;
   }
 }
+/* Mentions compactes sur une seule ligne */
+.proof {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 11px;
+}
+
+.proof > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.proof i {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  font-size: 10px;
+}
+
+/* Sélecteur de langue plus lisible */
+.nav .language-select {
+  width: 104px;
+  height: 44px;
+  padding: 0 8px;
+  font-size: 17px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* Téléphone */
+@media (max-width: 600px) {
+  .proof {
+    display: flex;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 7px;
+    font-size: 9px;
+  }
+
+  .proof > span {
+    gap: 3px;
+  }
+
+  .proof i {
+    width: 12px;
+    height: 12px;
+    font-size: 8px;
+  }
+
+  .nav .language-select {
+    width: 92px;
+    height: 40px;
+    padding: 0 6px;
+    font-size: 16px;
+  }
+}
+
+/* Très petits téléphones */
+@media (max-width: 360px) {
+  .proof {
+    gap: 5px;
+    font-size: 8px;
+  }
+
+  .proof > span {
+    gap: 2px;
+  }
+
+  .nav {
+    gap: 4px;
+  }
+
+  .nav-actions {
+    gap: 4px;
+  }
+
+  .nav .brand {
+    gap: 4px;
+    font-size: 14px;
+  }
+
+  .nav .language-select {
+    width: 86px;
+  }
+
+  .nav .theme-toggle,
+  .nav .menu-btn {
+    width: 34px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+}  
 </style>
 </head>
 
