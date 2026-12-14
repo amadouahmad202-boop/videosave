@@ -26,7 +26,7 @@ const MAX_SOCIAL_SIZE = 100 * 1024 * 1024;
 const MAX_CONCURRENT_JOBS = 1;
 
 let activeJobs = 0;
-
+const remoteJobs = new Map();
 const TEMP_PREFIX = "multidown-";
 
 // ======================================================
@@ -877,6 +877,310 @@ function downloadRemoteFile({
     });
   }
 
+  if (!acquireJob(res)) return;
+
+  const jobId = randomUUID();
+  const folder = createTempFolder("remote");
+  let released = false;
+
+  const job = {
+    id: jobId,
+    folder,
+    child: null,
+    file: null,
+    filename: null,
+    status: "processing",
+    percent: 0,
+    step: "video",
+    message: "Préparation du téléchargement…",
+    clients: new Set(),
+    released: false,
+    cancelled: false,
+    cleanupTimer: null
+  };
+
+  const release = () => {
+    if (released) return;
+    released = true;
+    job.released = true;
+    releaseJob();
+  };
+
+  const sendProgress = () => {
+    const payload = JSON.stringify({
+      status: job.status,
+      percent: job.percent,
+      step: job.step,
+      message: job.message
+    });
+
+    for (const client of job.clients) {
+      if (!client.destroyed) {
+        client.write(`data: ${payload}\n\n`);
+      }
+    }
+  };
+
+  const cleanup = () => {
+    if (job.cleanupTimer) {
+      clearTimeout(job.cleanupTimer);
+    }
+
+    if (job.child && job.child.exitCode === null) {
+      job.child.kill("SIGKILL");
+    }
+
+    for (const client of job.clients) {
+      if (!client.destroyed) client.end();
+    }
+
+    job.clients.clear();
+    removeFolder(folder);
+    remoteJobs.delete(jobId);
+    release();
+  };
+
+  const expire = () => {
+    job.cleanupTimer = setTimeout(cleanup, 15 * 60 * 1000);
+  };
+
+  remoteJobs.set(jobId, job);
+
+  res.status(202).json({
+    ok: true,
+    jobId
+  });
+
+  (async () => {
+    try {
+      await fs.promises.mkdir(folder, { recursive: true });
+
+      const { metadata } = await getRemoteMetadata(validated.url);
+
+if (job.cancelled) return;
+
+const formats = metadata.formats || [];
+
+      let args = [
+        "--no-playlist",
+        "--newline",
+        "--no-warnings",
+        "--socket-timeout",
+        "30",
+        "--max-filesize",
+        "100M",
+        "--output",
+        path.join(folder, "%(id)s.%(ext)s"),
+        "--print",
+        "after_move:filepath"
+      ];
+
+      if (type === "video") {
+        const selected = formats.find(format =>
+          String(format.format_id) === String(formatId) &&
+          format.vcodec &&
+          format.vcodec !== "none"
+        );
+
+        if (!selected) {
+          throw new Error("Cette qualité n'est plus disponible.");
+        }
+
+        const hasAudio =
+          selected.acodec && selected.acodec !== "none";
+
+        args.push(
+          "-f",
+          hasAudio
+            ? String(selected.format_id)
+            : `${selected.format_id}+bestaudio/${selected.format_id}`,
+          "--merge-output-format",
+          "mp4"
+        );
+
+        job.filename = "multidown.mp4";
+      } else if (type === "audio") {
+        if (!["mp3", "m4a", "wav"].includes(audioFormat)) {
+          throw new Error("Format audio non pris en charge.");
+        }
+
+        args.push(
+          "-f",
+          formatId || "bestaudio",
+          "-x",
+          "--audio-format",
+          audioFormat,
+          "--audio-quality",
+          "0"
+        );
+
+        job.filename = `multidown.${audioFormat}`;
+      } else {
+        throw new Error("Type de téléchargement invalide.");
+      }
+
+      args.push(validated.url);
+
+      job.message = "Téléchargement de la vidéo…";
+      sendProgress();
+
+      const result = await new Promise((resolve, reject) => {
+        const child = spawn(YT_DLP, args, {
+          shell: false,
+          windowsHide: true
+        });
+
+        job.child = child;
+
+        let stdout = "";
+        let stderr = "";
+        let lastPercent = 0;
+        let audioDetected = false;
+
+        const timer = setTimeout(() => {
+          child.kill("SIGKILL");
+          reject(new Error("Délai de téléchargement dépassé."));
+        }, 300000);
+
+        child.stdout.on("data", chunk => {
+          stdout += chunk.toString();
+
+          if (stdout.length > 30000) {
+            stdout = stdout.slice(-30000);
+          }
+        });
+
+        child.stderr.on("data", chunk => {
+          const text = chunk.toString();
+
+          stderr += text;
+
+          if (stderr.length > 20000) {
+            stderr = stderr.slice(-20000);
+          }
+
+          for (const line of text.split(/\r?\n/)) {
+            if (
+              line.includes("[Merger]") ||
+              line.includes("[VideoRemuxer]") ||
+              line.toLowerCase().includes("merging formats")
+            ) {
+              job.step = "merge";
+              job.message = "Fusion des pistes vidéo et audio…";
+              job.percent = Math.max(job.percent, 95);
+              sendProgress();
+              continue;
+            }
+
+            const match = line.match(/(\d+(?:\.\d+)?)%/);
+
+            if (match) {
+              const percent = Math.min(
+                99,
+                Math.max(0, Number(match[1]))
+              );
+
+              if (
+                percent < lastPercent - 20 &&
+                !audioDetected
+              ) {
+                audioDetected = true;
+                job.step = "audio";
+                job.message = "Téléchargement de la piste audio…";
+              } else if (job.step !== "merge") {
+                job.step = audioDetected ? "audio" : "video";
+                job.message = audioDetected
+                  ? "Téléchargement de la piste audio…"
+                  : "Téléchargement de la vidéo…";
+              }
+
+              lastPercent = percent;
+              job.percent = Math.max(job.percent, percent);
+              sendProgress();
+            }
+          }
+        });
+
+        child.once("error", error => {
+          clearTimeout(timer);
+          reject(error);
+        });
+
+        child.once("close", code => {
+          clearTimeout(timer);
+
+          if (job.cancelled) {
+            return reject(new Error("Téléchargement arrêté."));
+          }
+
+          if (code !== 0) {
+            console.error(
+              "[REMOTE DOWNLOAD]",
+              stderr.slice(-2500)
+            );
+
+            return reject(
+              new Error("Téléchargement impossible.")
+            );
+          }
+
+          resolve(stdout.trim());
+        });
+      });
+
+      if (job.cancelled) return;
+
+      const outputPath = result
+        .split(/\r?\n/)
+        .filter(Boolean)
+        .pop();
+
+      if (!outputPath) {
+        throw new Error("Aucun fichier n'a été généré.");
+      }
+
+      const root = path.resolve(folder) + path.sep;
+      const file = path.resolve(outputPath);
+
+      if (!file.startsWith(root)) {
+        throw new Error("Chemin de fichier non autorisé.");
+      }
+
+      const stats = await fs.promises.stat(file);
+
+      if (
+        !stats.isFile() ||
+        stats.size > MAX_SOCIAL_SIZE
+      ) {
+        throw new Error("Fichier absent ou supérieur à 100 Mo.");
+      }
+
+      job.file = file;
+      job.status = "completed";
+      job.percent = 100;
+      job.step = "done";
+      job.message = "Téléchargement terminé.";
+
+      release();
+      sendProgress();
+      expire();
+
+    } catch (error) {
+      console.error("[REMOTE JOB]", error.message);
+
+      if (job.cancelled) return;
+
+      job.status = "error";
+      job.message = error.message || "Téléchargement impossible.";
+
+      release();
+      sendProgress();
+      expire();
+    }
+  })();
+}
+
+
   // YouTube est maintenant autorisé ici.
   // Il utilise le même traitement vidéo que les autres plateformes.
 
@@ -1688,6 +1992,165 @@ app.post("/api/media/remote/info", async (req, res) => {
     });
   }
 });
+
+// ======================================================
+// PROGRESSION DES TÉLÉCHARGEMENTS DISTANTS
+// ======================================================
+
+// Démarrer un téléchargement
+app.post("/api/media/remote/jobs", (req, res) => {
+  const { url, type, formatId, audioFormat } = req.body || {};
+
+  if (typeof url !== "string" || !url.trim()) {
+    return res.status(400).json({
+      ok: false,
+      error: "Lien vidéo manquant."
+    });
+  }
+
+  if (!["video", "audio"].includes(type)) {
+    return res.status(400).json({
+      ok: false,
+      error: "Type de téléchargement invalide."
+    });
+  }
+
+  if (type === "video" && !formatId) {
+    return res.status(400).json({
+      ok: false,
+      error: "Choisis une qualité vidéo."
+    });
+  }
+
+  downloadRemoteFile({
+    url: url.trim(),
+    type,
+    formatId,
+    audioFormat,
+    res
+  });
+});
+
+// Recevoir la progression en direct
+app.get("/api/media/remote/progress/:jobId", (req, res) => {
+  const job = remoteJobs.get(req.params.jobId);
+
+  if (!job) {
+    return res.status(404).end();
+  }
+
+  res.setHeader("Content-Type", "text/event-stream");
+  res.setHeader("Cache-Control", "no-cache, no-transform");
+  res.setHeader("Connection", "keep-alive");
+  res.flushHeaders();
+
+  job.clients.add(res);
+
+  res.write("data: " + JSON.stringify({
+    status: job.status,
+    percent: job.percent,
+    step: job.step,
+    message: job.message
+  }) + "\n\n");
+
+  const heartbeat = setInterval(() => {
+    if (!res.destroyed) {
+      res.write(": heartbeat\n\n");
+    }
+  }, 20000);
+
+  res.on("close", () => {
+    clearInterval(heartbeat);
+    job.clients.delete(res);
+  });
+});
+
+// Télécharger le fichier terminé
+app.get("/api/media/remote/file/:jobId", (req, res) => {
+  const job = remoteJobs.get(req.params.jobId);
+
+  if (!job || job.status !== "completed" || !job.file) {
+    return res.status(404).json({
+      ok: false,
+      error: "Fichier indisponible ou téléchargement non terminé."
+    });
+  }
+
+  res.download(job.file, job.filename, error => {
+    if (error) {
+      console.error("[REMOTE FILE]", error.message);
+    }
+
+    if (job.cleanupTimer) {
+      clearTimeout(job.cleanupTimer);
+    }
+
+    removeFolder(job.folder);
+
+    for (const client of job.clients) {
+      if (!client.destroyed) client.end();
+    }
+
+    job.clients.clear();
+    remoteJobs.delete(job.id);
+  });
+});
+
+// Arrêter un téléchargement
+app.post("/api/media/remote/cancel/:jobId", (req, res) => {
+  const job = remoteJobs.get(req.params.jobId);
+
+  if (!job) {
+    return res.status(404).json({
+      ok: false,
+      error: "Traitement introuvable."
+    });
+  }
+
+  job.cancelled = true;
+
+  if (job.child && job.child.exitCode === null) {
+    job.child.kill("SIGKILL");
+  }
+
+  job.status = "error";
+  job.message = "Téléchargement arrêté.";
+
+  for (const client of job.clients) {
+    if (!client.destroyed) {
+      client.write("data: " + JSON.stringify({
+        status: "error",
+        percent: job.percent,
+        step: job.step,
+        message: job.message
+      }) + "\n\n");
+    }
+  }
+
+  if (job.cleanupTimer) {
+    clearTimeout(job.cleanupTimer);
+  }
+
+  removeFolder(job.folder);
+
+  for (const client of job.clients) {
+    if (!client.destroyed) client.end();
+  }
+
+  job.clients.clear();
+  remoteJobs.delete(job.id);
+
+  if (!job.released) {
+    job.released = true;
+    releaseJob();
+  }
+
+  res.json({
+    ok: true,
+    message: "Téléchargement arrêté."
+  });
+});
+
 
 // ======================================================
 // TÉLÉCHARGEMENT DISTANT
