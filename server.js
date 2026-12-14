@@ -180,30 +180,32 @@ res
 );
 });
 
+
 app.get("/sitemap.xml", (req, res) => {
-const urls = [
-"/",
-"/about.html",
-"/privacy.html",
-"/terms.html",
-"/contact.html"
-];
+  const urls = [
+    "/",
+    "/about.html",
+    "/privacy.html",
+    "/terms.html",
+    "/contact.html"
+  ];
 
-const sitemap = [
-'<?xml version="1.0" encoding="UTF-8"?>',
-'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-...urls.map(url =>
-  <url><loc>https://multidownloader.app${url}</loc></url>
-),
-"</urlset>"
-].join("\n");
+  const sitemap = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...urls.map(url =>
+      `  <url><loc>https://multidownloader.app${url}</loc></url>`
+    ),
+    "</urlset>"
+  ].join("\n");
 
-res.status(200).type("application/xml").send(sitemap);
+  res.status(200).type("application/xml").send(sitemap);
 });
 
 // ======================================================
 // FICHIERS STATIQUES
 // ======================================================
+
 
 app.use(
 express.static(path.join(__dirname, "public"), {
