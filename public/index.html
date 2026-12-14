@@ -1586,7 +1586,100 @@ body.dark-mode .guide-warning {
   .guide-card {
     padding: 18px;
   }
-}  
+}
+  .remote-progress {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 12px;
+  background: #f1f2f3;
+  color: #202124;
+}
+
+.remote-progress[hidden] {
+  display: none;
+}
+
+.remote-progress-header,
+.remote-progress-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.remote-progress-header strong {
+  font-size: 15px;
+}
+
+.remote-progress-header p {
+  margin: 5px 0 14px;
+  font-size: 13px;
+  color: #666;
+}
+
+#remoteProgressPercent {
+  font-size: 22px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.remote-progress-track {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #d9dcdf;
+}
+
+#remoteProgressBar {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: #20b56b;
+  transition: width 0.25s ease;
+}
+
+.remote-progress-details {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+#remoteCancelButton {
+  border: 0;
+  border-radius: 7px;
+  padding: 8px 13px;
+  background: #e3e5e7;
+  color: #222;
+  cursor: pointer;
+}
+
+.remote-progress-steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 20px;
+  font-size: 12px;
+  color: #858585;
+}
+
+.remote-progress-steps span.active {
+  color: #159b59;
+  font-weight: 700;
+}
+
+.remote-progress-steps span.completed {
+  color: #159b59;
+}
+
+@media (max-width: 480px) {
+  .remote-progress {
+    padding: 14px;
+  }
+
+  .remote-progress-steps {
+    gap: 5px;
+    font-size: 10px;
+  }
+}
 </style>
 </head>
 
@@ -1793,39 +1886,54 @@ body.dark-mode .guide-warning {
           </p>
 
           <div class="remote-options" id="remoteOptions">
-            <h4 id="qualityCount">0 qualité disponible</h4>
+  <h4 id="qualityCount">0 qualité disponible</h4>
 
-            <div class="remote-group">
-              <select
-                id="remoteVideoFormat"
-                aria-label="Choisir une qualité vidéo"
-                disabled
-              >
-                <option value="">Aucune qualité reçue</option>
-              </select>
-            </div>
+  <div class="remote-group">
+    <select id="remoteVideoFormat" aria-label="Choisir une qualité vidéo" disabled>
+      <option value="">Aucune qualité reçue</option>
+    </select>
+  </div>
 
-            <button
-              class="btn btn-primary remote-download"
-              id="remoteVideoButton"
-              type="button"
-              disabled
-              data-i18n="downloadVideo"
-            >
-              Télécharger la vidéo
-            </button>
+  <button
+    class="btn btn-primary remote-download"
+    id="remoteVideoButton"
+    type="button"
+    disabled
+    data-i18n="downloadVideo">
+    Télécharger la vidéo
+  </button>
 
-            <p
-              class="status"
-              id="remoteStatus"
-              role="status"
-              aria-live="polite"
-            >
-              Les qualités disponibles apparaîtront après l’analyse.
-            </p>
-          </div>
-        </div>
+  <div id="remoteProgress" class="remote-progress" hidden>
+    <div class="remote-progress-header">
+      <div>
+        <strong>Nécessite un traitement</strong>
+        <p id="remoteProgressStatus">Préparation du téléchargement…</p>
+      </div>
+      <span id="remoteProgressPercent">0%</span>
+    </div>
 
+    <div class="remote-progress-track">
+      <div id="remoteProgressBar"></div>
+    </div>
+
+    <div class="remote-progress-details">
+      <span id="remoteProgressStep">Préparation</span>
+      <button id="remoteCancelButton" type="button">Arrêter</button>
+    </div>
+
+    <div class="remote-progress-steps">
+      <span data-step="video">Vidéo</span>
+      <span data-step="audio">Audio</span>
+      <span data-step="merge">Fusionner</span>
+      <span data-step="done">Terminé</span>
+    </div>
+  </div>
+
+  <p class="status" id="remoteStatus" role="status" aria-live="polite">
+    Les qualités disponibles apparaîtront après l’analyse.
+  </p>
+  </div>
+          
         <div class="proof">
           <span>
             <i>✓</i>
@@ -3755,48 +3863,181 @@ function initializeMultiDown() {
     }
   });
 
-  /* TÉLÉCHARGEMENT DISTANT */
+  /* TÉLÉCHARGEMENT DISTANT AVEC PROGRESSION */
 
-  document
-    .getElementById("remoteVideoButton")
-    .addEventListener("click", function() {
-      const url = input.value.trim();
+const remoteVideoButton = document.getElementById("remoteVideoButton");
+const remoteProgress = document.getElementById("remoteProgress");
+const remoteProgressBar = document.getElementById("remoteProgressBar");
+const remoteProgressPercent = document.getElementById("remoteProgressPercent");
+const remoteProgressStatus = document.getElementById("remoteProgressStatus");
+const remoteProgressStep = document.getElementById("remoteProgressStep");
+const remoteCancelButton = document.getElementById("remoteCancelButton");
 
-      const formatId =
-        document.getElementById(
-          "remoteVideoFormat"
-        ).value;
+let remoteEventSource = null;
+let remoteJobId = null;
 
-      const status =
-        document.getElementById("remoteStatus");
+function updateRemoteProgress(percent, status, step) {
+  const safePercent = Math.max(0, Math.min(100, Number(percent) || 0));
 
-      if (!url || !formatId) {
-        status.textContent =
-          "Choisis une qualité vidéo disponible.";
-        return;
+  remoteProgressBar.style.width = safePercent + "%";
+  remoteProgressPercent.textContent = Math.round(safePercent) + "%";
+
+  if (status) {
+    remoteProgressStatus.textContent = status;
+  }
+
+  if (step) {
+    remoteProgressStep.textContent = step;
+  }
+
+  const steps = ["video", "audio", "merge", "done"];
+  const currentIndex = steps.indexOf(step);
+
+  document.querySelectorAll(".remote-progress-steps span").forEach((item) => {
+    const index = steps.indexOf(item.dataset.step);
+
+    item.classList.toggle("active", index === currentIndex);
+    item.classList.toggle("completed", index < currentIndex);
+  });
+}
+
+function resetRemoteProgress() {
+  if (remoteEventSource) {
+    remoteEventSource.close();
+    remoteEventSource = null;
+  }
+
+  remoteJobId = null;
+  remoteProgress.hidden = true;
+  remoteVideoButton.disabled = false;
+  remoteCancelButton.disabled = false;
+
+  updateRemoteProgress(0, "", "");
+}
+
+remoteVideoButton.addEventListener("click", async function () {
+  const url = input.value.trim();
+
+  const formatId = document.getElementById("remoteVideoFormat").value;
+  const status = document.getElementById("remoteStatus");
+
+  if (!url || !formatId) {
+    status.textContent = "Choisis une qualité vidéo disponible.";
+    return;
+  }
+
+  remoteVideoButton.disabled = true;
+  remoteProgress.hidden = false;
+  status.textContent = "";
+
+  updateRemoteProgress(0, "Préparation du téléchargement…", "video");
+
+  try {
+    const response = await fetch("/api/media/remote/jobs", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        url,
+        type: "video",
+        formatId
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.jobId) {
+      throw new Error(data.error || "Impossible de démarrer le téléchargement.");
+    }
+
+    remoteJobId = data.jobId;
+
+    remoteEventSource = new EventSource(
+      "/api/media/remote/progress/" + encodeURIComponent(remoteJobId)
+    );
+
+    remoteEventSource.onmessage = function (event) {
+      const progress = JSON.parse(event.data);
+
+      updateRemoteProgress(
+        progress.percent,
+        progress.message,
+        progress.step
+      );
+
+      if (progress.status === "completed") {
+        remoteEventSource.close();
+        remoteEventSource = null;
+
+        updateRemoteProgress(100, "Téléchargement terminé.", "done");
+
+        const link = document.createElement("a");
+        link.href = "/api/media/remote/file/" + encodeURIComponent(remoteJobId);
+        link.style.display = "none";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        status.textContent = "Téléchargement terminé.";
+        remoteVideoButton.disabled = false;
+        remoteJobId = null;
       }
 
-      const parameters = new URLSearchParams({
-        url: url,
-        type: "video",
-        formatId: formatId
-      });
+      if (progress.status === "error") {
+        remoteEventSource.close();
+        remoteEventSource = null;
+        status.textContent = progress.message || "Une erreur est survenue.";
+        remoteVideoButton.disabled = false;
+        remoteJobId = null;
+      }
+    };
 
-      const link = document.createElement("a");
+    remoteEventSource.onerror = function () {
+      if (remoteEventSource) {
+        remoteEventSource.close();
+        remoteEventSource = null;
+      }
 
-      link.href =
-        "/api/media/remote/download?" +
-        parameters.toString();
+      if (remoteJobId) {
+        status.textContent = "Connexion interrompue. Vérifie le serveur.";
+        remoteVideoButton.disabled = false;
+      }
+    };
 
-      link.style.display = "none";
+  } catch (error) {
+    status.textContent = error.message;
+    remoteVideoButton.disabled = false;
+    remoteProgress.hidden = true;
+  }
+});
 
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
+remoteCancelButton.addEventListener("click", async function () {
+  if (!remoteJobId) return;
 
-      status.textContent =
-        "Téléchargement lancé. Vérifie tes téléchargements.";
-    });
+  remoteCancelButton.disabled = true;
+
+  try {
+    await fetch(
+      "/api/media/remote/cancel/" + encodeURIComponent(remoteJobId),
+      { method: "POST" }
+    );
+
+    if (remoteEventSource) {
+      remoteEventSource.close();
+      remoteEventSource = null;
+    }
+
+    status.textContent = "Téléchargement arrêté.";
+    resetRemoteProgress();
+
+  } catch (error) {
+    document.getElementById("remoteStatus").textContent =
+      "Impossible d'arrêter le téléchargement.";
+    remoteCancelButton.disabled = false;
+  }
+});
 
   /* CONVERSION */
 
